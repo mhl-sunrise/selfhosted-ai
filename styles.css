@@ -305,18 +305,6 @@ h1{ font-size:clamp(46px, 7.4vw, 104px); line-height:.96; letter-spacing:-.035em
 .plan .p-read:hover{ text-decoration:underline; text-underline-offset:4px; }
 .flag{ position:static; display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; background:var(--ed); color:#fff; font:500 10.5px var(--sans); letter-spacing:.04em; text-transform:none; vertical-align:1px; }
 
-/* edition matrix */
-.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.matrix{ margin-top:40px; background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:8px 28px 12px; overflow-x:auto; }
-.matrix table{ width:100%; min-width:600px; border-collapse:collapse; font-size:15.5px; }
-.matrix th, .matrix td{ padding:17px 12px; border-bottom:1px solid var(--line); text-align:center; font-weight:400; }
-.matrix tbody tr:last-child th, .matrix tbody tr:last-child td{ border-bottom:0; }
-.matrix tbody th{ text-align:left; padding-left:0; color:var(--ink); width:44%; }
-.matrix thead th{ font:300 22px var(--serif); padding-top:22px; padding-bottom:18px; border-bottom-color:var(--ink); }
-.matrix .ce{ color:#1f4a3d; } .matrix .cp{ color:#3a1512; } .matrix .cd{ color:#1e3358; }
-.matrix svg{ width:20px; height:20px; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; }
-.matrix td:nth-child(2) svg{ stroke:#1f4a3d; } .matrix td:nth-child(3) svg{ stroke:#3a1512; } .matrix td:nth-child(4) svg{ stroke:#1e3358; }
-.matrix td.n{ color:#9a988f; } .matrix td.t{ color:var(--ink2); font-size:14.5px; }
 
 /* releases */
 .rel-list{ display:grid; gap:14px; }
@@ -331,19 +319,8 @@ h1{ font-size:clamp(46px, 7.4vw, 104px); line-height:.96; letter-spacing:-.035em
 .rel-dl a{ display:inline-flex; align-items:center; gap:7px; padding:9px 14px; border-radius:999px; border:1px solid var(--line); text-decoration:none; font:500 14px var(--sans); transition:border-color .2s, background .2s; }
 .rel-dl a::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--c); }
 .rel-dl a:hover{ border-color:var(--c); background:#fafaf8; }
-@media (max-width:960px){ .rel{ grid-template-columns:1fr; gap:14px; } .rel-dl{ justify-content:flex-start; } .matrix{ padding:4px 16px 8px; } }
+@media (max-width:960px){ .rel{ grid-template-columns:1fr; gap:14px; } .rel-dl{ justify-content:flex-start; } }
 
-/* edition matrix on phones: no sideways scroll. Each feature is a full-width line with the three editions under it.
-   ponytail: display:grid on rows drops table semantics for screen readers at this width; add data-labels per cell if that matters */
-@media (max-width:620px){
-  .matrix{ overflow:visible; }
-  .matrix table, .matrix thead, .matrix tbody{ display:block; min-width:0; }
-  .matrix tr{ display:grid; grid-template-columns:repeat(3, 1fr); }
-  .matrix thead th:first-child{ display:none; }
-  .matrix thead th{ font-size:17px; padding:16px 2px 12px; }
-  .matrix tbody th{ grid-column:1 / -1; width:auto; padding:16px 0 0; border-bottom:0; font-weight:500; }
-  .matrix td{ padding:8px 2px 16px; }
-}
 
 /* page scrollbar: a slim rounded thumb in the page's greys, accent colour on hover (Firefox gets the standard thin one) */
 @supports selector(::-webkit-scrollbar){
