@@ -133,7 +133,8 @@
   gsap.from('.reasons article', { '--rule': .08, duration: 1.2, ease: 'power2.inOut', stagger: .12, scrollTrigger: { trigger: '.reasons', start: 'top 86%', once: true } });
   gsap.fromTo('#timeline', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 82%', end: 'top 38%', scrub: .6 } });
 
-  gsap.from(slabs, { z: '+=90', scale: .9, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.stack-art', start: 'top 80%', once: true } });
+  /* spread is a CSS variable on purpose: tweening the slabs' own transform left them stuck lifted and killed the .on lift */
+  gsap.from('#iso', { '--s': 1.5, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.stack-art', start: 'top 80%', once: true } });
   rows.forEach(function (r, i) {
     ST.create({ trigger: r, start: 'top 58%', end: 'bottom 58%', onToggle: function (s) { if (s.isActive) setLayer(i); } });
   });

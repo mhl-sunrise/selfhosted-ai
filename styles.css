@@ -139,12 +139,12 @@ h1{ font-size:clamp(46px, 7.4vw, 104px); line-height:.96; letter-spacing:-.035em
 /* stack */
 .stack-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(24px, 5vw, 80px); align-items:start; }
 .stack-art{ position:sticky; top:96px; display:flex; flex-direction:column; align-items:center; padding:175px 0 24px; }
-.stack-art .stack-cap{ margin-top:20px; position:relative; }
-.iso{ position:relative; width:230px; height:230px; transform:rotateX(58deg) rotateZ(-45deg); transform-style:preserve-3d; }
+.stack-art .stack-cap{ margin-top:4px; position:relative; }
+.iso{ --s:1; position:relative; width:230px; height:230px; transform:rotateX(58deg) rotateZ(-45deg); transform-style:preserve-3d; }
 .slab{ position:absolute; inset:0; border-radius:28px; background:#fff; border:1px solid #d9d7cf;
   box-shadow:-2px 2px 0 #d9d7cf, -4px 4px 0 #d9d7cf, -6px 6px 0 #d9d7cf, -30px 30px 40px -20px rgba(17,17,16,.10);
-  transform:translateZ(calc(var(--i) * 27px)); transition:background .4s, border-color .4s, box-shadow .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
-.slab.on{ background:var(--maroon); border-color:var(--maroon); box-shadow:-2px 2px 0 var(--maroon-2), -4px 4px 0 var(--maroon-2), -6px 6px 0 var(--maroon-2), -30px 30px 40px -18px rgba(58,21,18,.35); transform:translateZ(calc(var(--i) * 27px + 16px)); }
+  transform:translateZ(calc(var(--i) * 27px * var(--s, 1))); transition:background .4s, border-color .4s, box-shadow .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+.slab.on{ background:var(--maroon); border-color:var(--maroon); box-shadow:-2px 2px 0 var(--maroon-2), -4px 4px 0 var(--maroon-2), -6px 6px 0 var(--maroon-2), -30px 30px 40px -18px rgba(58,21,18,.35); transform:translateZ(calc(var(--i) * 27px * var(--s, 1) + 16px)); }
 .stack-cap{ font:500 12px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--maroon); }
 .layers li{ display:grid; grid-template-columns:64px 1fr auto; gap:16px; align-items:start; padding:26px 0; border-top:1px solid var(--line); transition:border-color .3s; }
 .layers li:last-child{ border-bottom:1px solid var(--line); }
