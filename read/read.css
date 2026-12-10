@@ -248,3 +248,12 @@ a.ed-card:hover{ border-color:var(--c); transform:translateY(-2px); }
 .cover-art img{ aspect-ratio:210 / 297; object-fit:cover; }
 @media (max-width:419px){ .brand span:last-child{ display:none; } } /* phones: the mark alone */
 @media (max-width:359px){ .eds > *{ padding:0 9px; font-size:12.5px; } }
+
+/* page scrollbar: a slim rounded thumb in the page's greys, accent colour on hover (Firefox gets the standard thin one) */
+@supports selector(::-webkit-scrollbar){
+  html::-webkit-scrollbar{ width:12px; height:12px; }
+  html::-webkit-scrollbar-track{ background:transparent; }
+  html::-webkit-scrollbar-thumb{ background:#c9c6bc; border:3px solid #fff; border-radius:999px; }
+  html::-webkit-scrollbar-thumb:hover{ background:var(--maroon); }
+}
+@supports not selector(::-webkit-scrollbar){ html{ scrollbar-width:thin; scrollbar-color:#c9c6bc transparent; } }
