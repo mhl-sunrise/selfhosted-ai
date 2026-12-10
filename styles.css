@@ -108,13 +108,14 @@ h1{ font-size:clamp(46px, 7.4vw, 104px); line-height:.96; letter-spacing:-.035em
 .sub{ margin-top:16px; color:var(--ink2); font-size:18px; }
 
 /* reasons */
-.reasons{ display:grid; grid-template-columns:repeat(3, 1fr); gap:clamp(24px, 4vw, 56px); }
-.reasons article{ position:relative; padding-top:26px; --rule:1; }
-.reasons article::before{ content:""; position:absolute; left:0; right:0; top:0; height:1px; background:var(--ink); transform:scaleX(var(--rule)); transform-origin:left; }
+/* three cards: a large numeral, the reason, and a real-life line pinned to the bottom so the cards line up */
+.reasons{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+.reasons article{ display:flex; flex-direction:column; padding:clamp(24px, 2.6vw, 34px); border-radius:var(--r); background:var(--soft); }
+.reasons .n{ font:300 clamp(56px, 5.4vw, 76px)/.8 var(--serif); letter-spacing:-.04em; }
 .n{ font:500 12px var(--mono); color:var(--maroon); letter-spacing:.08em; }
-.reasons h3{ font-size:30px; line-height:1.1; margin:14px 0 12px; }
-.reasons p{ color:var(--ink2); }
-.reasons .ex{ margin-top:18px; padding-left:16px; border-left:2px solid var(--maroon); font:italic 300 19px/1.45 var(--serif); color:var(--ink); }
+.reasons h3{ font-size:clamp(27px, 2.3vw, 32px); line-height:1.1; margin:clamp(28px, 3.4vw, 48px) 0 12px; }
+.reasons p{ color:var(--ink2); margin-bottom:26px; }
+.reasons .ex{ margin:auto 0 0; padding:18px 20px 19px; border-radius:14px; background:#fff; font:italic 300 19px/1.42 var(--serif); color:var(--ink); }
 
 /* story */
 .story-sec{ background:var(--sand); padding:clamp(64px, 9vw, 120px) 0; }

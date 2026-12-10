@@ -151,7 +151,6 @@
     var box = document.querySelector(p[0]); if (!below(box)) return;
     gsap.from(box.querySelectorAll(p[1]), { y: 46, duration: 1, ease: ease, stagger: .09, scrollTrigger: { trigger: box, start: 'top 86%', once: true } });
   });
-  if (below(document.querySelector('.reasons'))) gsap.from('.reasons article', { '--rule': .08, duration: 1.2, ease: 'power2.inOut', stagger: .12, scrollTrigger: { trigger: '.reasons', start: 'top 86%', once: true } });
   gsap.fromTo('#timeline', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 82%', end: 'top 38%', scrub: .6 } });
 
   /* spread is a CSS variable on purpose: tweening the slabs' own transform left them stuck lifted and killed the .on lift */
