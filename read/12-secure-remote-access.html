@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body class="chapter">
+<body class="ed-p chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
   <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
@@ -23,7 +23,7 @@
 <p class="num" aria-hidden="true">12</p>
 <h1>Secure remote access</h1>
 <p class="lead">How to reach your AI from home, a client's office or your phone without opening it to the internet. I'll walk you through it step by step, because this is the chapter where a shortcut costs the most.</p>
-<p class="meta"><span>Chapter 12 of 19</span><span>7 min read</span><span>Practitioner Edition</span></p>
+<div class="row"><p class="meta"><span>Chapter 12 of 19</span><span>7 min read</span></p><nav class="seg eds" aria-label="Edition"><a href="explorer/12-secure-remote-access.html">Explorer</a><span aria-current="true">Practitioner</span><a href="developer/12-secure-remote-access.html">Developer</a></nav></div>
 </header>
 <p>For 293 days, researchers at SentinelOne and Censys scanned the internet for Ollama servers that answer anyone who asks. Their report, published in January 2026, counted 175,108 of them in 130 countries. About half could run tools, which means a stranger could make them act, not just talk. Nearly all got there the same way: one setting changed, so that the server listened to every network instead of only to itself.</p>
 
@@ -123,6 +123,16 @@
 </tbody>
 </table></div>
 
+
+
+
+
+
+
+
+
+
+
 <h2 id="the-short-checklist">The short checklist</h2>
 
 <ul>
@@ -138,6 +148,10 @@
 <p class="note-label">In plain words</p>
 <p>Private inside the company is still not private from colleagues. Chat apps store every conversation on the server, and an administrator can read them. Decide who that is, tell people, and don't put the salary review through the shared assistant unless you're happy with the answer.</p>
 </aside>
+
+
+
+
 
 <aside class="note" data-kind="case">
 <p class="note-label">Case · The 12-person accounting firm</p>
@@ -164,7 +178,7 @@
 </main>
 <nav class="here" aria-label="On this page"><p>On this page</p><a href="#three-circles">Three circles</a><a href="#how-a-private-network-works">How a private network works</a><a href="#choosing-the-tool">Choosing the tool</a><a href="#guide-1-your-laptop-to-the-ai-server">Guide 1: your laptop to the AI server</a><a href="#guide-2-your-phone">Guide 2: your phone</a><a href="#guide-3-giving-a-colleague-access">Guide 3: giving a colleague access</a><a href="#guide-4-another-server-or-a-script">Guide 4: another server or a script</a><a href="#guide-5-when-the-box-stops-answering">Guide 5: when the box stops answering</a><a href="#when-it-doesn-t-connect">When it doesn't connect</a><a href="#the-short-checklist">The short checklist</a></nav>
 </div>
-<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>. All three editions can be read online or <a href="../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
 <script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

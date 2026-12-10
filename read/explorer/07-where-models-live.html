@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where models live · Explorer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="This whole field runs on a handful of websites. Here's what each one is for, so you know where to look.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-e chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html" aria-current="page"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Part II · Building it</p>
+<p class="num" aria-hidden="true">07</p>
+<h1>Where models live</h1>
+<p class="lead">This whole field runs on a handful of websites. Here's what each one is for, so you know where to look.</p>
+<div class="row"><p class="meta"><span>Chapter 7 of 19</span><span>2 min read</span></p><nav class="seg eds" aria-label="Edition"><span aria-current="true">Explorer</span><a href="../07-where-models-live.html">Practitioner</a><a href="../developer/07-where-models-live.html">Developer</a></nav></div>
+</header>
+<p>Nobody ships you a model. You download it, and the tools around it live on a small number of websites. Once you know which site does what, you stop losing hours to confused searching.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Site</th><th>What it is</th><th>When you go there</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hugging Face <p class="small"><a href="https://huggingface.co">huggingface.co</a></p></th><td>The central library of AI. Over two million models, each with its own page (a "model card").</td><td>To download any model, read its licence and hardware notes, and find compressed versions. If a model exists, it's here.</td></tr>
+<tr><th scope="row">ModelScope <p class="small"><a href="https://modelscope.cn">modelscope.cn</a></p></th><td>Alibaba's equivalent of Hugging Face.</td><td>Chinese labs publish here as well, sometimes first. A second source when a download is slow.</td></tr>
+<tr><th scope="row">Ollama library <p class="small"><a href="https://ollama.com">ollama.com</a></p></th><td>A short, curated catalogue. Each model has a one-line install command.</td><td>When you want a known-good model running in two minutes.</td></tr>
+<tr><th scope="row">Civitai <p class="small"><a href="https://civitai.com">civitai.com</a></p></th><td>The community hub for image models: styles, characters and add-ons, shown with example pictures and the exact settings used.</td><td>For image and video generation only. Largest collection of add-ons anywhere. Community content with uneven moderation, so not a place to send colleagues unprepared.</td></tr>
+<tr><th scope="row">GitHub <p class="small"><a href="https://github.com">github.com</a></p></th><td>Where the software lives: engines, apps, agents.</td><td>To install or update a tool, read its documentation, or see whether a bug is known.</td></tr>
+<tr><th scope="row">OpenRouter <p class="small"><a href="https://openrouter.ai">openrouter.ai</a></p></th><td>One account that gives access to hundreds of hosted models.</td><td>To try a model before buying hardware, and to compare open models with commercial ones on the same question.</td></tr>
+<tr><th scope="row">Artificial Analysis · LMArena</th><td>Independent leaderboards. One measures, the other collects blind votes from users.</td><td>For a first impression of where a new model stands. A starting point, not a verdict.</td></tr>
+<tr><th scope="row">r/LocalLLaMA <p class="small"><a href="https://reddit.com">reddit.com</a></p></th><td>The community's noticeboard.</td><td>News within hours of a release and honest reports from people running models on ordinary hardware.</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>Hugging Face is the library where the books are. GitHub is the workshop where the tools are made. Civitai is the art club. OpenRouter is the tasting counter where you try before you buy.</p>
+</aside>
+
+
+
+
+
+
+
+
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>A model file is a download from the internet like any other. Stick to <strong>GGUF</strong> and <strong>safetensors</strong> files, which contain only data. Older formats (<code>.ckpt</code>, <code>.pt</code>, <code>.bin</code>) can carry hidden program code. Download from the lab's official account or a well-known name, and be suspicious of a "leaked" or "uncensored" version from an account created last week.</p>
+</aside>
+
+
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Open your model's page on Hugging Face. Find the licence and write down the exact identifier (the reference section lists them).</li>
+
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Models come from Hugging Face, tools from GitHub, image add-ons from Civitai. Try on OpenRouter before you buy.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="06-choosing-the-model.html"><span>Previous</span>Choosing the model</a><a rel="next" href="08-the-engine.html"><span>Next</span>The engine</a>
+</nav>
+</main>
+
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Explorer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-explorer-2026.12.10.pdf">Explorer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+</body>
+</html>

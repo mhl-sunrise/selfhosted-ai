@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body class="chapter">
+<body class="ed-p chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
   <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
@@ -23,7 +23,7 @@
 <p class="num" aria-hidden="true">05</p>
 <h1>The operating system</h1>
 <p class="lead">Linux, specifically Ubuntu. This is the shortest chapter, because nearly every tool and tutorial in this field assumes the same answer.</p>
-<p class="meta"><span>Chapter 5 of 19</span><span>2 min read</span><span>Practitioner Edition</span></p>
+<div class="row"><p class="meta"><span>Chapter 5 of 19</span><span>2 min read</span></p><nav class="seg eds" aria-label="Edition"><a href="explorer/05-operating-system.html">Explorer</a><span aria-current="true">Practitioner</span><a href="developer/05-operating-system.html">Developer</a></nav></div>
 </header>
 <p>An AI server runs <strong>Linux</strong>. Every engine and every guide in this field assumes it. Linux is free, runs for months without attention, and doesn't need a screen. Of the many flavours of Linux, use <strong>Ubuntu</strong>, in its long-term support version (LTS), currently <strong>Ubuntu 26.04 LTS</strong>. When something breaks, the first search result will be about Ubuntu.</p>
 
@@ -47,6 +47,12 @@
 <p>Choose "Ubuntu Server" (not Desktop) when you download the installer, tick "Install OpenSSH server" during setup, and give the machine a fixed name such as <code>ai-box</code>. Everything after that can be done from your own computer.</p>
 </aside>
 
+
+
+
+
+
+
 <aside class="note" data-kind="watch">
 <p class="note-label">Watch out</p>
 <p>Windows works too, and most engines publish Windows builds. It's fine on the PC you sit at. For a shared, always-on machine it brings forced restarts, licence cost and worse guides. Don't build a server on it.</p>
@@ -55,6 +61,7 @@
 <aside class="note" data-kind="do">
 <p class="note-label">Do this</p>
 <ul>
+
 <li>Install Ubuntu Server 26.04 LTS with OpenSSH ticked. Name the machine. Confirm you can log in from your own computer, then put it in the cupboard.</li>
 </ul>
 </aside>
@@ -70,6 +77,6 @@
 </main>
 
 </div>
-<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>. All three editions can be read online or <a href="../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
 </body>
 </html>

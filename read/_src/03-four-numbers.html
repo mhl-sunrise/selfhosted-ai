@@ -36,13 +36,13 @@
 
 <p>If the model doesn't fit, the overflow goes to ordinary system memory (RAM), which is five to ten times slower to work from. The model still runs. It just types like someone thinking hard.</p>
 
-<h3>Estimating what fits</h3>
+<h3 data-ed="pd">Estimating what fits</h3>
 
-<p>You can estimate memory need on a napkin:</p>
+<p data-ed="pd">You can estimate memory need on a napkin:</p>
 
-<p><em>memory ≈ parameters × bits per parameter ÷ 8, plus the context, plus 1–2 GB of overhead</em></p>
+<p data-ed="pd"><em>memory ≈ parameters × bits per parameter ÷ 8, plus the context, plus 1–2 GB of overhead</em></p>
 
-<p>A 27B model at "4-bit" really averages about 4.9 bits, so 27 × 4.9 ÷ 8 ≈ 16.5 GB for the weights. Add context and overhead and you see why a 27B model is comfortable on 24 GB and tight on 16 GB. The published file size is always a good first approximation of the memory you need.</p>
+<p data-ed="pd">A 27B model at "4-bit" really averages about 4.9 bits, so 27 × 4.9 ÷ 8 ≈ 16.5 GB for the weights. Add context and overhead and you see why a 27B model is comfortable on 24 GB and tight on 16 GB. The published file size is always a good first approximation of the memory you need.</p>
 
 <h2>Context window: the size of the desk</h2>
 
@@ -85,11 +85,11 @@
 
 <p>At 25 tokens a second, a 300-word answer takes about 16 seconds. The model's built-in speed-up (chapter 8) raised writing speed to 43–76 tokens a second in community measurements on the same cards. A second question about the same long document starts quickly, because the engine keeps what it has already read.</p>
 
-<h2>How to read a model name</h2>
+<h2 data-ed="pd">How to read a model name</h2>
 
-<p>Model names look like serial numbers because they are. They put people off, and they needn't: once you know the parts, you can read one in a few seconds.</p>
+<p data-ed="pd">Model names look like serial numbers because they are. They put people off, and they needn't: once you know the parts, you can read one in a few seconds.</p>
 
-<div class="table-wrap"><table>
+<div class="table-wrap" data-ed="pd"><table>
 <thead>
 <tr><th>Piece</th><th>Example</th><th>Meaning</th></tr>
 </thead>
@@ -105,13 +105,20 @@
 </tbody>
 </table></div>
 
-<p>So <code>Qwen4-35B-A3B-GGUF:Q4_K_M</code> reads: Qwen, fourth generation, 35 billion parameters, 3 billion active, packaged for llama.cpp, 4-bit.</p>
+<p data-ed="pd">So <code>Qwen4-35B-A3B-GGUF:Q4_K_M</code> reads: Qwen, fourth generation, 35 billion parameters, 3 billion active, packaged for llama.cpp, 4-bit.</p>
+
+<aside class="note" data-kind="plain" data-ed="d">
+<p class="note-label">Under the hood</p>
+<p><strong>KV cache.</strong> Context costs memory because the engine stores intermediate results for every token already read, so it doesn't recompute them. Size scales with context length and with the model's layer count. On a 27B dense model, 64k of context can add several gigabytes; newer architectures compress it hard (DeepSeek V4.1 reports under 1 GB for a million tokens).</p>
+<p><strong>Memory bandwidth.</strong> Generation speed is bounded by how fast weights can be streamed through the processor, so GB/s of memory bandwidth predicts tokens/s better than raw compute. An RTX 5090 moves about 1,790 GB/s, an RTX 5060 Ti about 450 GB/s, desktop DDR5 under 100 GB/s. That ratio is the slowdown you feel when a model spills from VRAM into RAM.</p>
+<p><strong>Speculative decoding and MTP.</strong> A small helper drafts several tokens ahead and the main model verifies them in one pass. Qwen 4 ships its own helper layer (MTP, multi-token prediction). In published tests it added 20–30% speed on Qwen4-35B-A3B: 175 → 224 tokens/s on an RTX 5090. In llama.cpp: <code>--spec-type draft-mtp --spec-draft-n-max 2</code>.</p>
+</aside>
 
 <aside class="note" data-kind="do">
 <p class="note-label">Do this</p>
 <ul>
 <li>For the model you're considering, write down four numbers: parameters, size at 4-bit, the context you need, and the speed you can live with.</li>
-<li>Set the context window yourself on day one. Never trust the default.</li>
+<li data-ed="pd">Set the context window yourself on day one. Never trust the default.</li>
 </ul>
 </aside>
 

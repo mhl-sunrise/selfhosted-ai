@@ -20,16 +20,16 @@
 </tbody>
 </table></div>
 
-<h2>Two dialects</h2>
+<h2 data-ed="pd">Two dialects</h2>
 
-<p>There are two common "plug shapes", named after the companies that defined them.</p>
+<p data-ed="pd">There are two common "plug shapes", named after the companies that defined them.</p>
 
-<ul>
+<ul data-ed="pd">
 <li>The <strong>OpenAI-compatible</strong> API is the universal one. Almost every app and library speaks it.</li>
 <li>The <strong>Anthropic-compatible</strong> API is what Claude's own tools speak. If your engine offers it, tools built for Claude, including Claude Code, can be pointed at your local model instead.</li>
 </ul>
 
-<p>The current versions of llama.cpp, Ollama, LM Studio and vLLM offer both from the same address.</p>
+<p data-ed="pd">The current versions of llama.cpp, Ollama, LM Studio and vLLM offer both from the same address.</p>
 
 <h2>What travels over the wire</h2>
 
@@ -39,16 +39,16 @@
 
 <p>Three things follow. Long chats get slower and eventually hit the context limit. Any app can pick up a conversation, because the conversation lives in the app. And "memory" across days is a feature some apps add by saving notes and pasting them back in (chapter 15).</p>
 
-<h2>The dials</h2>
+<h2 data-ed="pd">The dials</h2>
 
-<ul>
+<ul data-ed="pd">
 <li><strong>Temperature.</strong> How adventurous the word choice is. Low is predictable, high is varied. Use the value the model's maker recommends; for Qwen 4 with thinking on that is 1.0, with top-p 0.95 and top-k 20; with thinking off, 0.7 and top-p 0.8.</li>
 <li><strong>Maximum tokens.</strong> A cap on the length of the answer.</li>
 <li><strong>Reasoning effort.</strong> How much private thinking before answering: off, low, high. More is slower and better on hard problems.</li>
 <li><strong>Streaming.</strong> Whether the answer arrives word by word or all at once. Chat apps stream; scripts usually don't.</li>
 </ul>
 
-<aside class="note" data-kind="try">
+<aside class="note" data-kind="try" data-ed="pd">
 <p class="note-label">Try it</p>
 <p>From any computer on your private network, this one command proves the whole stack works, from graphics card to network:</p>
 <pre><code>curl http://ai-box:9931/v1/chat/completions \
@@ -57,10 +57,35 @@
   -d '{"model":"qwen4","messages":[{"role":"user","content":"Say hello in three languages."}]}'</code></pre>
 </aside>
 
+<h3 data-ed="d">From code</h3>
+
+<p data-ed="d">Because the API is OpenAI-compatible, the official client libraries work unchanged. You only replace the address.</p>
+
+<pre data-ed="d"><code>import os
+from openai import OpenAI
+ai = OpenAI(base_url="http://ai-box:9931/v1", api_key=os.environ["AI_BOX_KEY"])
+
+r = ai.chat.completions.create(
+    model="qwen4",
+    messages=[{"role": "system", "content": "Answer with valid JSON only."},
+              {"role": "user", "content": "Extract company and amount: ..."}],
+    temperature=1.0,
+    response_format={"type": "json_schema", "json_schema": {"name": "inv", "schema": SCHEMA}},
+)
+print(r.choices[0].message.content)</code></pre>
+
+<p data-ed="d"><strong>Structured output</strong> (the <code>response_format</code> line) forces the reply to match a JSON schema. The engine enforces it token by token, so the result always parses. It's the single most useful feature for turning a chat model into a dependable component.</p>
+
+<pre data-ed="d"><code># Claude Code against your own model: the Anthropic dialect, server root without /v1
+export ANTHROPIC_BASE_URL=http://ai-box:9931
+export ANTHROPIC_AUTH_TOKEN=$AI_BOX_KEY
+claude --model qwen4</code></pre>
+
 <aside class="note" data-kind="do">
 <p class="note-label">Do this</p>
 <ul>
-<li>Run the one-line test from a second computer. Write the base URL, the model name and where the keys are kept into the runbook.</li>
+<li data-ed="e">Ask for the three settings (address, key, model name) to be written on one page. You'll need them for every app.</li>
+<li data-ed="pd">Run the one-line test from a second computer. Write the base URL, the model name and where the keys are kept into the runbook.</li>
 </ul>
 </aside>
 

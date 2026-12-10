@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure remote access · Explorer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="How to reach your AI from home, a client's office or your phone without opening it to the internet. I'll walk you through it step by step, because this is…">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-e chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html" aria-current="page"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Part III · Using it</p>
+<p class="num" aria-hidden="true">12</p>
+<h1>Secure remote access</h1>
+<p class="lead">How to reach your AI from home, a client's office or your phone without opening it to the internet. I'll walk you through it step by step, because this is the chapter where a shortcut costs the most.</p>
+<div class="row"><p class="meta"><span>Chapter 12 of 19</span><span>5 min read</span></p><nav class="seg eds" aria-label="Edition"><span aria-current="true">Explorer</span><a href="../12-secure-remote-access.html">Practitioner</a><a href="../developer/12-secure-remote-access.html">Developer</a></nav></div>
+</header>
+<p>For 293 days, researchers at SentinelOne and Censys scanned the internet for Ollama servers that answer anyone who asks. Their report, published in January 2026, counted 175,108 of them in 130 countries. About half could run tools, which means a stranger could make them act, not just talk. Nearly all got there the same way: one setting changed, so that the server listened to every network instead of only to itself.</p>
+
+<p>You self-host so that your data stays yours. This chapter makes sure it does.</p>
+
+<h2 id="three-circles">Three circles</h2>
+
+<ol class="flow">
+<li><strong>The machine itself</strong> Safe by default. Engines listen only to themselves until told otherwise.</li>
+<li><strong>Your private network</strong> Where you want to be. Your devices only, encrypted, from anywhere.</li>
+<li><strong>The open internet</strong> Never. Not "temporarily", not "just for a test".</li>
+</ol>
+
+<p>The middle circle is created with a private-network tool. <strong>Tailscale</strong> is the common choice: you install it on the server and on each person's laptop and phone, and those devices can then reach each other as if they shared an office, wherever they are. Nothing is opened on your router.</p>
+
+<h2 id="how-a-private-network-works">How a private network works</h2>
+
+<p>Each device runs a small app and signs in to the same account. The apps then build encrypted tunnels directly between the devices, using a well-tested technology called <strong>WireGuard</strong>. A coordination service introduces the devices to each other and hands out the keys; after that, your questions and the model's answers travel straight from laptop to server. When a direct path is impossible (some hotel and mobile networks), traffic goes through a relay, still encrypted end to end.</p>
+
+<p>The result is often called a <strong>mesh VPN</strong>. Unlike an old-style company VPN, there's no central box that everything squeezes through, and nothing on your office router has to be opened or forwarded.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>Think of it as a private phone book that only your own devices are listed in. Your laptop can dial the AI server by name from anywhere in the world. A stranger can't dial it at all, because for them the number doesn't exist.</p>
+</aside>
+
+<h2 id="choosing-the-tool">Choosing the tool</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it is</th><th>Cost, late 2026</th><th>Pick it when</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tailscale</th><td>The best-known mesh VPN. Apps for every system, set up in minutes. The company runs the coordination service; that part isn't open source.</td><td>Free for personal, non-commercial use, up to 6 users. Business plans from about $8 (≈ €7.40, DKK 55) per user a month.</td><td>You want it working today with the least effort.</td></tr>
+<tr><th scope="row">NetBird</th><td>An open-source mesh VPN from a European company. Use their hosted service or run the whole thing yourself.</td><td>Hosted: free up to 5 users and 100 machines, then from about €6 (DKK 45) per user a month. Self-hosted: free.</td><td>You want open source, EU origin, or full control over every part.</td></tr>
+
+
+<tr><th scope="row">Public tunnels <p class="small">Cloudflare Tunnel, Tailscale Funnel, ngrok</p></th><td>Services that publish a local program at a public web address.</td><td>Free tiers exist.</td><td><strong>Not for this.</strong> They're built to make something reachable by everyone, which is the opposite of what you want.</td></tr>
+</tbody>
+</table></div>
+<p class="small">Prices and limits from the vendors' pricing pages as reported between August and November 2026. Check before you commit.</p>
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>Tailscale's free plan is for personal use only. A company putting its staff on it needs a paid plan. NetBird's free hosted tier and self-hosting have no such restriction. This is the most commonly missed line in the small print.</p>
+</aside>
+
+<h2 id="guide-1-your-laptop-to-the-ai-server">Guide 1: your laptop to the AI server</h2>
+
+<ol>
+<li><strong>Create one account</strong> with the tool you chose. Use a company account if this is for work, so access doesn't depend on one person's private login.</li>
+<li><strong>Install the app on the AI server</strong> and sign in. The server now appears in your list of devices with a name, for example <code>ai-box</code>.</li>
+<li><strong>Install the app on your laptop</strong> and sign in with the same account.</li>
+<li><strong>Use the server's name instead of an address.</strong> In any AI app, the base URL becomes <code>http://ai-box:9931/v1</code>. The same setting now works at the office, at home and on a train.</li>
+<li><strong>Test from outside.</strong> Turn off the laptop's Wi-Fi, share your phone's internet, and ask the AI a question. If it answers, remote access works.</li>
+</ol>
+
+<h2 id="guide-2-your-phone">Guide 2: your phone</h2>
+
+<ol>
+<li><strong>Install the same app on the phone</strong> and sign in. Leave it switched on; it uses very little battery.</li>
+<li><strong>Open your chat app's address in the phone browser</strong>, for example <code>http://ai-box:3000</code> for Open WebUI, and add it to the home screen. It now behaves like an app.</li>
+<li><strong>Or use an agent that messages you.</strong> With a messaging agent (<a href="11-the-apps.html">chapter 11</a>) you need nothing on the phone except the chat app you already have.</li>
+</ol>
+
+<h2 id="guide-3-giving-a-colleague-access">Guide 3: giving a colleague access</h2>
+
+<ol>
+<li><strong>Invite them</strong> to the private network by email from its admin page. They install the app and sign in as themselves.</li>
+<li><strong>Limit what they can reach.</strong> By default every device can talk to every other. Add a rule that lets colleagues reach only the AI server, and only its AI port.</li>
+<li><strong>Give them their own API key</strong> for the AI itself. Network access says who may knock; the key says who may enter.</li>
+<li><strong>When someone leaves,</strong> remove them from the network and delete their key. Two clicks, and nothing else changes.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2 id="the-short-checklist">The short checklist</h2>
+
+<ul>
+<li><strong>Private network only.</strong> The engine listens on the private-network address, not on every address.</li>
+<li><strong>Always an API key.</strong> Even inside the private network.</li>
+<li><strong>One key per person or app.</strong> So you can see who uses what and switch one off without disturbing the rest.</li>
+<li><strong>No router changes.</strong> If anyone suggests "port forwarding", the answer is no.</li>
+<li><strong>Updates.</strong> The system updates itself; the engine and apps get a planned update, with a test afterwards, about once a month.</li>
+<li><strong>Backups of the small things.</strong> Settings, instruction files, skills, chat history. The models themselves can always be downloaded again.</li>
+</ul>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>Private inside the company is still not private from colleagues. Chat apps store every conversation on the server, and an administrator can read them. Decide who that is, tell people, and don't put the salary review through the shared assistant unless you're happy with the answer.</p>
+</aside>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">Ask your IT person</p>
+<p>"If I am in a café, how does my laptop reach the AI, and what stops the person at the next table?" The right answer mentions a private network and a key. The wrong answer mentions your office's public IP address.</p>
+</aside>
+
+
+
+<aside class="note" data-kind="case">
+<p class="note-label">Case · The 12-person accounting firm</p>
+<p>Four people work from home. NetBird's free hosted tier covers five users, so those four and the server join it. Everyone else reaches the AI on the office network. One key per person.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Put the server and your own laptop on a mesh VPN. Test from a phone hotspot.</li>
+<li>Prove the door is shut: from a phone on mobile data, with the VPN off, the AI must not answer.</li>
+<li>One key per person. Write down who has which.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>The AI server is reachable from your own devices over a private network, with a key, and from nowhere else.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="11-the-apps.html"><span>Previous</span>The apps</a><a rel="next" href="13-tools-and-mcp.html"><span>Next</span>Tools and MCP</a>
+</nav>
+</main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#three-circles">Three circles</a><a href="#how-a-private-network-works">How a private network works</a><a href="#choosing-the-tool">Choosing the tool</a><a href="#guide-1-your-laptop-to-the-ai-server">Guide 1: your laptop to the AI server</a><a href="#guide-2-your-phone">Guide 2: your phone</a><a href="#guide-3-giving-a-colleague-access">Guide 3: giving a colleague access</a><a href="#the-short-checklist">The short checklist</a></nav>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Explorer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-explorer-2026.12.10.pdf">Explorer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
+</body>
+</html>

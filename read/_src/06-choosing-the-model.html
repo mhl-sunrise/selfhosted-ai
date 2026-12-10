@@ -13,18 +13,18 @@
 <tr><th scope="row">DeepSeek <p class="small">China</p></th><td>Very large, very capable, famously cheap to rent.</td><td><p><strong>DeepSeek-V4.1-Flash</strong>: 552B, a 510 GB download.</p><p><strong>DeepSeek-V4-Pro</strong>: 1,600B.</p><p class="small">Server-class. Most people use it through an API.</p></td><td>MIT <strong>FREE</strong></td></tr>
 <tr><th scope="row">Gemma <p class="small">Google, USA</p></th><td>Small and efficient. Good vision, good with European languages.</td><td><strong>Gemma 4</strong> in five sizes: E2B and E4B (phones, laptops), 12B, 26B-A4B, 31B (one graphics card).</td><td>Apache 2.0 <strong>FREE</strong></td></tr>
 <tr><th scope="row">gpt-oss <p class="small">OpenAI, USA</p></th><td>OpenAI's downloadable reasoning models.</td><td><p><strong>gpt-oss-20b</strong>: fits 16 GB.</p><p><strong>gpt-oss-120b</strong>: needs ~80 GB.</p></td><td>Apache 2.0 <strong>FREE</strong></td></tr>
-<tr><th scope="row">GLM <p class="small">Z.ai, China</p></th><td>Agentic coding at near-commercial level.</td><td><strong>GLM-5.3</strong> (753B) and <strong>GLM-5.3-Flash</strong> (320B). Hundreds of GB even compressed.</td><td>Own licence <p class="small">(GLM-5.3-Flash is MIT)</p></td></tr>
-<tr><th scope="row">Kimi <p class="small">Moonshot, China</p></th><td>Among the largest open models; long autonomous tasks.</td><td><strong>Kimi K3</strong> (2,800B), <strong>K2.7-Code</strong>. Out of reach for self-hosting.</td><td>Custom</td></tr>
-<tr><th scope="row">MiniMax <p class="small">China</p></th><td>One model for text, images and video input; also makes video and music models.</td><td><strong>MiniMax M3</strong> (428B).</td><td>Community <strong>ASK FIRST</strong></td></tr>
+<tr data-ed="pd"><th scope="row">GLM <p class="small">Z.ai, China</p></th><td>Agentic coding at near-commercial level.</td><td><strong>GLM-5.3</strong> (753B) and <strong>GLM-5.3-Flash</strong> (320B). Hundreds of GB even compressed.</td><td>Own licence <p class="small">(GLM-5.3-Flash is MIT)</p></td></tr>
+<tr data-ed="pd"><th scope="row">Kimi <p class="small">Moonshot, China</p></th><td>Among the largest open models; long autonomous tasks.</td><td><strong>Kimi K3</strong> (2,800B), <strong>K2.7-Code</strong>. Out of reach for self-hosting.</td><td>Custom</td></tr>
+<tr data-ed="pd"><th scope="row">MiniMax <p class="small">China</p></th><td>One model for text, images and video input; also makes video and music models.</td><td><strong>MiniMax M3</strong> (428B).</td><td>Community <strong>ASK FIRST</strong></td></tr>
 <tr><th scope="row">Mistral <p class="small">France</p></th><td>The European lab. Hosted in the EU, which matters for some contracts.</td><td><strong>Mistral Large 4</strong> (server-class), <strong>Devstral Small 2</strong> (coding, fits 24–32 GB).</td><td>Mixed</td></tr>
-<tr><th scope="row">Llama / Muse <p class="small">Meta, USA</p></th><td>The family that started the open-model wave.</td><td><strong>Llama 4</strong>, and <strong>Muse Glimmer</strong> (~30B, one 24 GB card).</td><td>Mixed</td></tr>
+<tr data-ed="pd"><th scope="row">Llama / Muse <p class="small">Meta, USA</p></th><td>The family that started the open-model wave.</td><td><strong>Llama 4</strong>, and <strong>Muse Glimmer</strong> (~30B, one 24 GB card).</td><td>Mixed</td></tr>
 </tbody>
 </table></div>
 <p class="small">"B" is billions of parameters. Memory figures are for 4-bit files. Exact download names for every model are in the reference section "Exact names". Also worth knowing: Inkling 2 Mini from Thinking Machines (a strong 26B model for 24 GB cards) and NVIDIA's Nemotron family.</p>
 
-<h3>What to start with</h3>
+<h3 data-ed="pd">What to start with</h3>
 
-<div class="table-wrap"><table>
+<div class="table-wrap" data-ed="pd"><table>
 <thead><tr><th>Your memory</th><th>First model to try</th><th>Then compare with</th></tr></thead>
 <tbody>
 <tr><th scope="row">16 GB VRAM</th><td>gpt-oss-20b or Gemma 4 12B</td><td>Qwen4-35B-A3B at 3–4-bit, partly in RAM</td></tr>
@@ -76,11 +76,11 @@
 </tbody>
 </table></div>
 
-<h2>The quiet helpers</h2>
+<h2 data-ed="pd">The quiet helpers</h2>
 
-<p>Two small model types do essential background work and need almost no hardware.</p>
+<p data-ed="pd">Two small model types do essential background work and need almost no hardware.</p>
 
-<ul>
+<ul data-ed="pd">
 <li><strong>Embedding models</strong> turn a paragraph into a list of numbers that captures its meaning, so software can find "paragraphs about the same thing". They power document search (chapter 15). Know <strong>Qwen3-Embedding</strong> and <strong>BGE-M3</strong>.</li>
 <li><strong>Rerankers</strong> take twenty search hits and put the truly relevant ones first.</li>
 </ul>
@@ -88,6 +88,11 @@
 <aside class="note" data-kind="rule">
 <p class="note-label">Rule of thumb</p>
 <p>Check three things on any model page before downloading: the <strong>licence</strong> (may you use it commercially?), the <strong>size at 4-bit</strong> (does it fit?), and the <strong>date</strong> (anything older than a year has usually been overtaken).</p>
+</aside>
+
+<aside class="note" data-kind="plain" data-ed="e">
+<p class="note-label">In plain words</p>
+<p>One graphics card can hold one large model at a time. If the office assistant is loaded, the video generator has to wait until it's unloaded. People who want both all day buy two machines or schedule the heavy creative jobs for the night.</p>
 </aside>
 
 <aside class="note" data-kind="case">

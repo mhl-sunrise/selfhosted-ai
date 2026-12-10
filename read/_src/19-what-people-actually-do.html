@@ -14,15 +14,15 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Idea</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><th scope="row">Document sorter</th><td><p>Every scanned letter and invoice gets a title, type, sender and tags by itself, and becomes searchable by meaning.</p><p class="small">Paperless-ngx with its built-in AI, or the add-ons paperless-gpt and paperless-ai, pointed at your model.</p></td></tr>
-<tr><th scope="row">Invoice reader</th><td><p>Pulls supplier, amounts, VAT and dates out of PDFs into a spreadsheet or the accounting system, and flags invoices that don't match an order.</p><p class="small">A vision-capable model with structured output; a person approves before anything is booked.</p></td></tr>
-<tr><th scope="row">Meeting minutes</th><td><p>A recording becomes a transcript, then a summary with decisions and action items per person.</p><p class="small">Whisper for the transcript, the language model for the summary. Nothing leaves the building.</p></td></tr>
-<tr><th scope="row">Inbox triage</th><td><p>Sorts mail by urgency and topic, drafts replies for you to check, and sends a morning note of what you haven't answered.</p><p class="small">A read-only mail connector and a scheduled agent.</p></td></tr>
-<tr><th scope="row">Ask the company</th><td><p>Questions across the handbook, contracts and old projects, answered with the source passage shown.</p><p class="small">Document search (RAG) in AnythingLLM or Open WebUI.</p></td></tr>
-<tr><th scope="row">Contract check</th><td><p>Compares a contract with your own checklist and lists missing clauses and unusual terms.</p><p class="small">A skill that holds the checklist. A lawyer still signs off.</p></td></tr>
-<tr><th scope="row">Application summaries</th><td><p>Forty job applications rewritten into the same one-page format so a person can compare them fairly and quickly.</p><p class="small">The model summarises. People decide. See the warning below.</p></td></tr>
-<tr><th scope="row">Reports on request</th><td><p>“Hours for client X in March, as an Excel file.” The AI fetches, fills the template and checks the total.</p><p class="small">A connector to the business system plus a skill per report.</p></td></tr>
-<tr><th scope="row">Translation desk</th><td><p>Internal documents, support replies and product texts translated in your own terminology.</p><p class="small">A glossary in the instructions file keeps terms consistent.</p></td></tr>
+<tr><th scope="row">Document sorter</th><td><p>Every scanned letter and invoice gets a title, type, sender and tags by itself, and becomes searchable by meaning.</p><p class="small" data-ed="pd">Paperless-ngx with its built-in AI, or the add-ons paperless-gpt and paperless-ai, pointed at your model.</p></td></tr>
+<tr><th scope="row">Invoice reader</th><td><p>Pulls supplier, amounts, VAT and dates out of PDFs into a spreadsheet or the accounting system, and flags invoices that don't match an order.</p><p class="small" data-ed="pd">A vision-capable model with structured output; a person approves before anything is booked.</p></td></tr>
+<tr><th scope="row">Meeting minutes</th><td><p>A recording becomes a transcript, then a summary with decisions and action items per person.</p><p class="small" data-ed="pd">Whisper for the transcript, the language model for the summary. Nothing leaves the building.</p></td></tr>
+<tr><th scope="row">Inbox triage</th><td><p>Sorts mail by urgency and topic, drafts replies for you to check, and sends a morning note of what you haven't answered.</p><p class="small" data-ed="pd">A read-only mail connector and a scheduled agent.</p></td></tr>
+<tr><th scope="row">Ask the company</th><td><p>Questions across the handbook, contracts and old projects, answered with the source passage shown.</p><p class="small" data-ed="pd">Document search (RAG) in AnythingLLM or Open WebUI.</p></td></tr>
+<tr><th scope="row">Contract check</th><td><p>Compares a contract with your own checklist and lists missing clauses and unusual terms.</p><p class="small" data-ed="pd">A skill that holds the checklist. A lawyer still signs off.</p></td></tr>
+<tr><th scope="row">Application summaries</th><td><p>Forty job applications rewritten into the same one-page format so a person can compare them fairly and quickly.</p><p class="small" data-ed="pd">The model summarises. People decide. See the warning below.</p></td></tr>
+<tr><th scope="row">Reports on request</th><td><p>“Hours for client X in March, as an Excel file.” The AI fetches, fills the template and checks the total.</p><p class="small" data-ed="pd">A connector to the business system plus a skill per report.</p></td></tr>
+<tr><th scope="row">Translation desk</th><td><p>Internal documents, support replies and product texts translated in your own terminology.</p><p class="small" data-ed="pd">A glossary in the instructions file keeps terms consistent.</p></td></tr>
 </tbody>
 </table></div>
 
@@ -33,13 +33,13 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Idea</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><th scope="row">Commit and pull-request writer</th><td><p>Reads the change and writes the message and description.</p><p class="small">A git hook that sends the diff to the model.</p></td></tr>
-<tr><th scope="row">Second pair of eyes</th><td><p>Every change gets a first review before a human looks. Tuned to comment only on concrete problems.</p><p class="small">The CI system or n8n calls the model on each pull request; tools give it test results.</p></td></tr>
-<tr><th scope="row">Test and documentation writer</th><td><p>Writes the unit tests and the README for code that already works.</p><p class="small">A coding agent with a clear finish line: the tests pass.</p></td></tr>
-<tr><th scope="row">Log reader</th><td><p>Each morning: what broke overnight, what broke first, and where to look.</p><p class="small">A scheduled script filters the logs and sends the remainder to the model.</p></td></tr>
-<tr><th scope="row">Failed-build explainer</th><td><p>Turns a wall of build errors into the probable cause and the file to open.</p><p class="small">Triggered by the build system on failure.</p></td></tr>
-<tr><th scope="row">Bulk changes</th><td><p>Renaming, upgrading and migrating across hundreds of files, one small task at a time.</p><p class="small">The builder role from chapter 17.</p></td></tr>
-<tr><th scope="row">Private code chat and completion</th><td><p>Questions about a proprietary codebase, and suggestions as you type, with no code uploaded anywhere.</p><p class="small">OpenCode or Cline for chat. For completion, a small fill-in-the-middle model with an editor plug-in such as Continue or llama.vscode.</p></td></tr>
+<tr><th scope="row">Commit and pull-request writer</th><td><p>Reads the change and writes the message and description.</p><p class="small" data-ed="pd">A git hook that sends the diff to the model.</p></td></tr>
+<tr><th scope="row">Second pair of eyes</th><td><p>Every change gets a first review before a human looks. Tuned to comment only on concrete problems.</p><p class="small" data-ed="pd">The CI system or n8n calls the model on each pull request; tools give it test results.</p></td></tr>
+<tr><th scope="row">Test and documentation writer</th><td><p>Writes the unit tests and the README for code that already works.</p><p class="small" data-ed="pd">A coding agent with a clear finish line: the tests pass.</p></td></tr>
+<tr><th scope="row">Log reader</th><td><p>Each morning: what broke overnight, what broke first, and where to look.</p><p class="small" data-ed="pd">A scheduled script filters the logs and sends the remainder to the model.</p></td></tr>
+<tr><th scope="row">Failed-build explainer</th><td><p>Turns a wall of build errors into the probable cause and the file to open.</p><p class="small" data-ed="pd">Triggered by the build system on failure.</p></td></tr>
+<tr><th scope="row">Bulk changes</th><td><p>Renaming, upgrading and migrating across hundreds of files, one small task at a time.</p><p class="small" data-ed="pd">The builder role from chapter 17.</p></td></tr>
+<tr><th scope="row">Private code chat and completion</th><td><p>Questions about a proprietary codebase, and suggestions as you type, with no code uploaded anywhere.</p><p class="small" data-ed="pd">OpenCode or Cline for chat. For completion, a small fill-in-the-middle model with an editor plug-in such as Continue or llama.vscode.</p></td></tr>
 </tbody>
 </table></div>
 
@@ -50,11 +50,11 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Idea</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><th scope="row">Tag everything</th><td><p>Fifty thousand support tickets, products or documents classified by topic, language and sentiment.</p><p class="small">A script with structured output; spot-check a sample.</p></td></tr>
-<tr><th scope="row">Data clean-up</th><td><p>Addresses normalised, company names unified, duplicates in the CRM proposed for merging.</p><p class="small">The model proposes, a person approves the list.</p></td></tr>
-<tr><th scope="row">Picture descriptions</th><td><p>Captions and alt text for a whole product catalogue or photo archive.</p><p class="small">A vision-capable model run over the folder.</p></td></tr>
-<tr><th scope="row">Test data</th><td><p>Realistic but invented customers and orders, so developers never test with real personal data.</p><p class="small">Structured output with a schema of your database.</p></td></tr>
-<tr><th scope="row">Morning briefing</th><td><p>Reads the feeds, newsletters and repositories you follow and writes one page for breakfast.</p><p class="small">A scheduled agent with web access.</p></td></tr>
+<tr><th scope="row">Tag everything</th><td><p>Fifty thousand support tickets, products or documents classified by topic, language and sentiment.</p><p class="small" data-ed="pd">A script with structured output; spot-check a sample.</p></td></tr>
+<tr><th scope="row">Data clean-up</th><td><p>Addresses normalised, company names unified, duplicates in the CRM proposed for merging.</p><p class="small" data-ed="pd">The model proposes, a person approves the list.</p></td></tr>
+<tr><th scope="row">Picture descriptions</th><td><p>Captions and alt text for a whole product catalogue or photo archive.</p><p class="small" data-ed="pd">A vision-capable model run over the folder.</p></td></tr>
+<tr><th scope="row">Test data</th><td><p>Realistic but invented customers and orders, so developers never test with real personal data.</p><p class="small" data-ed="pd">Structured output with a schema of your database.</p></td></tr>
+<tr><th scope="row">Morning briefing</th><td><p>Reads the feeds, newsletters and repositories you follow and writes one page for breakfast.</p><p class="small" data-ed="pd">A scheduled agent with web access.</p></td></tr>
 </tbody>
 </table></div>
 
@@ -65,12 +65,12 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Idea</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><th scope="row">Voice assistant without the cloud</th><td><p>“Turn off the lights downstairs and tell me if the garage is open.” Speech never leaves the house.</p><p class="small">Home Assistant with a local model, Whisper for hearing and Piper for speaking; simple commands skip the model.</p></td></tr>
-<tr><th scope="row">Cameras that describe</th><td><p>A notification that says “a courier left a parcel at the door” where it used to say “motion detected”.</p><p class="small">Frigate with a vision-capable model.</p></td></tr>
-<tr><th scope="row">Household paperwork</th><td><p>The office document sorter, for the family's letters, warranties and tax papers.</p><p class="small">Paperless-ngx again.</p></td></tr>
-<tr><th scope="row">Homework tutor</th><td><p>A patient tutor set to a child's school year that explains without giving the answer. No account, no adverts.</p><p class="small">A system prompt; optionally a voice device.</p></td></tr>
-<tr><th scope="row">Notes companion</th><td><p>Search and reflect across years of personal notes and journals that you would never upload.</p><p class="small">A notes app such as Obsidian with a local-model plug-in.</p></td></tr>
-<tr><th scope="row">Subtitles and language practice</th><td><p>Subtitles for home videos in any language, and a conversation partner that never tires.</p><p class="small">Whisper plus the language model.</p></td></tr>
+<tr><th scope="row">Voice assistant without the cloud</th><td><p>“Turn off the lights downstairs and tell me if the garage is open.” Speech never leaves the house.</p><p class="small" data-ed="pd">Home Assistant with a local model, Whisper for hearing and Piper for speaking; simple commands skip the model.</p></td></tr>
+<tr><th scope="row">Cameras that describe</th><td><p>A notification that says “a courier left a parcel at the door” where it used to say “motion detected”.</p><p class="small" data-ed="pd">Frigate with a vision-capable model.</p></td></tr>
+<tr><th scope="row">Household paperwork</th><td><p>The office document sorter, for the family's letters, warranties and tax papers.</p><p class="small" data-ed="pd">Paperless-ngx again.</p></td></tr>
+<tr><th scope="row">Homework tutor</th><td><p>A patient tutor set to a child's school year that explains without giving the answer. No account, no adverts.</p><p class="small" data-ed="pd">A system prompt; optionally a voice device.</p></td></tr>
+<tr><th scope="row">Notes companion</th><td><p>Search and reflect across years of personal notes and journals that you would never upload.</p><p class="small" data-ed="pd">A notes app such as Obsidian with a local-model plug-in.</p></td></tr>
+<tr><th scope="row">Subtitles and language practice</th><td><p>Subtitles for home videos in any language, and a conversation partner that never tires.</p><p class="small" data-ed="pd">Whisper plus the language model.</p></td></tr>
 </tbody>
 </table></div>
 
@@ -81,11 +81,11 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Idea</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><th scope="row">Mood boards and mock-ups</th><td><p>Dozens of visual directions for a campaign or product before a designer spends a day on one.</p><p class="small">An image model in ComfyUI.</p></td></tr>
-<tr><th scope="row">Product photo variations</th><td><p>One product shot placed in ten settings, or with the background replaced.</p><p class="small">An image-editing model.</p></td></tr>
-<tr><th scope="row">Short clips</th><td><p>A few seconds of moving image for social posts. Expect several attempts per usable clip.</p><p class="small">A video model; minutes per clip.</p></td></tr>
-<tr><th scope="row">Voice-over and narration</th><td><p>Training videos and presentations narrated without a recording session.</p><p class="small">A text-to-speech model.</p></td></tr>
-<tr><th scope="row">Characters and stories</th><td><p>Interactive fiction, role-playing game masters and non-player characters that stay in voice.</p><p class="small">A system prompt per character.</p></td></tr>
+<tr><th scope="row">Mood boards and mock-ups</th><td><p>Dozens of visual directions for a campaign or product before a designer spends a day on one.</p><p class="small" data-ed="pd">An image model in ComfyUI.</p></td></tr>
+<tr><th scope="row">Product photo variations</th><td><p>One product shot placed in ten settings, or with the background replaced.</p><p class="small" data-ed="pd">An image-editing model.</p></td></tr>
+<tr><th scope="row">Short clips</th><td><p>A few seconds of moving image for social posts. Expect several attempts per usable clip.</p><p class="small" data-ed="pd">A video model; minutes per clip.</p></td></tr>
+<tr><th scope="row">Voice-over and narration</th><td><p>Training videos and presentations narrated without a recording session.</p><p class="small" data-ed="pd">A text-to-speech model.</p></td></tr>
+<tr><th scope="row">Characters and stories</th><td><p>Interactive fiction, role-playing game masters and non-player characters that stay in voice.</p><p class="small" data-ed="pd">A system prompt per character.</p></td></tr>
 </tbody>
 </table></div>
 
@@ -96,12 +96,12 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Idea</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><th scope="row">The privacy filter</th><td><p>The local model strips names, numbers and addresses from a document, the cloud model does the hard thinking on the anonymised text, and the local model puts the details back.</p><p class="small">Two calls in a script; the mapping never leaves your network.</p></td></tr>
-<tr><th scope="row">The cheap first pass</th><td><p>The local model sorts a thousand items. Only the thirty hard ones go to the expensive model.</p><p class="small">A classification step with a confidence score.</p></td></tr>
-<tr><th scope="row">The second opinion</th><td><p>One model writes, a different one checks the result against a checklist.</p><p class="small">The reviewer loop from chapter 17, in either direction.</p></td></tr>
-<tr><th scope="row">Wake on demand</th><td><p>The server sleeps. A schedule or a request wakes it, the batch runs, it sleeps again.</p><p class="small">Wake-on-LAN from an always-on small device.</p></td></tr>
-<tr><th scope="row">One model, many jobs</th><td><p>The same model appears as legal reader, invoice clerk and code reviewer, each with its own instructions and skills.</p><p class="small">Separate system prompts or skills; one model in memory.</p></td></tr>
-<tr><th scope="row">The offline kit</th><td><p>A laptop or mini PC with a small model for sites with no internet, or where nothing may be connected.</p><p class="small">A small Gemma or Qwen in LM Studio or llama.cpp.</p></td></tr>
+<tr><th scope="row">The privacy filter</th><td><p>The local model strips names, numbers and addresses from a document, the cloud model does the hard thinking on the anonymised text, and the local model puts the details back.</p><p class="small" data-ed="pd">Two calls in a script; the mapping never leaves your network.</p></td></tr>
+<tr><th scope="row">The cheap first pass</th><td><p>The local model sorts a thousand items. Only the thirty hard ones go to the expensive model.</p><p class="small" data-ed="pd">A classification step with a confidence score.</p></td></tr>
+<tr><th scope="row">The second opinion</th><td><p>One model writes, a different one checks the result against a checklist.</p><p class="small" data-ed="pd">The reviewer loop from chapter 17, in either direction.</p></td></tr>
+<tr><th scope="row">Wake on demand</th><td><p>The server sleeps. A schedule or a request wakes it, the batch runs, it sleeps again.</p><p class="small" data-ed="pd">Wake-on-LAN from an always-on small device.</p></td></tr>
+<tr><th scope="row">One model, many jobs</th><td><p>The same model appears as legal reader, invoice clerk and code reviewer, each with its own instructions and skills.</p><p class="small" data-ed="pd">Separate system prompts or skills; one model in memory.</p></td></tr>
+<tr><th scope="row">The offline kit</th><td><p>A laptop or mini PC with a small model for sites with no internet, or where nothing may be connected.</p><p class="small" data-ed="pd">A small Gemma or Qwen in LM Studio or llama.cpp.</p></td></tr>
 </tbody>
 </table></div>
 

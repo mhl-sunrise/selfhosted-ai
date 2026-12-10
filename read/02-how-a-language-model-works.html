@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body class="chapter">
+<body class="ed-p chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
   <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
@@ -23,7 +23,7 @@
 <p class="num" aria-hidden="true">02</p>
 <h1>How a language model works</h1>
 <p class="lead">Give me ten minutes and I'll show you what is actually inside the file. Everything after this chapter leans on it, so it's worth going slowly.</p>
-<p class="meta"><span>Chapter 2 of 19</span><span>4 min read</span><span>Practitioner Edition</span></p>
+<div class="row"><p class="meta"><span>Chapter 2 of 19</span><span>4 min read</span></p><nav class="seg eds" aria-label="Edition"><a href="explorer/02-how-a-language-model-works.html">Explorer</a><span aria-current="true">Practitioner</span><a href="developer/02-how-a-language-model-works.html">Developer</a></nav></div>
 </header>
 <h2 id="it-predicts-the-next-piece-of-text">It predicts the next piece of text</h2>
 
@@ -80,6 +80,8 @@
 
 <p>The consequence is practical. An MoE model needs the memory of a big model but runs at the speed of a small one. And because most of it sits idle at any moment, the idle parts can live in ordinary system memory with only a modest slowdown. That's how people run models far larger than their graphics card.</p>
 
+
+
 <aside class="note" data-kind="watch">
 <p class="note-label">Watch out</p>
 <p>A model doesn't know what it doesn't know. When it lacks a fact it will often produce a fluent, confident, wrong answer. This is called <strong>hallucination</strong>. It gets rarer with bigger models and with access to real documents (<a href="15-working-with-it-every-day.html">chapter 15</a>), but it never reaches zero. Anything that matters gets checked.</p>
@@ -104,7 +106,7 @@
 </main>
 <nav class="here" aria-label="On this page"><p>On this page</p><a href="#it-predicts-the-next-piece-of-text">It predicts the next piece of text</a><a href="#parameters-the-size-of-the-brain">Parameters: the size of the brain</a><a href="#open-weights-what-you-can-download">&quot;Open weights&quot;: what you can download</a><a href="#three-abilities-to-look-for">Three abilities to look for</a><a href="#dense-and-mixture-of-experts">Dense and mixture-of-experts</a></nav>
 </div>
-<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>. All three editions can be read online or <a href="../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
 <script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

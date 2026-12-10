@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The engine · Explorer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="The program that loads the model and makes it answer. About ten of them matter, and you'll most likely run one.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-e chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html" aria-current="page"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Part II · Building it</p>
+<p class="num" aria-hidden="true">08</p>
+<h1>The engine</h1>
+<p class="lead">The program that loads the model and makes it answer. About ten of them matter, and you'll most likely run one.</p>
+<div class="row"><p class="meta"><span>Chapter 8 of 19</span><span>2 min read</span></p><nav class="seg eds" aria-label="Edition"><span aria-current="true">Explorer</span><a href="../08-the-engine.html">Practitioner</a><a href="../developer/08-the-engine.html">Developer</a></nav></div>
+</header>
+<p>A model file does nothing by itself. An <strong>engine</strong> (also called a runtime or inference server) loads it into memory, runs the arithmetic, and offers the result to other programs. Two engines running the same model give the same quality of answers. They differ in speed, in how many people they can serve at once, in which hardware they support, and in how much they ask of you.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>The model is a film. The engine is the player. Any decent player shows the same film; some are simpler to use, some handle a cinema full of viewers, some only work on one brand of screen.</p>
+</aside>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Engine</th><th>What it is</th><th>Choose it when</th><th>The catch</th></tr></thead>
+<tbody>
+<tr><th scope="row">llama.cpp</th><td>The foundation most others build on. Runs on anything: NVIDIA, AMD, Apple, even no graphics card. Can split a model between card and RAM.</td><td>One machine, a handful of users, and you want control and the newest models first.</td><td>Many settings. Not built for dozens of simultaneous users.</td></tr>
+<tr><th scope="row">Ollama</th><td>A friendly wrapper around llama.cpp. One command downloads and starts a model.</td><td>Your first day. Personal machines.</td><td>Trails llama.cpp by weeks and defaults to a small context. In a December 2026 test it matched llama.cpp's speed for one user and fitted a smaller context (131,000 tokens against 229,000).</td></tr>
+<tr><th scope="row">LM Studio</th><td>A desktop app with a built-in model browser and chat window.</td><td>Exploring on a Windows PC or Mac with no command line.</td><td>Not open source. A personal tool more than a server.</td></tr>
+<tr><th scope="row">vLLM</th><td>A server-grade engine built to answer many requests at the same moment.</td><td>Ten or more simultaneous users, or a fleet of agents.</td><td>The whole model must fit in VRAM. NVIDIA-first. More setup.</td></tr>
+
+<tr><th scope="row">MLX</th><td>Apple's own framework, used by several Mac apps.</td><td>You're on a Mac.</td><td>Mac only.</td></tr>
+
+
+
+
+<tr><th scope="row">ComfyUI</th><td>The engine for image, video and audio models. You connect boxes on a canvas into a workflow.</td><td>Any picture or video generation.</td><td>A learning curve of its own.</td></tr>
+</tbody>
+</table></div>
+
+
+<h2 id="which-one-then">Which one, then</h2>
+
+<ol class="flow">
+<li><strong>Just trying it out</strong> Ollama or LM Studio</li>
+<li><strong>One box, small team</strong> llama.cpp</li>
+<li><strong>Many users at once</strong> vLLM or SGLang</li>
+</ol>
+
+<p>Most self-hosted setups live in the middle box for years. llama.cpp reached version 1.0 in November 2026, supports new models within days of release, and handles a team of five without complaint. Move right only when people start waiting in a queue.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<aside class="note" data-kind="field">
+<p class="note-label">Field note · The author's own servers</p>
+<p>On an RTX 5090 running Qwen3.8-27B, switching on the model's built-in speed-up (MTP) measured 1.97 times the writing speed. One flag. Measure before and after on your own box; published figures for other cards range from 1.3 to 2 times.</p>
+</aside>
+
+<aside class="note" data-kind="case">
+<p class="note-label">Case · The 12-person accounting firm</p>
+<p>llama.cpp. Twelve people work there, but only two or three ask at the same moment.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Ask which engine is used and what the context window is set to. If nobody knows the second answer, it's the default, and that's a problem.</li>
+
+
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>The engine doesn't change how smart the model is, only how fast, for how many people, on which hardware. Start with llama.cpp.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="07-where-models-live.html"><span>Previous</span>Where models live</a><a rel="next" href="09-installing-it.html"><span>Next</span>Installing it: let an AI do the work</a>
+</nav>
+</main>
+
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Explorer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-explorer-2026.12.10.pdf">Explorer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+</body>
+</html>

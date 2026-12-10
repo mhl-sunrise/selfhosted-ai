@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware: the box · Developer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="The best consumer graphics card launched at €2,099 (DKK 15,700) and now costs over €7,000 (DKK 52,300). This chapter shows what the money buys at three…">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-d chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html" aria-current="page"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Part II · Building it</p>
+<p class="num" aria-hidden="true">04</p>
+<h1>Hardware: the box</h1>
+<p class="lead">The best consumer graphics card launched at €2,099 (DKK 15,700) and now costs over €7,000 (DKK 52,300). This chapter shows what the money buys at three budget levels, with measured speeds, so you can see what each step up gets you.</p>
+<div class="row"><p class="meta"><span>Chapter 4 of 19</span><span>7 min read</span></p><nav class="seg eds" aria-label="Edition"><a href="../explorer/04-hardware.html">Explorer</a><a href="../04-hardware.html">Practitioner</a><span aria-current="true">Developer</span></nav></div>
+</header>
+<h2 id="why-a-graphics-card">Why a graphics card</h2>
+
+<p>Why a graphics card and not just a fast processor? Running a model means doing the same simple arithmetic on billions of numbers for every token. Graphics cards (GPUs) were built to do simple arithmetic on millions of pixels at once, so they turn out to be ideal for AI. A normal processor can run a model too, at about a tenth of the speed.</p>
+
+<p>What matters on the card is its memory, <strong>VRAM</strong>. From <a href="03-four-numbers.html">chapter 3</a>: the model must fit in VRAM to be fast. So you shop for gigabytes of VRAM first and everything else second.</p>
+
+<aside class="note" data-kind="rule">
+<p class="note-label">Rule of thumb</p>
+<p>16 GB of VRAM is the entry ticket. 24–32 GB is where a self-hosted assistant becomes useful for real work. Beyond 32 GB you leave consumer graphics cards and the price jumps sharply.</p>
+</aside>
+
+<h2 id="a-warning-about-prices">A warning about prices</h2>
+
+<p>A heads-up before you look at prices: you're reading this in the middle of a memory shortage. AI data centres are buying most of the world's memory chips, and everything that contains memory has become expensive: graphics cards, RAM and SSDs. The flagship RTX 5090 launched at €2,099 (DKK 15,700) and sells for over €7,000 (DKK 52,300) in Europe in December 2026. A 64 GB kit of RAM that cost under $200 in the US in 2025 costs about $1,000 (≈ €920, DKK 6,880) there now. Analysts don't expect real relief before 2027–2028.</p>
+
+<p>This changes the advice. A year ago the answer was "buy the biggest card". Today the sensible answer is the middle build below, and for many teams, renting (end of this chapter).</p>
+
+<h2 id="three-builds-for-qwen-4">Three builds for Qwen 4</h2>
+
+<p>The target model is <strong>Qwen4-35B-A3B</strong>, the first downloadable Qwen 4, released on 3 December 2026. At the usual 4-bit setting it needs about 22 GB of memory while running.</p>
+
+<div class="cards">
+<div class="card">
+<h3>Starter</h3>
+<p>≈ €2,000 (DKK 14,900)</p>
+<p><strong>16 GB VRAM</strong></p>
+<ul>
+<li>1× RTX 5060 Ti 16 GB</li>
+<li>6-core CPU (Ryzen 5 class)</li>
+<li>32 GB DDR5</li>
+<li>1 TB NVMe SSD</li>
+<li>750 W power supply</li>
+</ul>
+<p><strong>Measured:</strong> Qwen3.8-27B at 4-bit writes 28 tokens/s, 50 with the built-in speed-up, at a small context. Qwen 4 needs part of the model in system RAM here; no published test yet.</p>
+<p><em>For: learning, one user, light work.</em></p>
+</div>
+<div class="card">
+<h3>Sweet spot</h3>
+<p>≈ €3,800 (DKK 28,400)</p>
+<p><strong>32 GB VRAM</strong></p>
+<ul>
+<li>2× RTX 5060 Ti 16 GB</li>
+<li>6–8-core CPU</li>
+<li>64 GB DDR5</li>
+<li>2 TB NVMe SSD</li>
+<li>850 W power supply</li>
+<li>Board with two full-length slots</li>
+</ul>
+<p><strong>Measured:</strong> Qwen3.8-27B at 4-bit writes 25 tokens/s, 43–76 with the speed-up, with up to 229,000 tokens of context. Qwen 4 at 4-bit needs about 22 GB, so it fits on the two cards.</p>
+<p><em>For: a small team, daily use.</em></p>
+</div>
+<div class="card">
+<h3>Workstation</h3>
+<p>≈ €11,500 (DKK 85,900)</p>
+<p><strong>32 GB VRAM, FAST</strong></p>
+<ul>
+<li>1× RTX 5090 32 GB</li>
+<li>High-end CPU</li>
+<li>128 GB DDR5</li>
+<li>4 TB NVMe SSD</li>
+<li>1,200 W power supply</li>
+</ul>
+<p><strong>Measured:</strong> Qwen 4 at 4-bit writes 175 tokens/s, 224 with the speed-up. Room for 6-bit files too. The large RAM lets experimental engines run far bigger models.</p>
+<p><em>For: developers running agents all day.</em></p>
+</div>
+</div>
+<p class="small">Totals are estimates built from the component prices below. Graphics card, RAM and SSD prices were checked; processor, board, power supply and case are typical figures. Expect ±15%.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>Compare the first two builds: the second card adds no speed. It adds room, for a better-quality file and a far longer context. The middle and the expensive build hold the same size of brain; the expensive one thinks several times faster and costs about three times as much. Whether that speed earns its price depends on who is waiting for it. Someone asking a few questions a day barely notices. Someone running agents all day waits on the machine constantly.</p>
+</aside>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Component</th><th>Price, Dec 2026</th><th>Note</th></tr></thead>
+<tbody>
+<tr><th scope="row">RTX 5060 Ti 16 GB</th><td>≈ €800 (DKK 5,980)</td><td>Launched at €463 (DKK 3,460). The cheapest new route to 16 GB on NVIDIA.</td></tr>
+<tr><th scope="row">RTX 5070 Ti 16 GB</th><td>≈ €1,330 (DKK 9,940)</td><td>Same memory as the 5060 Ti, about twice the speed.</td></tr>
+<tr><th scope="row">Radeon AI PRO R9700 32 GB</th><td>≈ $1,800–2,300 (≈ €1,660–2,120, DKK 12,400–15,800) (US)</td><td>32 GB on one AMD card. Launched at $1,299 (≈ €1,200, DKK 8,940). Fewer engines support AMD.</td></tr>
+<tr><th scope="row">RTX 5090 32 GB</th><td>≈ €7,000+ (DKK 52,300+)</td><td>Fastest consumer card. Launched at €2,099 (DKK 15,700).</td></tr>
+<tr><th scope="row">DDR5 RAM, 32 GB / 64 GB</th><td>≈ $440 (≈ €405, DKK 3,030) / $1,000 (≈ €920, DKK 6,880) (US)</td><td>Roughly four times the 2025 price.</td></tr>
+<tr><th scope="row">NVMe SSD, 2 TB</th><td>≈ $280–310 (≈ €258–285, DKK 1,930–2,130) (US)</td><td>Models are 20–60 GB each; 1 TB fills quickly.</td></tr>
+</tbody>
+</table></div>
+<p class="small">DKK figures are conversions at €1 = DKK 7.47 (7 December 2026), not Danish shop prices. Danish VAT is 25%, Slovak VAT 23%, and shop prices differ. Check a local retailer on the day you order. Dollar prices are US prices before sales tax, converted at $1 = €0.92 = DKK 6.88; prices in Denmark and Slovakia include VAT.</p>
+
+<h2 id="things-that-surprise-first-time-builders">Things that surprise first-time builders</h2>
+
+<ul>
+<li><strong>Two cards add memory, not speed.</strong> A model spread over two 16 GB cards runs at about the speed of one of them. You buy the second card to fit a bigger model.</li>
+<li><strong>NVIDIA is the safe choice.</strong> Almost all AI software is written for NVIDIA's CUDA system first. AMD cards work well with llama.cpp and cost less per gigabyte, but several engines (<a href="08-the-engine.html">chapter 8</a>) don't support them or lag behind.</li>
+<li><strong>The motherboard matters for two cards.</strong> You need two physical full-length slots with space between them, and a power supply with enough connectors.</li>
+<li><strong>The processor barely matters.</strong> A mid-range six-core is fine. Spend the difference on memory.</li>
+<li><strong>System RAM is your overflow.</strong> When a model is slightly too large for the cards, RAM catches the rest. 64 GB gives real headroom.</li>
+<li><strong>It's a server.</strong> It will sit in a cupboard with no screen. Plan for noise, airflow and a network cable.</li>
+<li><strong>The shop may not build it.</strong> Retailers' assembly services often cover only their standard gaming configurations. Ask before you order, or plan an afternoon to assemble it.</li>
+</ul>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">Under the hood</p>
+<p><strong>PCIe lanes.</strong> Consumer boards split the main slot x8/x8 or run the second slot at x4 from the chipset. For inference this is fine: the link is busy only while loading the model. Check that the second slot is electrically at least x4 and not shared with an M.2 socket you need.</p>
+<p><strong>Blackwell needs current software.</strong> RTX 50 cards need NVIDIA driver 570 or newer, and building GPU code from source needs the CUDA 13 toolkit. Guides written for CUDA 12 fail on these cards with confusing compile errors.</p>
+<p><strong>Power.</strong> An RTX 5060 Ti is rated at 180 W, an RTX 5090 at 575 W. On the two-card build, one test measured 3.3 kWh per million generated tokens with llama.cpp and 2.6 kWh with vLLM. Measure your own idle draw with a plug-in meter; it decides the yearly bill more than the work does.</p>
+</aside>
+
+<h2 id="the-alternatives-to-a-pc-with-graphics-cards">The alternatives to a PC with graphics cards</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Option</th><th>Price (US list)</th><th>Why you would, and why not</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mac Studio, M5 Max, 128 GB</th><td>≈ $5,100–5,400 (≈ €4,690–4,970, DKK 35,100–37,200)</td><td>Memory is shared between system and graphics, so it holds very large models. Silent, tiny, no assembly. No NVIDIA software, so some engines and most video tools are out.</td></tr>
+<tr><th scope="row">Mini PC with Ryzen AI Max+ 395, 128 GB</th><td>≈ $3,500–4,000 (≈ €3,220–3,680, DKK 24,100–27,500)</td><td>The cheapest way to 128 GB. Holds big models, runs them slowly.</td></tr>
+<tr><th scope="row">NVIDIA DGX Spark, 128 GB</th><td>≈ $6,950 (≈ €6,390, DKK 47,800)</td><td>Small box with full NVIDIA software. Similar speed to the mini PC for generation; better for developers who need CUDA.</td></tr>
+<tr><th scope="row">Rented GPU server</th><td>per hour</td><td>No purchase, any size. The data sits on someone else's machine, so choose an EU provider and read the contract.</td></tr>
+<tr><th scope="row">Hosted open models (pay per token)</th><td>per use</td><td>A provider runs Qwen or DeepSeek for you. Cheapest per token and the way to test before buying. EU clouds such as IONOS, Scaleway and OVHcloud offer open models; check their current lists. Same privacy question as any cloud service.</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="rule">
+<p class="note-label">Rule of thumb</p>
+<p>Before you buy anything, spend an afternoon using the exact model you plan to run through a hosted provider such as OpenRouter. If Qwen 4 can't do your task there, it won't do it under your desk either.</p>
+</aside>
+
+
+
+<aside class="note" data-kind="case">
+<p class="note-label">Case · The 12-person accounting firm</p>
+<p>Before ordering, the firm ran ten real tasks through a rented copy of the model. Seven answers were good enough. Three were not, and those three kinds of task stay with the cloud plan. Then it ordered the sweet-spot build and assembled it in an afternoon.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Run ten real tasks through a rented copy of your model before ordering anything. Template 1 at the back is the sheet for it.</li>
+<li>Choose by VRAM: decide which model has to fit, then pick the build that holds it.</li>
+<li>Ask the shop whether it assembles two-card builds, and check that the board has two full-length slots.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>If you build, memory matters more than speed: VRAM decides which models fit at all. And you can try any model in the cloud before paying for hardware.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="03-four-numbers.html"><span>Previous</span>Four numbers that decide everything</a><a rel="next" href="05-operating-system.html"><span>Next</span>The operating system</a>
+</nav>
+</main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#why-a-graphics-card">Why a graphics card</a><a href="#a-warning-about-prices">A warning about prices</a><a href="#three-builds-for-qwen-4">Three builds for Qwen 4</a><a href="#things-that-surprise-first-time-builders">Things that surprise first-time builders</a><a href="#the-alternatives-to-a-pc-with-graphics-cards">The alternatives to a PC with graphics cards</a></nav>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Developer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-developer-2026.12.10.pdf">Developer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
+</body>
+</html>

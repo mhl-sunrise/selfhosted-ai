@@ -21,13 +21,13 @@
 <p>Hugging Face is the library where the books are. GitHub is the workshop where the tools are made. Civitai is the art club. OpenRouter is the tasting counter where you try before you buy.</p>
 </aside>
 
-<h2>The people who shrink the models</h2>
+<h2 data-ed="pd">The people who shrink the models</h2>
 
-<p>Labs publish models in full size. The compressed (quantized) files you actually run are usually made by someone else and published on Hugging Face within hours. A few names are worth recognising because their files are reliable: <strong>Unsloth</strong>, <strong>bartowski</strong> and <strong>ggml-org</strong> (the llama.cpp team itself). When a model page offers many versions, pick one from these or from the lab's own account.</p>
+<p data-ed="pd">Labs publish models in full size. The compressed (quantized) files you actually run are usually made by someone else and published on Hugging Face within hours. A few names are worth recognising because their files are reliable: <strong>Unsloth</strong>, <strong>bartowski</strong> and <strong>ggml-org</strong> (the llama.cpp team itself). When a model page offers many versions, pick one from these or from the lab's own account.</p>
 
-<h2>File formats</h2>
+<h2 data-ed="pd">File formats</h2>
 
-<div class="table-wrap"><table>
+<div class="table-wrap" data-ed="pd"><table>
 <thead><tr><th>Format</th><th>Used by</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><th scope="row">GGUF</th><td>llama.cpp, Ollama, LM Studio</td><td>One file with everything inside. The standard for single machines.</td></tr>
@@ -42,7 +42,7 @@
 <p>A model file is a download from the internet like any other. Stick to <strong>GGUF</strong> and <strong>safetensors</strong> files, which contain only data. Older formats (<code>.ckpt</code>, <code>.pt</code>, <code>.bin</code>) can carry hidden program code. Download from the lab's official account or a well-known name, and be suspicious of a "leaked" or "uncensored" version from an account created last week.</p>
 </aside>
 
-<aside class="note" data-kind="try">
+<aside class="note" data-kind="try" data-ed="pd">
 <p class="note-label">Try it</p>
 <p>Open the Hugging Face page of <code>Qwen/Qwen4-35B-A3B</code>. Find the licence in the header, the hardware notes in the text, and under "Quantizations" in the side panel the list of ready-made compressed versions. That page layout is the same for every model you'll ever evaluate.</p>
 </aside>
@@ -51,7 +51,7 @@
 <p class="note-label">Do this</p>
 <ul>
 <li>Open your model's page on Hugging Face. Find the licence and write down the exact identifier (the reference section lists them).</li>
-<li>Download only GGUF or safetensors files, from the lab or a known quantizer.</li>
+<li data-ed="pd">Download only GGUF or safetensors files, from the lab or a known quantizer.</li>
 </ul>
 </aside>
 

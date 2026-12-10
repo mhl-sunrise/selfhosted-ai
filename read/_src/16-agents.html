@@ -57,6 +57,19 @@
 </tbody>
 </table></div>
 
+<h3 data-ed="d">Headless runs</h3>
+
+<p data-ed="d">Every serious agent can run without a window, which is what makes scheduling and orchestration possible. It takes a prompt, works, prints the result and exits.</p>
+
+<pre data-ed="d"><code># one-shot runs from a script, cron job or another agent
+opencode run "Read TICKET-142.md, implement it, run the tests, write RESULT-142.md"
+claude -p "Review the diff in RESULT-142.md against TICKET-142.md. Reply ACCEPT or list fixes."
+
+# the old reliable for long sessions: a terminal that survives disconnects
+ssh ai-box -t "tmux new -A -s work"</code></pre>
+
+<p data-ed="d">Put limits around unattended runs: a maximum number of steps, a time limit, a dedicated system user with no access outside its project folder, and git so that every change can be undone.</p>
+
 <aside class="note" data-kind="watch"><p class="note-label">Watch out</p>
 <p>Agents fail in recognisable ways. They loop on the same failing step. They declare success without checking. They "fix" a failing test by deleting it. They drift from the task into tidying things nobody asked about. None of this is malice; it's a weak grasp of the goal. Clear finish lines, automatic checks and a reviewer (the next chapter) catch nearly all of it.</p>
 </aside>
@@ -68,7 +81,7 @@
 <aside class="note" data-kind="do"><p class="note-label">Do this</p>
 <ul>
 <li>Give an agent one small task that has a test. Read its full log once, start to finish.</li>
-<li>Set a step limit and a time limit before any unattended run, and work in a folder under version control.</li>
+<li data-ed="pd">Set a step limit and a time limit before any unattended run, and work in a folder under version control.</li>
 </ul>
 </aside>
 

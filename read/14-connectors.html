@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body class="chapter">
+<body class="ed-p chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
   <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
@@ -23,7 +23,7 @@
 <p class="num" aria-hidden="true">14</p>
 <h1>Connectors: plugging in your business</h1>
 <p class="lead">Email, calendar, CRM, accounting, time tracking: the systems where the real work lives. Here's how the AI gets to them, and how to let it in without handing over the keys.</p>
-<p class="meta"><span>Chapter 14 of 19</span><span>3 min read</span><span>Practitioner Edition</span></p>
+<div class="row"><p class="meta"><span>Chapter 14 of 19</span><span>3 min read</span></p><nav class="seg eds" aria-label="Edition"><a href="explorer/14-connectors.html">Explorer</a><span aria-current="true">Practitioner</span><a href="developer/14-connectors.html">Developer</a></nav></div>
 </header>
 <p>A <strong>connector</strong> is a ready-made link between an AI app and one specific product: Google Drive, Outlook, Slack, HubSpot, GitHub, your database. Under the surface most connectors today are MCP servers from the last chapter with a friendlier name and a sign-in screen.</p>
 
@@ -67,6 +67,8 @@
 <p>With a local model, a connector brings the data to your box and the thinking happens there. Your CRM records are read by a model in your own cupboard. That's what self-hosting changes about privacy, and it holds only as long as the model doing the reading is the local one.</p>
 </aside>
 
+
+
 <aside class="note" data-kind="case"><p class="note-label">Case · The 12-person accounting firm</p>
 <p>First connection: the document archive, read-only, through its own account. Second, a month later: the time-tracking system.</p>
 </aside>
@@ -89,7 +91,7 @@
 </main>
 <nav class="here" aria-label="On this page"><p>On this page</p><a href="#where-connectors-come-from">Where connectors come from</a><a href="#other-ways-in">Other ways in</a><a href="#four-rules-before-you-connect-anything">Four rules before you connect anything</a></nav>
 </div>
-<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>. All three editions can be read online or <a href="../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
 <script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

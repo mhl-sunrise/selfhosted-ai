@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The apps · Explorer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="What people actually open. There are two kinds: chat apps you talk to, and agents that do things. Here's who is who, and how to match an app to a person.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-e chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html" aria-current="page"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Part III · Using it</p>
+<p class="num" aria-hidden="true">11</p>
+<h1>The apps</h1>
+<p class="lead">What people actually open. There are two kinds: chat apps you talk to, and agents that do things. Here's who is who, and how to match an app to a person.</p>
+<div class="row"><p class="meta"><span>Chapter 11 of 19</span><span>3 min read</span></p><nav class="seg eds" aria-label="Edition"><span aria-current="true">Explorer</span><a href="../11-the-apps.html">Practitioner</a><a href="../developer/11-the-apps.html">Developer</a></nav></div>
+</header>
+<p>Nobody types API requests by hand. You use an app that does it for you. Nearly all the good ones are free and open source, and since they all use the same three settings from the last chapter, you can try several against the same model in an afternoon.</p>
+
+<h2 id="chat-apps-a-private-chatgpt">Chat apps: a private ChatGPT</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>App</th><th>What it is</th><th>Pick it when</th></tr></thead>
+<tbody>
+<tr><th scope="row">Open WebUI</th><td>A web app installed on the server. Everyone opens it in a browser and logs in. Looks and feels like ChatGPT, with accounts, shared prompts and document upload.</td><td>A team wants one shared, familiar chat. The most widely used option by far.</td></tr>
+<tr><th scope="row">AnythingLLM</th><td>A desktop app (also available as a server). Built around "workspaces": drop documents in, ask questions about them.</td><td>The job is mostly working with files, and users should install nothing but one app.</td></tr>
+<tr><th scope="row">LibreChat</th><td>A web app that handles many AI providers side by side and plugs into company login systems.</td><td>You mix local and commercial models and need proper user management.</td></tr>
+<tr><th scope="row">Jan · LM Studio</th><td>Simple desktop apps that can also run a small model on the same computer.</td><td>One person, one laptop, no server.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="agents-apps-that-act">Agents: apps that act</h2>
+
+<p>An agent app gives the model tools (read files, run commands, search the web, call your systems) and lets it work through a task in several steps. <a href="16-agents.html">Chapter 16</a> explains how that works; here's who is who.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Agent</th><th>What it is</th><th>Pick it when</th></tr></thead>
+<tbody>
+<tr><th scope="row">OpenCode</th><td>A coding agent for the terminal, with a desktop app. Works with any model. The most popular open-source coding agent.</td><td>Developers who want a Claude Code-style tool running on their own model.</td></tr>
+<tr><th scope="row">Cline · Kilo Code</th><td>Coding agents that live inside the VS Code editor. They show each change and ask before making it.</td><td>Developers who prefer to stay in the editor and approve step by step.</td></tr>
+<tr><th scope="row">Goose</th><td>A general-purpose agent with a desktop app. Built around MCP from the start, with dozens of ready-made extensions.</td><td>Non-developers who want an assistant that can work with files and connected systems.</td></tr>
+<tr><th scope="row">Hermes Agent</th><td>An always-on personal agent from Nous Research. Runs in the background, keeps a memory, writes down procedures it has learned, runs scheduled jobs, and talks to you through Telegram, Slack, email and some twenty other channels.</td><td>You want an assistant you message from your phone, and that works while you're away.</td></tr>
+<tr><th scope="row">Claude Code · Codex</th><td>The commercial coding agents from Anthropic and OpenAI. Both can be pointed at a local model.</td><td>You already know the tool and want to use it with private data.</td></tr>
+
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>A chat app is a colleague you ask questions. An agent is a colleague you give a job. Same brain behind both; the difference is whether you gave them hands.</p>
+</aside>
+
+<h2 id="matching-app-to-person">Matching app to person</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Who and what</th><th>A good fit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Office staff asking questions about documents</th><td>AnythingLLM, or Open WebUI if you want it in the browser</td></tr>
+<tr><th scope="row">A team that wants a private ChatGPT</th><td>Open WebUI</td></tr>
+<tr><th scope="row">Developers writing and changing code</th><td>OpenCode in the terminal, Cline in the editor</td></tr>
+<tr><th scope="row">Consultants who need data pulled from business systems into spreadsheets</th><td>Goose with the right connectors (<a href="14-connectors.html">chapter 14</a>)</td></tr>
+<tr><th scope="row">One person who wants an assistant on their phone</th><td>Hermes Agent</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="rule">
+<p class="note-label">Rule of thumb</p>
+<p>Split apps by job, not by model. One model on one box can serve a file-chat app for the office, a coding agent for the developers and a messaging agent for the boss, all at once.</p>
+</aside>
+
+
+
+
+
+
+
+
+
+<aside class="note" data-kind="field">
+<p class="note-label">Field note · The author's own servers</p>
+<p>Two things from daily use. Claude Code pointed at a local Qwen needed a chat-template override and the model's thinking switched off before it behaved, so when an agent acts strangely with a local model, suspect the template before the model. And splitting apps by job has worked better for me than one app for everything: AnythingLLM for people working with files, OpenCode for coding, both on the same server.</p>
+</aside>
+
+<aside class="note" data-kind="case">
+<p class="note-label">Case · The 12-person accounting firm</p>
+<p>AnythingLLM on every desk for questions about documents. OpenCode for the one person who writes scripts.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Install one chat app for everyone and one agent for the person who will push it hardest.</li>
+
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Chat apps answer, agents act. They all plug into the same socket, so choose one per job and change your mind freely.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="10-the-api.html"><span>Previous</span>The API: how you talk to it</a><a rel="next" href="12-secure-remote-access.html"><span>Next</span>Secure remote access</a>
+</nav>
+</main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#chat-apps-a-private-chatgpt">Chat apps: a private ChatGPT</a><a href="#agents-apps-that-act">Agents: apps that act</a><a href="#matching-app-to-person">Matching app to person</a></nav>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Explorer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-explorer-2026.12.10.pdf">Explorer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
+</body>
+</html>

@@ -43,6 +43,17 @@
 <p>You're giving an AI administrator rights on a computer. Do it on the new, empty machine, not on one that holds your company data. Have it show the plan before acting. Keep its permission prompts switched on for anything that deletes or overwrites. And remember that the commercial model doing the installing sees what is on that machine, which is one more reason to do this before any private data arrives.</p>
 </aside>
 
+<aside class="note" data-kind="plain" data-ed="e">
+<p class="note-label">Ask your IT person</p>
+<p>"Can I see the test results for each stage?" and "If you're away, where is the page that tells someone else how to restart it?" A setup without those two things is a hobby project, however well it runs today.</p>
+</aside>
+
+<aside class="note" data-kind="plain" data-ed="d">
+<p class="note-label">Under the hood</p>
+<p>Typical failures an agent resolves in minutes and a human in hours: the distribution's CUDA toolkit being too old for RTX 50 cards (they need 13.x); a newer GCC rejecting headers in an older CUDA release; a chat template that doesn't match what a client expects, which shows up as tool calls printed as plain text; reasoning output confusing a client that expects only the answer; a model that loads on the wrong card order. Ask for the fix and the cause in the runbook, because you'll meet them again at the next update.</p>
+<p>Keep the server settings in a file under version control rather than in a long command line. The next model release then becomes a one-line change you can review and roll back.</p>
+</aside>
+
 <aside class="note" data-kind="field">
 <p class="note-label">Field note · The author's own servers</p>
 <p>In August 2026 an install on a new RTX 5090 stalled because CUDA 12.4 was too old for that card generation. It needed CUDA toolkit 13.1. This is what gate A is for: the agent has to prove the card works before anything is built on top of it.</p>

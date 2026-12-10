@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact names: look it up · Developer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="The precise identifier of every model and tool in this guide, so that a search finds the real thing and not a copy.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-d chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html" aria-current="page"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Reference</p>
+
+<h1>Exact names: look it up</h1>
+<p class="lead">The precise identifier of every model and tool in this guide, so that a search finds the real thing and not a copy.</p>
+<div class="row"><p class="meta"><span>2 min read</span></p><nav class="seg eds" aria-label="Edition"><a href="../explorer/ref-exact-names.html">Explorer</a><a href="../ref-exact-names.html">Practitioner</a><span aria-current="true">Developer</span></nav></div>
+</header>
+<p>Popular models attract look-alikes: re-uploads, modified versions and outright fakes with almost the same name. The safe way to find a model is by its full identifier on Hugging Face, written <code>publisher/model-name</code>. Type it into the search box at <a href="https://huggingface.co">huggingface.co</a> or add it after <code>huggingface.co/</code> in the address bar. The publisher part matters as much as the model part.</p>
+
+<h2 id="text-and-reasoning-models">Text and reasoning models</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Name used in this guide</th><th>Exact identifier on Hugging Face</th><th>Publisher</th></tr></thead>
+<tbody>
+<tr><th scope="row">Qwen4-35B-A3B</th><td><p><code>Qwen/Qwen4-35B-A3B</code></p><p class="small">ready-to-run files: <code>ggml-org/Qwen4-35B-A3B-GGUF</code>, <code>unsloth/Qwen4-35B-A3B-GGUF</code> · Ollama: <code>qwen4</code></p></td><td>Alibaba</td></tr>
+<tr><th scope="row">Qwen3.8-27B</th><td><code>Qwen/Qwen3.8-27B</code></td><td>Alibaba</td></tr>
+<tr><th scope="row">Qwen3.8-Flash-Next</th><td><code>Qwen/Qwen3.8-Flash-Next</code></td><td>Alibaba</td></tr>
+<tr><th scope="row">Qwen3-Coder-Next</th><td><code>Qwen/Qwen3-Coder-Next</code></td><td>Alibaba</td></tr>
+<tr><th scope="row">DeepSeek-V4.1-Flash</th><td><code>deepseek-ai/DeepSeek-V4.1-Flash</code></td><td>DeepSeek</td></tr>
+<tr><th scope="row">DeepSeek-V4-Pro</th><td><code>deepseek-ai/DeepSeek-V4-Pro</code></td><td>DeepSeek</td></tr>
+<tr><th scope="row">Gemma 4</th><td><p><code>google/gemma-4-31B-it</code>, <code>google/gemma-4-26B-A4B-it</code>, <code>google/gemma-4-E4B-it</code>, <code>google/gemma-4-E2B-it</code></p><p class="small">all sizes: collection <code>google/gemma-4</code></p></td><td>Google</td></tr>
+<tr><th scope="row">gpt-oss</th><td><code>openai/gpt-oss-20b</code>, <code>openai/gpt-oss-120b</code></td><td>OpenAI</td></tr>
+<tr><th scope="row">GLM-5.3</th><td><code>zai-org/GLM-5.3</code>, <code>zai-org/GLM-5.3-Flash</code></td><td>Z.ai</td></tr>
+<tr><th scope="row">MiniMax M3</th><td><code>MiniMaxAI/MiniMax-M3</code></td><td>MiniMax</td></tr>
+<tr><th scope="row">Inkling 2 Mini</th><td><code>thinkingmachines/Inkling-2-Mini</code></td><td>Thinking Machines Lab</td></tr>
+<tr><th scope="row">Devstral Small 2</th><td><code>mistralai/Devstral-Small-2-24B-Instruct-2512</code></td><td>Mistral AI</td></tr>
+<tr><th scope="row">Kimi K3 · Mistral Large 4 · Muse Glimmer · Llama 4</th><td><p class="small">Find these on the publisher's own page: <code>moonshotai</code>, <code>mistralai</code>, <code>meta-llama</code></p></td><td>Moonshot AI · Mistral AI · Meta</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="image-video-and-sound-models">Image, video and sound models</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Name used in this guide</th><th>Exact identifier on Hugging Face</th><th>Publisher</th></tr></thead>
+<tbody>
+<tr><th scope="row">FLUX.2 [dev] · FLUX.2 klein 4B</th><td><code>black-forest-labs/FLUX.2-dev</code>, <code>black-forest-labs/FLUX.2-klein-4B</code></td><td>Black Forest Labs</td></tr>
+<tr><th scope="row">FLUX 3 Image Klein</th><td><code>black-forest-labs/flux-3-image-klein</code></td><td>Black Forest Labs</td></tr>
+<tr><th scope="row">Qwen-Image</th><td><code>Qwen/Qwen-Image-2512</code>, <code>Qwen/Qwen-Image-Edit-2511</code></td><td>Alibaba</td></tr>
+<tr><th scope="row">Z-Image Turbo</th><td><code>Tongyi-MAI/Z-Image-Turbo</code></td><td>Alibaba Tongyi</td></tr>
+<tr><th scope="row">Stable Diffusion</th><td><code>stabilityai/stable-diffusion-xl-base-1.0</code>, <code>stabilityai/stable-diffusion-3.5-large</code></td><td>Stability AI</td></tr>
+<tr><th scope="row">Wan 2.2</th><td><code>Wan-AI/Wan2.2-TI2V-5B</code>, <code>Wan-AI/Wan2.2-T2V-A14B</code></td><td>Alibaba</td></tr>
+<tr><th scope="row">LTX-2.5</th><td><code>Lightricks/LTX-2.5</code></td><td>Lightricks</td></tr>
+<tr><th scope="row">HunyuanVideo 1.5</th><td><code>tencent/HunyuanVideo-1.5</code></td><td>Tencent</td></tr>
+<tr><th scope="row">Whisper large-v3</th><td><code>openai/whisper-large-v3</code></td><td>OpenAI</td></tr>
+<tr><th scope="row">Parakeet TDT 0.6B v3</th><td><code>nvidia/parakeet-tdt-0.6b-v3</code></td><td>NVIDIA</td></tr>
+<tr><th scope="row">Qwen3-ASR</th><td><code>Qwen/Qwen3-ASR-1.7B</code>, <code>Qwen/Qwen3-ASR-0.6B</code></td><td>Alibaba</td></tr>
+<tr><th scope="row">Kokoro-82M · Chatterbox</th><td><code>hexgrad/Kokoro-82M</code>, <code>ResembleAI/chatterbox</code></td><td>hexgrad · Resemble AI</td></tr>
+<tr><th scope="row">ACE-Step 1.5</th><td><code>ACE-Music/Ace-Step1.5</code></td><td>ACE-Step</td></tr>
+<tr><th scope="row">Embeddings</th><td><code>Qwen/Qwen3-Embedding-0.6B</code>, <code>BAAI/bge-m3</code></td><td>Alibaba · BAAI</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="software">Software</h2>
+
+<p>Tools live on GitHub under <code>owner/project</code>; add it after <code>github.com/</code>. Where a tool isn't open source, its website is given.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Find it at</th><th>Tool</th><th>Find it at</th></tr></thead>
+<tbody>
+<tr><th scope="row">llama.cpp</th><td><code>ggml-org/llama.cpp</code> · <a href="https://llama.app">llama.app</a></td><td>Open WebUI</td><td><code>open-webui/open-webui</code></td></tr>
+<tr><th scope="row">Ollama</th><td><code>ollama/ollama</code> · <a href="https://ollama.com">ollama.com</a></td><td>AnythingLLM</td><td><code>Mintplex-Labs/anything-llm</code></td></tr>
+<tr><th scope="row">LM Studio</th><td><a href="https://lmstudio.ai">lmstudio.ai</a></td><td>LibreChat</td><td><code>LibreChat-AI/LibreChat</code></td></tr>
+<tr><th scope="row">vLLM</th><td><code>vllm-project/vllm</code></td><td>OpenCode</td><td><code>anomalyco/opencode</code></td></tr>
+<tr><th scope="row">SGLang</th><td><code>sgl-project/sglang</code></td><td>Cline</td><td><code>cline/cline</code></td></tr>
+<tr><th scope="row">Basalt</th><td><code>jesdga95/basalt</code></td><td>Goose</td><td><code>aaif-goose/goose</code></td></tr>
+<tr><th scope="row">ik_llama.cpp</th><td><code>ikawrakow/ik_llama.cpp</code></td><td>Hermes Agent</td><td><code>NousResearch/hermes-agent</code></td></tr>
+<tr><th scope="row">TabbyAPI</th><td><code>theroyallab/tabbyAPI</code></td><td>LiteLLM</td><td><code>BerriAI/litellm</code></td></tr>
+<tr><th scope="row">ComfyUI</th><td><a href="https://comfy.org">comfy.org</a></td><td>Tailscale</td><td><a href="https://tailscale.com">tailscale.com</a></td></tr>
+<tr><th scope="row">MCP</th><td><a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a></td><td>Agent Skills · AGENTS.md</td><td><a href="https://agentskills.io">agentskills.io</a> · <a href="https://agents.md">agents.md</a></td></tr>
+</tbody>
+</table></div>
+<p class="small">Identifiers checked in December 2026. Publishers occasionally rename or move repositories; if one is missing, open the publisher's page and look for the newest entry with that model name.</p>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="ref-templates.html"><span>Previous</span>Templates: copy and use</a><a rel="next" href="ref-glossary.html"><span>Next</span>Glossary</a>
+</nav>
+</main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#text-and-reasoning-models">Text and reasoning models</a><a href="#image-video-and-sound-models">Image, video and sound models</a><a href="#software">Software</a></nav>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Developer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-developer-2026.12.10.pdf">Developer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
+</body>
+</html>

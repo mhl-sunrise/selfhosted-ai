@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The big picture · Explorer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="By the end of this chapter you'll know what self-hosted AI is, what it's built from, and what it costs next to the alternatives. Whether it's right for…">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-e chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html" aria-current="page"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Part I · Foundations</p>
+<p class="num" aria-hidden="true">01</p>
+<h1>The big picture</h1>
+<p class="lead">By the end of this chapter you'll know what self-hosted AI is, what it's built from, and what it costs next to the alternatives. Whether it's right for you is your call. My job is to hand you the numbers.</p>
+<div class="row"><p class="meta"><span>Chapter 1 of 19</span><span>8 min read</span></p><nav class="seg eds" aria-label="Edition"><span aria-current="true">Explorer</span><a href="../01-the-big-picture.html">Practitioner</a><a href="../developer/01-the-big-picture.html">Developer</a></nav></div>
+</header>
+<p>Let's start with something concrete. On 3 December 2026 Alibaba published a model called Qwen4-35B-A3B. It reads text and images, keeps a million tokens in view, and any company may use it commercially at no charge. The usual 4-bit file is a 36 GB download and needs about 22 GB of memory, so it runs on a PC with one or two graphics cards.</p>
+
+<p>That's all <strong>self-hosting</strong> means: the model runs on a computer you control, and what you type stays on it. With ChatGPT or Claude in a browser, your words travel to someone else's data centre and back. Neither is better by default. They're different trades, and this chapter is about seeing the trade clearly.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>Here's the picture I'd like you to carry through the whole guide. Self-hosting is like having a capable new colleague who lives in a box in your office. They never go home, never talk about your files outside, run on electricity instead of a salary, and are as smart as the box is big. Everything that follows is about building the box, choosing the colleague and teaching them your job.</p>
+</aside>
+
+<h2 id="one-picture-to-keep-in-your-head">One picture to keep in your head</h2>
+
+<p>If you keep one diagram from this guide, keep this one. Everything sits on one of eight layers. Each layer talks only to its neighbours, which is why you can replace one part later without rebuilding the rest. Don't worry about the words yet. Each layer gets its own chapter.</p>
+
+<figure>
+<ol class="layers">
+<li><strong>Hardware</strong> <strong>A PC whose graphics card has a lot of memory.</strong> <a href="04-hardware.html">Chapter 4</a>.</li>
+<li><strong>Operating system</strong> <strong>Linux,</strong> almost always Ubuntu. <a href="05-operating-system.html">Chapter 5</a>.</li>
+<li><strong>Model + engine</strong> <strong>The brain and the program that runs it.</strong> Qwen, DeepSeek, Gemma; llama.cpp, Ollama, vLLM. Chapters 6–9.</li>
+<li><strong>API</strong> <strong>The socket.</strong> One address on your network that every app plugs into. Chapters 10 and 12.</li>
+<li><strong>Apps</strong> <strong>What people actually open:</strong> a chat window, a coding assistant. <a href="11-the-apps.html">Chapter 11</a>.</li>
+<li><strong>Tools &amp; connectors</strong> <strong>Hands and eyes:</strong> files, web search, your CRM, your inbox. The standard is called MCP. Chapters 13–15.</li>
+<li><strong>Agents</strong> <strong>The model works through a task on its own</strong>, step by step, with permission to act. <a href="16-agents.html">Chapter 16</a>.</li>
+<li><strong>Teamwork</strong> <strong>A frontier model plans and reviews, your model does the work.</strong> <a href="17-the-hybrid-team.html">Chapter 17</a>.</li>
+</ol>
+<figcaption>The self-hosted AI stack, from the ground up</figcaption>
+</figure>
+
+<h2 id="the-colleague-in-the-box">The colleague in the box</h2>
+
+<p>You'll meet these nine terms again and again. Here they're once, next to their office equivalent. Nobody expects you to know them yet; come back to this table whenever a word slips.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Technical term</th><th>In the office</th><th>What it means</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Model</th><td>The colleague's brain</td><td>A file of numbers that has learned language, facts and reasoning from an enormous amount of text.</td></tr>
+<tr><th scope="row">Graphics memory (VRAM)</th><td>The size of the head</td><td>The brain has to fit inside. A bigger brain needs more memory.</td></tr>
+<tr><th scope="row">Quantization</th><td>A compressed brain</td><td>Squeezing the file so it fits, like turning a studio recording into an MP3.</td></tr>
+<tr><th scope="row">Context window</th><td>The desk</td><td>Everything the colleague can look at right now. What falls off the desk is forgotten.</td></tr>
+<tr><th scope="row">Engine</th><td>Nervous system</td><td>The program that loads the brain and makes it think.</td></tr>
+<tr><th scope="row">API</th><td>The phone extension</td><td>The number other programs dial to ask a question.</td></tr>
+<tr><th scope="row">Tools / MCP</th><td>Hands, keys, logins</td><td>What lets the colleague open files, search, and use your systems.</td></tr>
+<tr><th scope="row">Skills and instruction files</th><td>The company handbook</td><td>Written procedures: "this is how we do a monthly report here."</td></tr>
+<tr><th scope="row">Agent</th><td>Working unsupervised</td><td>You hand over a task, not a question, and come back when it's done.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="three-ways-to-get-the-same-work-done">Three ways to get the same work done</h2>
+
+<p>Before any hardware, the first question is where the model should run. There are three options. Plenty of teams use more than one.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr><th></th><th>Cloud subscription</th><th>Rented open model</th><th>Your own box</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">What it is</th><td>An app with a price per seat: Claude Team, ChatGPT Business.</td><td>An open model such as Qwen, run by a provider and paid per token.</td><td>The same open model on a PC you own.</td></tr>
+<tr><th scope="row">Where your text goes</th><td>The vendor's data centre.</td><td>The provider's data centre.</td><td>Nowhere. It stays on your network.</td></tr>
+<tr><th scope="row">How you pay</th><td>$20–25 per person a month, with usage limits.</td><td>Per token. Lowest price per token of the three.</td><td>Hardware up front, then electricity.</td></tr>
+<tr><th scope="row">Which models</th><td>The strongest ones available.</td><td>Open models, including ones too large for any PC.</td><td>Open models that fit your memory.</td></tr>
+<tr><th scope="row">Your work</th><td>None.</td><td>An API key and an app.</td><td>A day of setup, then an hour or two a month.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="the-numbers">The numbers</h2>
+
+<p>Now the money. I'll show the working so you can redo it with your own figures. Vendors bill in US dollars; on 7 December 2026 one dollar was €0.92 or DKK 6.88.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Where the model runs</th><th>Reading per million tokens</th><th>Writing per million tokens</th><th>Note</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Claude Opus 5.5, by API</th><td>$4</td><td>$20</td><td>Frontier quality.</td></tr>
+<tr><th scope="row">Claude Sonnet 5.5, by API</th><td>$2</td><td>$10</td><td></td></tr>
+<tr><th scope="row">Claude Haiku 5.5, by API</th><td>$0.10</td><td>$0.50</td><td>For prompts up to 100,000 tokens.</td></tr>
+<tr><th scope="row">Qwen4-35B-A3B, rented from its maker</th><td>$0.06</td><td>$0.36</td><td>The same model you would host. Singapore region, 4 December.</td></tr>
+<tr><th scope="row">Qwen on your own two-card box, electricity only</th><td>not measured</td><td>≈ €0.59 (DKK 4.40)</td><td>One published test: 3.3 kWh per million tokens written, one user, at the EU business average of €0.18 per kWh. Local rates are in the next table.</td></tr>
+</tbody>
+</table></div>
+
+<p>Two things in that last row deserve a second look. The figure is for one person at a time; the same test got up to eleven times more tokens per second out of the box with sixteen requests at once, so electricity per token falls when the box is busy. And it leaves out the box itself, which is the larger cost. Written off over three years, €3,800 (DKK 28,400) is about €105 (DKK 790) a month. The three years are my assumption; use your own.</p>
+
+<h3>Denmark and Slovakia: the local numbers</h3>
+
+<div class="table-wrap"><table>
+<thead>
+<tr><th></th><th>Denmark</th><th>Slovakia</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Currency</th><td>Danish krone, pegged to the euro: €1 = DKK 7.47</td><td>Euro</td></tr>
+<tr><th scope="row">VAT on hardware</th><td>25%</td><td>23%</td></tr>
+<tr><th scope="row">Electricity, household, per kWh<p class="small">Eurostat, first half of 2026, all taxes</p></th><td>€0.24 (DKK 1.77)</td><td>€0.20</td></tr>
+<tr><th scope="row">Electricity, mid-sized business, per kWh</th><td>€0.13 (DKK 0.97)</td><td>Not in the Eurostat summary I could read. Use your own tariff.</td></tr>
+<tr><th scope="row">Electricity per million tokens written<p class="small">3.3 kWh, household rate</p></th><td>€0.78 (DKK 5.85)</td><td>€0.66</td></tr>
+<tr><th scope="row">Data protection authority</th><td>Datatilsynet</td><td>Úrad na ochranu osobných údajov SR</td></tr>
+</tbody>
+</table></div>
+<p class="small">DKK figures in this guide are conversions at €1 = DKK 7.47, not Danish shop prices. Shop prices differ between the two countries; check a local retailer on the day you order.</p>
+
+<h3>Three comparisons, worked through</h3>
+
+<ul>
+<li><strong>Against a seat plan.</strong> Claude Team and ChatGPT Business both cost $20 per person a month on annual billing, which is €18.40 (DKK 138). Five people pay about €1,100 (DKK 8,250) a year, so the box matches that after roughly three and a half years. Fifteen people pay about €3,300 (DKK 24,700) a year, so a little over one year. Keep in mind that the two don't run the same models.</li>
+<li><strong>Against a frontier model doing agent work.</strong> An agent that reads 5 million tokens and writes 500,000 a day costs about $15 a day on Sonnet 5.5 and $30 on Opus 5.5, before caching discounts. Over 22 working days that is €300–610 (DKK 2,270–4,540) a month, so the box matches it in six to twelve months. This comparison only means something if your local model can do that work. <a href="04-hardware.html">Chapter 4</a> shows how to find out before you buy.</li>
+<li><strong>Against a rented open model.</strong> The same agent on rented Qwen costs about $0.48 a day, roughly €10 (DKK 73) a month. The box costs about €105 (DKK 790) a month in write-off before electricity. At this level of use, renting is the cheaper of the two by a wide margin.</li>
+</ul>
+
+<h2 id="what-changes-when-the-box-is-yours">What changes when the box is yours</h2>
+
+<div class="cards">
+<div class="card">
+<h3>You get</h3>
+<ul>
+<li><strong>Privacy.</strong> Client data stays on your network. No outside company processes it and nothing crosses a border. Data protection law still applies to you (<a href="18-operations-law-and-loose-ends.html">chapter 18</a>); self-hosting removes the third party, not the rules.</li>
+<li><strong>A fixed bill.</strong> The box costs the same for ten questions or ten thousand.</li>
+<li><strong>Control.</strong> Nobody changes the model under you, raises the price or switches a feature off.</li>
+</ul>
+</div>
+<div class="card">
+<h3>You give up</h3>
+<ul>
+<li><strong>Quality.</strong> On the Artificial Analysis index in December 2026 the newest single-PC Qwen scored 25, Anthropic's smallest Claude 37.</li>
+<li><strong>Time.</strong> A day to set it up with this guide, and an hour or two a month after that.</li>
+<li><strong>Capacity.</strong> One desktop box serves a team, not a company of 500.</li>
+</ul>
+</div>
+</div>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">The short version</p>
+<p>A rented open model has the lowest price per token. A subscription gives you the strongest models with no work. Your own box gives you data that stays in the building, a bill that doesn't move and a model nobody changes under you. Which of those matters most is your decision, not this guide's.</p>
+</aside>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">Ask your IT person</p>
+<p>"Which of our tasks involve data we wouldn't paste into a public chatbot?" and "How many people would use this at the same moment?" Those two answers shape almost everything else.</p>
+</aside>
+
+<aside class="note" data-kind="case">
+<p class="note-label">Case · the 12-person accounting firm</p>
+<p>An invented firm appears in these boxes and makes one choice per chapter, so you can see how the pieces fit together. It's an example, not a recommendation. Its payroll and tax files may not go to a cloud service, so it runs document work in-house. Three partners keep a cloud plan for hard questions that involve no client data.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Write down the three tasks you'd most like AI for. Mark each one that touches private data.</li>
+<li>Count how many people would use it at the same moment, not in total.</li>
+<li>Redo the three comparisons above with your own seat count and usage.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Self-hosted AI is a stack of eight swappable layers. You aren't buying a product; you're assembling one, and every layer can be upgraded on its own.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="on-one-page.html"><span>Previous</span>The guide on one page</a><a rel="next" href="02-how-a-language-model-works.html"><span>Next</span>How a language model works</a>
+</nav>
+</main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#one-picture-to-keep-in-your-head">One picture to keep in your head</a><a href="#the-colleague-in-the-box">The colleague in the box</a><a href="#three-ways-to-get-the-same-work-done">Three ways to get the same work done</a><a href="#the-numbers">The numbers</a><a href="#what-changes-when-the-box-is-yours">What changes when the box is yours</a></nav>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Explorer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-explorer-2026.12.10.pdf">Explorer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
+</body>
+</html>

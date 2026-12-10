@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Explorer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="Every term used in this guide, in one or two lines.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-e chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html" aria-current="page"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Reference</p>
+
+<h1>Glossary</h1>
+<p class="lead">Every term used in this guide, in one or two lines.</p>
+<div class="row"><p class="meta"><span>3 min read</span></p><nav class="seg eds" aria-label="Edition"><span aria-current="true">Explorer</span><a href="../ref-glossary.html">Practitioner</a><a href="../developer/ref-glossary.html">Developer</a></nav></div>
+</header>
+<dl class="terms">
+<dt>Agent</dt><dd>A model that works through a task in repeated steps, using tools and deciding itself what to do next.</dd>
+<dt>AGENTS.md</dt><dd>A text file in a project folder with standing instructions that agents read at the start of each session.</dd>
+<dt>API</dt><dd>The agreed way for programs to send requests to your model. Defined by a base URL, a key and a model name.</dd>
+<dt>Batching</dt><dd>An engine answering several requests in one pass, so many users are served at nearly full speed.</dd>
+<dt>Connector</dt><dd>A ready-made link between an AI app and a specific product. Usually an MCP server.</dd>
+<dt>Context window</dt><dd>The amount of text, in tokens, that the model can see at one time. Instructions, documents, conversation and reply all share it.</dd>
+<dt>CUDA</dt><dd>NVIDIA's software layer for running calculations on its graphics cards. Most AI software expects it.</dd>
+<dt>Dense model</dt><dd>A model that uses all its parameters for every token.</dd>
+<dt>Diffusion model</dt><dd>The kind of model that generates images and video by refining noise into a picture.</dd>
+<dt>Embedding</dt><dd>A list of numbers representing the meaning of a text, used to find related passages.</dd>
+<dt>Engine</dt><dd>The program that loads a model and runs it: llama.cpp, Ollama, vLLM and others.</dd>
+<dt>Eval set</dt><dd>Your own collection of test tasks for comparing models and settings.</dd>
+<dt>Fine-tuning</dt><dd>Further training of a model on your own examples to shift its behaviour.</dd>
+<dt>Frontier model</dt><dd>One of the most capable models available at a given time, typically commercial and hosted.</dd>
+<dt>GGUF</dt><dd>The single-file model format used by llama.cpp, Ollama and LM Studio.</dd>
+<dt>GPU</dt><dd>Graphics card. The component that does the model's arithmetic.</dd>
+<dt>Hallucination</dt><dd>A fluent, confident statement by a model that's false.</dd>
+<dt>Headless</dt><dd>Running without a screen or window: a server in a cupboard, or an agent started from a script.</dd>
+<dt>Inference</dt><dd>Running a finished model to get answers, as opposed to training it.</dd>
+<dt>Licence</dt><dd>The terms under which a model may be used. Check it before commercial use.</dd>
+<dt>LoRA</dt><dd>A small add-on file that adjusts a model's behaviour or an image model's style.</dd>
+<dt>MCP</dt><dd>Model Context Protocol. The open standard for connecting AI apps to tools and data.</dd>
+<dt>Mesh VPN</dt><dd>A private, encrypted network between your own devices, with no central box. Tailscale and NetBird are examples.</dd>
+<dt>Mixture of experts</dt><dd>A model that activates only a small part of itself for each token. Large in memory, fast in use.</dd>
+<dt>Multimodal</dt><dd>A model that accepts more than text, such as images or video.</dd>
+<dt>Open weights</dt><dd>A model whose file is published for anyone to download and run.</dd>
+<dt>Parameters</dt><dd>The numbers that make up a model, counted in billions (B). Also called weights.</dd>
+<dt>Prompt injection</dt><dd>Text hidden in content the model reads that tricks it into following an outsider's instructions.</dd>
+<dt>Quantization</dt><dd>Storing a model's numbers at lower precision so the file is smaller. "4-bit" is the common setting.</dd>
+<dt>RAG</dt><dd>Retrieval-augmented generation. Finding relevant passages in your documents and giving them to the model with the question.</dd>
+<dt>Reasoning / thinking</dt><dd>A mode where the model works through a problem privately before answering.</dd>
+<dt>Sandbox</dt><dd>An isolated environment where an agent can act freely without reaching anything important.</dd>
+<dt>Skill</dt><dd>A folder with a SKILL.md file describing how to do one kind of task, loaded by an agent when needed.</dd>
+<dt>SSH</dt><dd>The standard way to control a server from another computer through a text window.</dd>
+<dt>System prompt</dt><dd>Standing instructions given to the model at the start of every conversation.</dd>
+<dt>Time to first word</dt><dd>How long the model takes to read your prompt before it starts answering. Grows with the length of what you send.</dd>
+<dt>Token</dt><dd>The unit models read and write: a word or piece of a word. About 750 English words per 1,000 tokens.</dd>
+<dt>Tool calling</dt><dd>A model requesting an action in a structured form that the app then carries out.</dd>
+<dt>Unified memory</dt><dd>One pool of memory shared by system and graphics, as in Macs and some mini PCs. Fits large models, runs them more slowly.</dd>
+<dt>VRAM</dt><dd>The graphics card's own memory. The model must fit in it to run fast.</dd>
+</dl>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="ref-exact-names.html"><span>Previous</span>Exact names: look it up</a><a rel="next" href="ref-sources.html"><span>Next</span>Sources and where to go next</a>
+</nav>
+</main>
+
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Explorer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-explorer-2026.12.10.pdf">Explorer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+</body>
+</html>

@@ -10,13 +10,13 @@
 
 <p>For language models, fine-tuning teaches <em>manner</em> (a tone, a format, a narrow skill) far better than it teaches <em>facts</em>. Nearly every business need is met faster and more safely by good instructions, skills and document access. Treat fine-tuning as a last resort.</p>
 
-<h2>Many users at once</h2>
+<h2 data-ed="pd">Many users at once</h2>
 
-<p>A model serving three people at the same moment needs memory for three contexts and divides its speed between them. Plan for the number of people asking <em>simultaneously</em>, which in an office of fifteen is usually two or three. When it becomes ten, that's the moment for a batching engine such as vLLM.</p>
+<p data-ed="pd">A model serving three people at the same moment needs memory for three contexts and divides its speed between them. Plan for the number of people asking <em>simultaneously</em>, which in an office of fifteen is usually two or three. When it becomes ten, that's the moment for a batching engine such as vLLM.</p>
 
-<h2>Prompt caching</h2>
+<h2 data-ed="pd">Prompt caching</h2>
 
-<p>Engines remember the start of a prompt they have already processed. If every request begins with the same long instructions, only the new part is computed. This is why keeping the stable material at the top of the context and the changing material at the bottom makes an agent noticeably faster.</p>
+<p data-ed="pd">Engines remember the start of a prompt they have already processed. If every request begins with the same long instructions, only the new part is computed. This is why keeping the stable material at the top of the context and the changing material at the bottom makes an agent noticeably faster.</p>
 
 <h2>Keeping it running</h2>
 

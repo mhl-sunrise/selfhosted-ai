@@ -84,11 +84,11 @@
 <tr><th scope="row">NVMe SSD, 2 TB</th><td>≈ $280–310 (≈ €258–285, DKK 1,930–2,130) (US)</td><td>Models are 20–60 GB each; 1 TB fills quickly.</td></tr>
 </tbody>
 </table></div>
-<p class="small">DKK figures are conversions at €1 = DKK 7.47 (7 December 2026), not Danish shop prices. Danish VAT is 25%, Slovak VAT 23%, and shop prices differ. Check a local retailer on the day you order. Dollar prices are US prices before sales tax, converted at $1 = €0.92 = DKK 6.88; prices in Denmark and Slovakia include VAT.</p>
+<p class="small" data-ed="pd">DKK figures are conversions at €1 = DKK 7.47 (7 December 2026), not Danish shop prices. Danish VAT is 25%, Slovak VAT 23%, and shop prices differ. Check a local retailer on the day you order. Dollar prices are US prices before sales tax, converted at $1 = €0.92 = DKK 6.88; prices in Denmark and Slovakia include VAT.</p>
 
-<h2>Things that surprise first-time builders</h2>
+<h2 data-ed="pd">Things that surprise first-time builders</h2>
 
-<ul>
+<ul data-ed="pd">
 <li><strong>Two cards add memory, not speed.</strong> A model spread over two 16 GB cards runs at about the speed of one of them. You buy the second card to fit a bigger model.</li>
 <li><strong>NVIDIA is the safe choice.</strong> Almost all AI software is written for NVIDIA's CUDA system first. AMD cards work well with llama.cpp and cost less per gigabyte, but several engines (chapter 8) don't support them or lag behind.</li>
 <li><strong>The motherboard matters for two cards.</strong> You need two physical full-length slots with space between them, and a power supply with enough connectors.</li>
@@ -97,6 +97,13 @@
 <li><strong>It's a server.</strong> It will sit in a cupboard with no screen. Plan for noise, airflow and a network cable.</li>
 <li><strong>The shop may not build it.</strong> Retailers' assembly services often cover only their standard gaming configurations. Ask before you order, or plan an afternoon to assemble it.</li>
 </ul>
+
+<aside class="note" data-kind="plain" data-ed="d">
+<p class="note-label">Under the hood</p>
+<p><strong>PCIe lanes.</strong> Consumer boards split the main slot x8/x8 or run the second slot at x4 from the chipset. For inference this is fine: the link is busy only while loading the model. Check that the second slot is electrically at least x4 and not shared with an M.2 socket you need.</p>
+<p><strong>Blackwell needs current software.</strong> RTX 50 cards need NVIDIA driver 570 or newer, and building GPU code from source needs the CUDA 13 toolkit. Guides written for CUDA 12 fail on these cards with confusing compile errors.</p>
+<p><strong>Power.</strong> An RTX 5060 Ti is rated at 180 W, an RTX 5090 at 575 W. On the two-card build, one test measured 3.3 kWh per million generated tokens with llama.cpp and 2.6 kWh with vLLM. Measure your own idle draw with a plug-in meter; it decides the yearly bill more than the work does.</p>
+</aside>
 
 <h2>The alternatives to a PC with graphics cards</h2>
 
@@ -116,6 +123,11 @@
 <p>Before you buy anything, spend an afternoon using the exact model you plan to run through a hosted provider such as OpenRouter. If Qwen 4 can't do your task there, it won't do it under your desk either.</p>
 </aside>
 
+<aside class="note" data-kind="plain" data-ed="e">
+<p class="note-label">Ask your IT person</p>
+<p>"How much VRAM does the build have, and which model at which quantization is it sized for?" If the answer doesn't name a model, the build hasn't been thought through.</p>
+</aside>
+
 <aside class="note" data-kind="case">
 <p class="note-label">Case · The 12-person accounting firm</p>
 <p>Before ordering, the firm ran ten real tasks through a rented copy of the model. Seven answers were good enough. Three were not, and those three kinds of task stay with the cloud plan. Then it ordered the sweet-spot build and assembled it in an afternoon.</p>
@@ -126,7 +138,7 @@
 <ul>
 <li>Run ten real tasks through a rented copy of your model before ordering anything. Template 1 at the back is the sheet for it.</li>
 <li>Choose by VRAM: decide which model has to fit, then pick the build that holds it.</li>
-<li>Ask the shop whether it assembles two-card builds, and check that the board has two full-length slots.</li>
+<li data-ed="pd">Ask the shop whether it assembles two-card builds, and check that the board has two full-length slots.</li>
 </ul>
 </aside>
 

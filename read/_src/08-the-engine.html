@@ -14,14 +14,16 @@
 <tr><th scope="row">Ollama</th><td>A friendly wrapper around llama.cpp. One command downloads and starts a model.</td><td>Your first day. Personal machines.</td><td>Trails llama.cpp by weeks and defaults to a small context. In a December 2026 test it matched llama.cpp's speed for one user and fitted a smaller context (131,000 tokens against 229,000).</td></tr>
 <tr><th scope="row">LM Studio</th><td>A desktop app with a built-in model browser and chat window.</td><td>Exploring on a Windows PC or Mac with no command line.</td><td>Not open source. A personal tool more than a server.</td></tr>
 <tr><th scope="row">vLLM</th><td>A server-grade engine built to answer many requests at the same moment.</td><td>Ten or more simultaneous users, or a fleet of agents.</td><td>The whole model must fit in VRAM. NVIDIA-first. More setup.</td></tr>
-<tr><th scope="row">SGLang</th><td>Same class as vLLM, especially quick when many requests share the same opening text, as agents do.</td><td>Heavy agent or document-search workloads.</td><td>As vLLM.</td></tr>
+<tr data-ed="pd"><th scope="row">SGLang</th><td>Same class as vLLM, especially quick when many requests share the same opening text, as agents do.</td><td>Heavy agent or document-search workloads.</td><td>As vLLM.</td></tr>
 <tr><th scope="row">MLX</th><td>Apple's own framework, used by several Mac apps.</td><td>You're on a Mac.</td><td>Mac only.</td></tr>
-<tr><th scope="row">Basalt</th><td>A new engine written only for NVIDIA's RTX 50 series. Keeps the idle parts of mixture-of-experts models in RAM and serves several users at once.</td><td>You have an RTX 50 card and want maximum speed on a supported model.</td><td>Weeks old. Short model list, own file format, one hardware generation.</td></tr>
-<tr><th scope="row">ExLlamaV3 / TabbyAPI</th><td>An enthusiast engine with its own very compact file format.</td><td>Squeezing the most quality into limited NVIDIA VRAM.</td><td>Small community, NVIDIA only.</td></tr>
+<tr data-ed="pd"><th scope="row">Basalt</th><td>A new engine written only for NVIDIA's RTX 50 series. Keeps the idle parts of mixture-of-experts models in RAM and serves several users at once.</td><td>You have an RTX 50 card and want maximum speed on a supported model.</td><td>Weeks old. Short model list, own file format, one hardware generation.</td></tr>
+<tr data-ed="pd"><th scope="row">ExLlamaV3 / TabbyAPI</th><td>An enthusiast engine with its own very compact file format.</td><td>Squeezing the most quality into limited NVIDIA VRAM.</td><td>Small community, NVIDIA only.</td></tr>
+<tr data-ed="d"><th scope="row">ik_llama.cpp</th><td>A performance-focused fork of llama.cpp.</td><td>Very large mixture-of-experts files that the main project can't load yet.</td><td>Diverges from the main project.</td></tr>
+<tr data-ed="d"><th scope="row">TensorRT-LLM / NIM</th><td>NVIDIA's enterprise serving stack.</td><td>Maximum throughput in a data centre.</td><td>Heavy; built for operations teams.</td></tr>
 <tr><th scope="row">ComfyUI</th><td>The engine for image, video and audio models. You connect boxes on a canvas into a workflow.</td><td>Any picture or video generation.</td><td>A learning curve of its own.</td></tr>
 </tbody>
 </table></div>
-<p class="small">Hugging Face's older engine, TGI, went into maintenance mode in March 2026. Don't start new projects on it.</p>
+<p class="small" data-ed="pd">Hugging Face's older engine, TGI, went into maintenance mode in March 2026. Don't start new projects on it.</p>
 
 <h2>Which one, then</h2>
 
@@ -33,11 +35,11 @@
 
 <p>Most self-hosted setups live in the middle box for years. llama.cpp reached version 1.0 in November 2026, supports new models within days of release, and handles a team of five without complaint. Move right only when people start waiting in a queue.</p>
 
-<h2>One machine, three engines, measured</h2>
+<h2 data-ed="pd">One machine, three engines, measured</h2>
 
-<p>A test published in December 2026 ran the same model (Qwen3.8-27B at 4-bit) on the same machine (two RTX 5060 Ti cards) through three engines.</p>
+<p data-ed="pd">A test published in December 2026 ran the same model (Qwen3.8-27B at 4-bit) on the same machine (two RTX 5060 Ti cards) through three engines.</p>
 
-<div class="table-wrap"><table>
+<div class="table-wrap" data-ed="pd"><table>
 <thead><tr><th></th><th>llama.cpp</th><th>Ollama</th><th>vLLM</th></tr></thead>
 <tbody>
 <tr><th scope="row">Writing speed, one user</th><td>25 tokens/s</td><td>25 tokens/s</td><td>39 tokens/s</td></tr>
@@ -48,17 +50,36 @@
 </tbody>
 </table></div>
 
-<p>For one person, llama.cpp and Ollama are the same speed. vLLM writes faster but holds less than a third of the context. With up to 16 requests at once the machine produced as much as 277 tokens a second in total, eleven times the single-user figure (the test doesn't say with which engine). That gap is what batching buys.</p>
+<p data-ed="pd">For one person, llama.cpp and Ollama are the same speed. vLLM writes faster but holds less than a third of the context. With up to 16 requests at once the machine produced as much as 277 tokens a second in total, eleven times the single-user figure (the test doesn't say with which engine). That gap is what batching buys.</p>
 
-<h2>Three engine features worth knowing by name</h2>
+<h2 data-ed="pd">Three engine features worth knowing by name</h2>
 
-<ul>
+<ul data-ed="pd">
 <li><strong>Splitting (offloading).</strong> When a model is larger than your VRAM, the engine puts as much as fits on the card and the rest in RAM. llama.cpp does this well; server engines such as vLLM don't do it at all.</li>
 <li><strong>Batching.</strong> Answering several requests in the same pass through the model. This is why vLLM serves ten users almost as fast as one, where a simple engine makes them wait in line.</li>
 <li><strong>Router mode.</strong> One address, several models. The engine loads whichever model a request names and unloads another to make room. Useful when you want a fast small model and a slow smart one on the same machine.</li>
 </ul>
 
-<aside class="note" data-kind="watch">
+<h3 data-ed="d">Starting llama.cpp</h3>
+
+<pre data-ed="d"><code># install (macOS/Linux: brew install llama.cpp · Windows: winget install llama.cpp)
+curl -LsSf https://llama.app/install.sh -o llama-install.sh   # read it, then run it
+
+# download Qwen 4 at 4-bit from Hugging Face and serve it
+#   --host: your Tailscale address, never 0.0.0.0 · -c: context window in tokens
+#   --spec-*: Qwen 4's built-in speed-up (MTP)
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M \
+  --host 100.64.0.10 --port 9931 \
+  --api-key "$AI_BOX_KEY" \
+  -c 65536 \
+  --spec-type draft-mtp --spec-draft-n-max 2
+
+# started with no model, the same command becomes a router for all downloaded models
+llama serve</code></pre>
+
+<p data-ed="d">The server speaks both API dialects on one port (chapter 10) and includes a simple web chat. To keep it running after a reboot, wrap the command in a systemd service. With Ollama the equivalent is <code>ollama run qwen4</code>; raise its context first with <code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve</code>.</p>
+
+<aside class="note" data-kind="watch" data-ed="pd">
 <p class="note-label">Watch out</p>
 <p>New model architectures need new engine versions. Qwen 4 required an update to every engine on release day. If a freshly downloaded model fails to load or produces gibberish, update the engine before suspecting the file.</p>
 </aside>
@@ -76,7 +97,9 @@
 <aside class="note" data-kind="do">
 <p class="note-label">Do this</p>
 <ul>
-<li>Start with llama.cpp. Put the context size, the API key and the model name in a settings file, and keep that file under version control.</li>
+<li data-ed="e">Ask which engine is used and what the context window is set to. If nobody knows the second answer, it's the default, and that's a problem.</li>
+<li data-ed="pd">Start with llama.cpp. Put the context size, the API key and the model name in a settings file, and keep that file under version control.</li>
+<li data-ed="d">Turn on the model's built-in speed-up (MTP) and measure before and after.</li>
 </ul>
 </aside>
 

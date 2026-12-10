@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The guide on one page · Explorer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="Ten decisions take you from nothing to a private AI that does real work. If you decide to build, this page gives a reasonable starting point for a small…">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-e chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html" aria-current="page"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Start here</p>
+
+<h1>The guide on one page</h1>
+<p class="lead">Ten decisions take you from nothing to a private AI that does real work. If you decide to build, this page gives a reasonable starting point for a small or mid-sized team in December 2026. The chapters explain why, and when to choose differently.</p>
+<div class="row"><p class="meta"><span>1 min read</span></p><nav class="seg eds" aria-label="Edition"><span aria-current="true">Explorer</span><a href="../on-one-page.html">Practitioner</a><a href="../developer/on-one-page.html">Developer</a></nav></div>
+</header>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>#</th><th>Decision</th><th>A reasonable starting point</th><th>Chapter</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><th scope="row">Subscribe, rent or own?</th><td>Depends on whether the data may leave the building and on how much you use it. <a href="01-the-big-picture.html">Chapter 1</a> puts the three side by side with prices.</td><td>1</td></tr>
+<tr><td>2</td><th scope="row">What to buy</th><td>Two RTX 5060 Ti 16 GB cards and 64 GB of RAM, about €3,800 (DKK 28,400). Test the model in the cloud before ordering.</td><td>4</td></tr>
+<tr><td>3</td><th scope="row">Operating system</th><td>Ubuntu Server 26.04 LTS, no screen, managed from your own computer.</td><td>5</td></tr>
+<tr><td>4</td><th scope="row">Which model</th><td>Qwen4-35B-A3B at 4-bit. Keep Qwen3.8-27B as the proven fallback.</td><td>6</td></tr>
+<tr><td>5</td><th scope="row">Which engine</th><td>llama.cpp. Move to vLLM when people start queuing.</td><td>8</td></tr>
+<tr><td>6</td><th scope="row">How to install</th><td>Brief a coding agent, approve its plan, make it pass six tests.</td><td>9</td></tr>
+<tr><td>7</td><th scope="row">How people reach it</th><td>A mesh VPN (NetBird or Tailscale) and one key per person. Nothing open to the internet.</td><td>12</td></tr>
+<tr><td>8</td><th scope="row">Which apps</th><td>One chat app for everyone, one agent for the heaviest user.</td><td>11</td></tr>
+<tr><td>9</td><th scope="row">Connecting your systems</th><td>Through MCP, read-only first. A person approves every change.</td><td>13, 14</td></tr>
+<tr><td>10</td><th scope="row">Hard problems</th><td>A frontier model plans and reviews. Your model does the volume.</td><td>17</td></tr>
+</tbody>
+</table></div>
+<p class="small">New words on this page are explained in the chapters. Come back to it after <a href="04-hardware.html">chapter 4</a>, and again when you're done.</p>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="read-this-first.html"><span>Previous</span>Read this first</a><a rel="next" href="01-the-big-picture.html"><span>Next</span>The big picture</a>
+</nav>
+</main>
+
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Explorer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-explorer-2026.12.10.pdf">Explorer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+</body>
+</html>

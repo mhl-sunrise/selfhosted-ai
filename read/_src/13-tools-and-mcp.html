@@ -27,9 +27,9 @@
 <p>MCP is USB for AI. Before USB, every printer needed its own cable and its own card. After it, anything plugs into anything. An MCP server is the plug on the device; an MCP-capable app is the port.</p>
 </aside>
 
-<h2>The three roles</h2>
+<h2 data-ed="pd">The three roles</h2>
 
-<div class="table-wrap"><table>
+<div class="table-wrap" data-ed="pd"><table>
 <thead><tr><th>Role</th><th>What it is</th><th>Example</th></tr></thead>
 <tbody>
 <tr><th scope="row">Host</th><td>The app the person uses. It holds the conversation and the model connection.</td><td>Goose, OpenCode, Open WebUI, Claude</td></tr>
@@ -63,11 +63,47 @@
 <p>Every connected server describes its tools to the model, and those descriptions occupy the context window in every single request. Five generous servers can use a third of a small local context before you have typed a word. Connect the few servers a job needs, not every one you can find.</p>
 </aside>
 
+<h3 data-ed="d">Connecting a server</h3>
+
+<p data-ed="d">Most apps read a block like this from their settings. The app starts the program and talks to it.</p>
+
+<pre data-ed="d"><code>{
+  "mcpServers": {
+    "docs": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/me/contracts"]
+    },
+    "hours": { "url": "http://ai-box:8811/mcp" }
+  }
+}</code></pre>
+
+<h3 data-ed="d">Writing your own</h3>
+
+<p data-ed="d">A server for an internal system is often thirty lines. The function's name, parameters and description are what the model sees, so write the description for a reader who knows nothing about your system.</p>
+
+<pre data-ed="d"><code>from mcp.server.fastmcp import FastMCP
+mcp = FastMCP("hours")
+
+@mcp.tool()
+def hours_for(project: str, month: str) -&gt; list[dict]:
+    """Logged hours for one project in one month (YYYY-MM).
+    Returns rows of {person, date, hours, note}. Read-only."""
+    return db.query(project, month)
+
+mcp.run()</code></pre>
+
+<aside class="note" data-kind="plain" data-ed="d">
+<p class="note-label">Under the hood</p>
+<p>The current specification is dated 2026-07-28 and made the protocol stateless: the opening handshake and protocol-level sessions are gone, and every request carries its own version and capability information. Remote servers became much easier to run behind a load balancer, and older servers that kept per-connection state need updating. Features outside the core, such as long-running tasks and interactive UI (MCP Apps), now live in official extensions. A server asking the host's model to generate text is called sampling; a server asking the user for input is called elicitation.</p>
+<p>Check that your model and engine handle tool calls properly before blaming a server. The symptom of a mismatch is a tool call appearing as raw text in the chat.</p>
+</aside>
+
 <aside class="note" data-kind="do">
 <p class="note-label">Do this</p>
 <ul>
 <li>Connect one tool, a folder of documents is the easiest, and ask a question only that folder can answer.</li>
-<li>Decide whether the model may search the web, and through which service.</li>
+<li data-ed="pd">Decide whether the model may search the web, and through which service.</li>
+<li data-ed="d">Measure how many tokens your tool descriptions use before any conversation starts.</li>
 </ul>
 </aside>
 

@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body class="chapter">
+<body class="ed-p chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
   <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
@@ -23,7 +23,7 @@
 <p class="num" aria-hidden="true">13</p>
 <h1>Tools and MCP</h1>
 <p class="lead">A model can only produce text. So how does it end up reading your files, searching the web and updating your CRM? This chapter answers that, and it's simpler than it sounds.</p>
-<p class="meta"><span>Chapter 13 of 19</span><span>4 min read</span><span>Practitioner Edition</span></p>
+<div class="row"><p class="meta"><span>Chapter 13 of 19</span><span>4 min read</span></p><nav class="seg eds" aria-label="Edition"><a href="explorer/13-tools-and-mcp.html">Explorer</a><span aria-current="true">Practitioner</span><a href="developer/13-tools-and-mcp.html">Developer</a></nav></div>
 </header>
 <h2 id="first-how-a-model-uses-a-tool-at-all">First, how a model uses a tool at all</h2>
 
@@ -88,11 +88,26 @@
 <p>Every connected server describes its tools to the model, and those descriptions occupy the context window in every single request. Five generous servers can use a third of a small local context before you have typed a word. Connect the few servers a job needs, not every one you can find.</p>
 </aside>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <aside class="note" data-kind="do">
 <p class="note-label">Do this</p>
 <ul>
 <li>Connect one tool, a folder of documents is the easiest, and ask a question only that folder can answer.</li>
 <li>Decide whether the model may search the web, and through which service.</li>
+
 </ul>
 </aside>
 
@@ -107,7 +122,7 @@
 </main>
 <nav class="here" aria-label="On this page"><p>On this page</p><a href="#first-how-a-model-uses-a-tool-at-all">First, how a model uses a tool at all</a><a href="#the-problem-mcp-solves">The problem MCP solves</a><a href="#the-three-roles">The three roles</a><a href="#two-way-communication">Two-way communication</a><a href="#giving-it-the-web">Giving it the web</a></nav>
 </div>
-<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>. All three editions can be read online or <a href="../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
 <script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

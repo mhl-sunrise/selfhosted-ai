@@ -17,12 +17,32 @@
 <li><strong>A private network.</strong> You want to reach the server from your laptop at home without opening it to the internet. Tools such as <strong>Tailscale</strong> create a private, encrypted network between your own devices. Chapter 12 returns to this.</li>
 </ul>
 
-<aside class="note" data-kind="try">
+<aside class="note" data-kind="try" data-ed="pd">
 <p class="note-label">Try it</p>
 <p>Choose "Ubuntu Server" (not Desktop) when you download the installer, tick "Install OpenSSH server" during setup, and give the machine a fixed name such as <code>ai-box</code>. Everything after that can be done from your own computer.</p>
 </aside>
 
-<aside class="note" data-kind="watch">
+<h3 data-ed="d">First hour on a fresh machine</h3>
+
+<pre data-ed="d"><code># update, then let Ubuntu pick the right NVIDIA driver
+sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo ubuntu-drivers install
+sudo reboot
+
+# must list every card with its full memory
+nvidia-smi
+
+# private network between your devices
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+
+# firewall: accept connections only from your private network
+sudo ufw allow in on tailscale0
+sudo ufw enable</code></pre>
+
+<p data-ed="d">If you compile engines from source, install the CUDA toolkit as well. Ubuntu 26.04 carries a 13.x toolkit in its own archive; NVIDIA's repository has the newest. RTX 50 cards need 13.x.</p>
+
+<aside class="note" data-kind="watch" data-ed="pd">
 <p class="note-label">Watch out</p>
 <p>Windows works too, and most engines publish Windows builds. It's fine on the PC you sit at. For a shared, always-on machine it brings forced restarts, licence cost and worse guides. Don't build a server on it.</p>
 </aside>
@@ -30,7 +50,8 @@
 <aside class="note" data-kind="do">
 <p class="note-label">Do this</p>
 <ul>
-<li>Install Ubuntu Server 26.04 LTS with OpenSSH ticked. Name the machine. Confirm you can log in from your own computer, then put it in the cupboard.</li>
+<li data-ed="e">Ask for Ubuntu Server LTS and for the machine to be given a name you can remember.</li>
+<li data-ed="pd">Install Ubuntu Server 26.04 LTS with OpenSSH ticked. Name the machine. Confirm you can log in from your own computer, then put it in the cupboard.</li>
 </ul>
 </aside>
 

@@ -46,9 +46,9 @@
 <li><strong>When to stop and ask.</strong> "If the table doesn't exist, don't create it. Report back."</li>
 </ol>
 
-<h2>Four ways to wire it</h2>
+<h2 data-ed="pd">Four ways to wire it</h2>
 
-<div class="table-wrap"><table>
+<div class="table-wrap" data-ed="pd"><table>
 <thead><tr><th>Pattern</th><th>How it works</th><th>Good for</th></tr></thead>
 <tbody>
 <tr><th scope="row">Hand-carried</th><td>Claude writes the plan as a file. You start the local agent on each task and paste results back for review.</td><td>Starting today, with no setup. Learning what good tasks look like.</td></tr>
@@ -57,6 +57,12 @@
 <tr><th scope="row">Orchestrator</th><td>A small service owns a queue of tickets, starts the builder on each, relays its questions, calls the reviewer, and shows you a board.</td><td>Several projects, running unattended, managed from a phone.</td></tr>
 </tbody>
 </table></div>
+
+<aside class="note" data-kind="plain" data-ed="d"><p class="note-label">Under the hood</p>
+<p>A coding agent's own subagents share the endpoint of the main session, so you can't simply tell Claude Code "use Qwen for the subagents". The bridge is either a shell command (Claude runs <code>opencode run "…"</code> and reads the output file) or an MCP server that starts a headless local agent and returns its report; open-source examples of the latter exist. Keep the contract narrow: task file in, result file plus test output out.</p>
+<p>Review rules that hold up: the reviewer reads the diff and the test output, never the builder's own summary. Cap the loop at two or three rounds; if the builder still fails, the architect does that task itself and notes why. Record which task types bounce, because that's your map of what the local model can't do yet.</p>
+<p>A cheaper variant is routing without review: easy requests go to the local model, hard ones to the frontier model, decided by a rule or a small classifier. Simple to build, but nothing catches a bad local answer.</p>
+</aside>
 
 <aside class="note" data-kind="watch"><p class="note-label">Watch out</p>
 <p>Whatever the frontier model plans or reviews, it sees. If you self-host because client data must not leave your network, the hybrid setup has to respect that line. Let the cloud model work on the structure (code, templates, task descriptions) and let only the local model touch the data. If that separation isn't possible for a task, the task stays fully local.</p>

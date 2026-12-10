@@ -45,15 +45,20 @@
 <li><strong>Tool calling.</strong> The model can ask for an action to be performed ("search the web for X", "open this file") instead of only producing prose. Without it there are no agents. Chapter 13 explains it.</li>
 </ul>
 
-<h2>Dense and mixture-of-experts</h2>
+<h2 data-ed="pd">Dense and mixture-of-experts</h2>
 
-<p>There are two ways to build a model. The difference matters to you because it decides what hardware suits it.</p>
+<p data-ed="pd">There are two ways to build a model. The difference matters to you because it decides what hardware suits it.</p>
 
-<p>A <strong>dense</strong> model uses all of its parameters for every token. Qwen3.8-27B is dense: 27 billion numbers take part in every step.</p>
+<p data-ed="pd">A <strong>dense</strong> model uses all of its parameters for every token. Qwen3.8-27B is dense: 27 billion numbers take part in every step.</p>
 
-<p>A <strong>mixture-of-experts</strong> model (MoE) is split into many specialist blocks and uses only a few of them per token. The name tells you both figures: <strong>Qwen4-35B-A3B</strong> has 35 billion parameters in total, of which about 3 billion are <strong>a</strong>ctive at any moment.</p>
+<p data-ed="pd">A <strong>mixture-of-experts</strong> model (MoE) is split into many specialist blocks and uses only a few of them per token. The name tells you both figures: <strong>Qwen4-35B-A3B</strong> has 35 billion parameters in total, of which about 3 billion are <strong>a</strong>ctive at any moment.</p>
 
-<p>The consequence is practical. An MoE model needs the memory of a big model but runs at the speed of a small one. And because most of it sits idle at any moment, the idle parts can live in ordinary system memory with only a modest slowdown. That's how people run models far larger than their graphics card.</p>
+<p data-ed="pd">The consequence is practical. An MoE model needs the memory of a big model but runs at the speed of a small one. And because most of it sits idle at any moment, the idle parts can live in ordinary system memory with only a modest slowdown. That's how people run models far larger than their graphics card.</p>
+
+<aside class="note" data-kind="plain" data-ed="d">
+<p class="note-label">Under the hood</p>
+<p>Recent MoE releases add a third component: a very large lookup table indexed by short token sequences (Qwen calls it an n-gram embedding table, DeepSeek calls it Engram memory). Qwen4-35B-A3B carries a 20B-parameter table on top of its 35B. Each token reads only a handful of rows, so engines can leave the table on SSD and fetch rows on demand. This is why the same model shows up as "37 GB" in one guide and "21 GB in memory" in another: the second figure leaves the table on disk.</p>
+</aside>
 
 <aside class="note" data-kind="watch">
 <p class="note-label">Watch out</p>

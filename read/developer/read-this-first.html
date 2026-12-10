@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read this first · Developer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="Glad you're here. This is the full edition: the same journey as the other two, then further into memory math, serving flags, API calls, config files, MCP…">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-d chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html" aria-current="page"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Start here</p>
+
+<h1>Read this first</h1>
+<p class="lead">Glad you're here. This is the full edition: the same journey as the other two, then further into memory math, serving flags, API calls, config files, MCP internals and the patterns for pairing a local model with a frontier one. One warning up front: the commands were checked against documentation in December 2026, not run on your hardware, and this field moves monthly. Treat version numbers as a snapshot.</p>
+<div class="row"><p class="meta"><span>2 min read</span></p><nav class="seg eds" aria-label="Edition"><a href="../explorer/read-this-first.html">Explorer</a><a href="../read-this-first.html">Practitioner</a><span aria-current="true">Developer</span></nav></div>
+</header>
+<p>Three promises before we start. I'll explain things the way I would to a new colleague in their first week: plainly, and without assuming you should already know. I'll show you the numbers and where they come from, and I'll say so when I'm not sure. And I won't tell you whether to self-host. That decision is yours. My job is to make sure you can make it well.</p>
+
+<h2 id="the-60-second-version">The 60-second version</h2>
+
+<p>A modern AI model is a very large file. If you put that file on a computer with a strong graphics card and start a small program that knows how to run it, you have your own private AI. It answers questions, reads documents, writes code and uses tools, and nothing you type ever leaves the building.</p>
+
+<p>The rest is layers. The machine runs Linux. A program called an <strong>engine</strong> loads the model and offers it to other software through an <strong>API</strong>, which works like a wall socket: any app that fits the socket can use your AI. Apps come in two kinds, chat windows and <strong>agents</strong> that carry out tasks. A standard called <strong>MCP</strong> lets the model reach your files and business systems. And many setups pair the private local model with a top commercial model such as Claude: one thinks and checks, the other does the volume.</p>
+
+<p>That's the whole guide. The chapters below take each layer in the order you would actually meet it.</p>
+
+<h2 id="how-the-pages-work">How the pages work</h2>
+
+<dl class="terms">
+<dt>In plain words</dt>
+<dd>The idea with no jargon. If you only read these, you still get the story.</dd>
+<dt>Rule of thumb</dt>
+<dd>A shortcut that's right often enough to decide with.</dd>
+<dt>Watch out</dt>
+<dd>A mistake that costs people money, time or data.</dd>
+<dt>Do this</dt>
+<dd>The action at the end of each chapter. Do them in order and you end up with a working system.</dd>
+<dt>Field note</dt>
+<dd>What actually happened on the author's own two servers.</dd>
+<dt>Case</dt>
+<dd>An invented 12-person accounting firm makes each choice, so you see one consistent example.</dd>
+
+
+<dt>Try it</dt>
+<dd>Something concrete to do or check on a real machine.</dd>
+<dt>Under the hood</dt>
+<dd>Internals and exact settings, for when you need to know why.</dd>
+</dl>
+
+<p class="small"><strong>What is checked and what isn't.</strong> Model names, licences and file sizes were checked against Hugging Face on 9 December 2026; prices, versions and laws on the open web between 6 and 9 December. Speeds come from published tests by others, named where used. Build totals are estimates. Commands were checked against documentation, not run on your hardware. Prices are in euros including VAT unless marked. Updated weekly; the release date is on the cover and every page. <strong>Left out on purpose:</strong> training your own models, step-by-step fine-tuning, data-centre scale serving.</p>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="next" href="on-one-page.html"><span>Next</span>The guide on one page</a>
+</nav>
+</main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#the-60-second-version">The 60-second version</a><a href="#how-the-pages-work">How the pages work</a></nav>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Developer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-developer-2026.12.10.pdf">Developer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
+</body>
+</html>

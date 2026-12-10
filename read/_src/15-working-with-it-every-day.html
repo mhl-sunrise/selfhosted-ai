@@ -24,7 +24,7 @@
 
 <p>The agent sees only the name and a one-line description of each skill. When a task matches, it opens that skill's folder and reads the full instructions. Fifty skills cost almost nothing until one is needed. The format began at Anthropic, became an open standard in December 2025, and is now read by more than forty tools, so a skill written once works in Claude Code, OpenCode, Goose and the rest.</p>
 
-<pre><code>---
+<pre data-ed="pd"><code>---
 name: monthly-client-report
 description: Build the monthly hours report for one client as an Excel file.
   Use when asked for a client report, hours summary or monthly statement.
@@ -56,7 +56,7 @@ description: Build the monthly hours report for one client as an Excel file.
 </tbody>
 </table></div>
 
-<p>Most of these install with one line, <code>npx skills add owner/repo</code>, from the <a href="https://skills.sh">skills.sh</a> directory, which supports 79 agents including OpenCode. ponytail documents its own install paths for OpenCode, Cline and Hermes Agent.</p>
+<p data-ed="pd">Most of these install with one line, <code>npx skills add owner/repo</code>, from the <a href="https://skills.sh">skills.sh</a> directory, which supports 79 agents including OpenCode. ponytail documents its own install paths for OpenCode, Cline and Hermes Agent.</p>
 
 <h3>What I take from those numbers</h3>
 
@@ -97,6 +97,12 @@ description: Build the monthly hours report for one client as an Excel file.
 
 <aside class="note" data-kind="rule"><p class="note-label">Rule of thumb</p>
 <p>Write instructions for a small model the way you would brief a temp on their first morning: short, concrete, the important rule first, one example of what good looks like. Every sentence you add is read on every request and pushes something else off the desk. When behaviour is wrong, the fix is more often deleting instructions than adding them.</p>
+</aside>
+
+<aside class="note" data-kind="plain" data-ed="d"><p class="note-label">Under the hood</p>
+<p><strong>Hooks</strong> are scripts the agent harness runs automatically at fixed moments: before a tool call, after a file edit, when a session ends. They enforce what instructions can only request: run the formatter after every edit, block writes outside the project, notify you when the agent stops. Use a hook whenever "always" really means always.</p>
+<p><strong>Subagents</strong> are fresh model sessions started by the main agent for one sub-task, with their own empty context. They return only a summary, which keeps the main context clean. On a local model with 64k of context this is often the difference between finishing a task and drowning in it.</p>
+<p>Skill locations differ by tool (<code>.claude/skills/</code>, <code>.agents/skills/</code>, and others); <code>.agents/skills/</code> is the directory most tools read.</p>
 </aside>
 
 <aside class="note" data-kind="do"><p class="note-label">Do this</p>

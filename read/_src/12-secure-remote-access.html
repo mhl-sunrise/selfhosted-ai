@@ -32,8 +32,8 @@
 <tbody>
 <tr><th scope="row">Tailscale</th><td>The best-known mesh VPN. Apps for every system, set up in minutes. The company runs the coordination service; that part isn't open source.</td><td>Free for personal, non-commercial use, up to 6 users. Business plans from about $8 (≈ €7.40, DKK 55) per user a month.</td><td>You want it working today with the least effort.</td></tr>
 <tr><th scope="row">NetBird</th><td>An open-source mesh VPN from a European company. Use their hosted service or run the whole thing yourself.</td><td>Hosted: free up to 5 users and 100 machines, then from about €6 (DKK 45) per user a month. Self-hosted: free.</td><td>You want open source, EU origin, or full control over every part.</td></tr>
-<tr><th scope="row">Headscale</th><td>An open-source replacement for Tailscale's coordination service. You keep the normal Tailscale apps and run the coordinator on your own small server.</td><td>Free. You pay for a small server to run it on.</td><td>You like Tailscale but want no dependence on its company.</td></tr>
-<tr><th scope="row">Plain WireGuard</th><td>The underlying technology, configured by hand. One device must be reachable from outside, so one port on a router is opened.</td><td>Free.</td><td>Two or three devices, and someone who enjoys network configuration.</td></tr>
+<tr data-ed="pd"><th scope="row">Headscale</th><td>An open-source replacement for Tailscale's coordination service. You keep the normal Tailscale apps and run the coordinator on your own small server.</td><td>Free. You pay for a small server to run it on.</td><td>You like Tailscale but want no dependence on its company.</td></tr>
+<tr data-ed="pd"><th scope="row">Plain WireGuard</th><td>The underlying technology, configured by hand. One device must be reachable from outside, so one port on a router is opened.</td><td>Free.</td><td>Two or three devices, and someone who enjoys network configuration.</td></tr>
 <tr><th scope="row">Public tunnels <p class="small">Cloudflare Tunnel, Tailscale Funnel, ngrok</p></th><td>Services that publish a local program at a public web address.</td><td>Free tiers exist.</td><td><strong>Not for this.</strong> They're built to make something reachable by everyone, which is the opposite of what you want.</td></tr>
 </tbody>
 </table></div>
@@ -71,23 +71,23 @@
 <li><strong>When someone leaves,</strong> remove them from the network and delete their key. Two clicks, and nothing else changes.</li>
 </ol>
 
-<h2>Guide 4: another server or a script</h2>
+<h2 data-ed="pd">Guide 4: another server or a script</h2>
 
-<p>A development server, a scheduled job or an agent on a rented machine also needs to reach the AI, and there's no person to sign in. Private-network tools solve this with a <strong>setup key</strong> (also called an auth key): a one-time code you generate in the admin page and give to the machine when installing. Mark such machines with a label such as "server" so that your access rules can treat them differently from people's laptops, and so that their login never expires.</p>
+<p data-ed="pd">A development server, a scheduled job or an agent on a rented machine also needs to reach the AI, and there's no person to sign in. Private-network tools solve this with a <strong>setup key</strong> (also called an auth key): a one-time code you generate in the admin page and give to the machine when installing. Mark such machines with a label such as "server" so that your access rules can treat them differently from people's laptops, and so that their login never expires.</p>
 
-<h2>Guide 5: when the box stops answering</h2>
+<h2 data-ed="pd">Guide 5: when the box stops answering</h2>
 
-<p>Sooner or later the server hangs while you are 500 km away. That's a normal part of running one, so prepare three things on the day you set it up.</p>
+<p data-ed="pd">Sooner or later the server hangs while you are 500 km away. That's a normal part of running one, so prepare three things on the day you set it up.</p>
 
-<ul>
+<ul data-ed="pd">
 <li><strong>Power on by itself.</strong> In the machine's start-up settings (BIOS), set it to switch on again after a power cut.</li>
 <li><strong>A second way in.</strong> A small always-on device on the same network, such as a mini computer or a router that supports your private-network tool, lets you reach the office network even when the AI server itself is down.</li>
 <li><strong>Remote hands.</strong> A network KVM, a palm-sized box plugged into the server, shows you its screen and lets you press its power button from anywhere. It costs far less than one emergency trip.</li>
 </ul>
 
-<h2>When it doesn't connect</h2>
+<h2 data-ed="pd">When it doesn't connect</h2>
 
-<div class="table-wrap"><table>
+<div class="table-wrap" data-ed="pd"><table>
 <thead><tr><th>Symptom</th><th>Usual cause</th></tr></thead>
 <tbody>
 <tr><th scope="row">Works in the office, not outside</th><td>The app points at the office address (192.168…) and not at the private-network name.</td></tr>
@@ -97,6 +97,35 @@
 <tr><th scope="row">Connected but slow</th><td>Traffic is going through a relay. The tool's status command shows whether the path is direct.</td></tr>
 </tbody>
 </table></div>
+
+<h3 data-ed="d">The same in commands</h3>
+
+<pre data-ed="d"><code># Tailscale on the server, joined with a tagged key (no expiry, no human login)
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up --auth-key=tskey-auth-XXXX --advertise-tags=tag:ai --hostname=ai-box
+
+# NetBird instead (add --management-url for a self-hosted instance)
+curl -fsSL https://pkgs.netbird.io/install.sh | sh
+sudo netbird up --setup-key XXXX --hostname ai-box
+
+# checks, from a laptop
+tailscale status                 # is ai-box listed, direct or relayed?
+tailscale ping ai-box
+curl http://ai-box:9931/health   # engine reachable?</code></pre>
+
+<pre data-ed="d"><code>// Tailscale access rules: colleagues reach only the AI port, admins also SSH
+{
+  "groups":    { "group:team": ["anna@example.com", "ben@example.com"] },
+  "tagOwners": { "tag:ai": ["autogroup:admin"] },
+  "acls": [
+    { "action": "accept", "src": ["group:team"],      "dst": ["tag:ai:9931"] },
+    { "action": "accept", "src": ["autogroup:admin"], "dst": ["tag:ai:22,9931"] }
+  ]
+}</code></pre>
+
+<p data-ed="d"><strong>HTTPS inside the private network.</strong> Some clients, installed web apps and browser features (microphone, clipboard) insist on HTTPS. <code>tailscale serve --bg 9931</code> puts a real certificate for the machine's private name in front of the local port, reachable only from your own devices. Never use <code>tailscale funnel</code> for this: Funnel publishes the port to the whole internet.</p>
+
+<p data-ed="d"><strong>Start order.</strong> An engine bound to the private address fails at boot if the network app isn't up yet. In the systemd unit add <code>After=tailscaled.service</code> and <code>Restart=on-failure</code>, or bind to <code>127.0.0.1</code> and let <code>tailscale serve</code> do the exposing.</p>
 
 <h2>The short checklist</h2>
 
@@ -112,6 +141,17 @@
 <aside class="note" data-kind="plain">
 <p class="note-label">In plain words</p>
 <p>Private inside the company is still not private from colleagues. Chat apps store every conversation on the server, and an administrator can read them. Decide who that is, tell people, and don't put the salary review through the shared assistant unless you're happy with the answer.</p>
+</aside>
+
+<aside class="note" data-kind="plain" data-ed="e">
+<p class="note-label">Ask your IT person</p>
+<p>"If I am in a café, how does my laptop reach the AI, and what stops the person at the next table?" The right answer mentions a private network and a key. The wrong answer mentions your office's public IP address.</p>
+</aside>
+
+<aside class="note" data-kind="plain" data-ed="d">
+<p class="note-label">Under the hood</p>
+<p>Bind explicitly: <code>--host 100.x.y.z</code> (the Tailscale address) rather than <code>0.0.0.0</code>, and allow only the <code>tailscale0</code> interface in the firewall. llama.cpp's <code>/health</code> endpoint stays public even with a key set, which is convenient for monitoring and harmless.</p>
+<p>The engine accepts one key or a file of keys but knows nothing about users. For per-person keys, usage limits and logs, put a small gateway in front (LiteLLM is the usual one) or let the chat app's own accounts do the job. Send a notification to your phone when the service stops; a silent failure on a headless box can go unnoticed for days.</p>
 </aside>
 
 <aside class="note" data-kind="case">

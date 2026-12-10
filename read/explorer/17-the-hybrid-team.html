@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The hybrid team: Claude plans, your model builds · Explorer Edition · Self-Hosted AI Field Guide</title>
+<meta name="description" content="You don't have to choose between local and commercial AI. Many teams give each the job it does best, and this chapter shows how that split works.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../read.css">
+</head>
+<body class="ed-e chapter">
+<header class="bar">
+  <a class="brand" href="../../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../../#editions" aria-label="PDF editions">PDF</a></span></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html" aria-current="page"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<header class="open">
+<p class="eyebrow">Part III · Using it</p>
+<p class="num" aria-hidden="true">17</p>
+<h1>The hybrid team: Claude plans, your model builds</h1>
+<p class="lead">You don't have to choose between local and commercial AI. Many teams give each the job it does best, and this chapter shows how that split works.</p>
+<div class="row"><p class="meta"><span>Chapter 17 of 19</span><span>3 min read</span></p><nav class="seg eds" aria-label="Edition"><span aria-current="true">Explorer</span><a href="../17-the-hybrid-team.html">Practitioner</a><a href="../developer/17-the-hybrid-team.html">Developer</a></nav></div>
+</header>
+<p>You now have two very different workers available. A <strong>frontier model</strong> such as Claude has the strongest judgment you can rent; it's expensive per token and runs in someone else's data centre. Your <strong>local model</strong> is a solid mid-level worker: it costs only electricity per token, stays private, never tires, and makes more mistakes.</p>
+
+<p>Human organisations solved this long ago. You don't have your most senior architect lay bricks, and you don't let the bricklayers design the building.</p>
+
+<figure>
+<ol class="flow">
+<li><strong>You</strong> say what you want</li>
+<li><strong>Architect</strong> Claude: design, split into tasks, define "done"</li>
+<li><strong>Builder</strong> local model: do the work, run the checks</li>
+<li><strong>Reviewer</strong> Claude: accept, or send back with notes</li>
+<li><strong>You</strong> approve</li>
+</ol>
+<figcaption>The architect–builder loop</figcaption>
+</figure>
+
+<h2 id="who-does-what">Who does what</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Architect and reviewer · frontier model</th><th>Builder · local model</th></tr></thead>
+<tbody>
+<tr><td>Understands a vague request and asks the right questions</td><td>Writes the code, the document, the spreadsheet</td></tr>
+<tr><td>Designs the approach and foresees what will go wrong</td><td>Reads through large amounts of files and data</td></tr>
+<tr><td>Splits the work into small tasks, each with a test</td><td>Runs tests and fixes what fails, again and again</td></tr>
+<tr><td>Reviews results against the task and decides</td><td>Does repetitive bulk work across many files</td></tr>
+<tr><td>Steps in for the few tasks that are simply too hard</td><td>Handles anything involving data that must stay private</td></tr>
+</tbody>
+</table></div>
+
+<p>It works because of where the tokens go, and tokens are what you pay for (the price table is in <a href="01-the-big-picture.html">chapter 1</a>). Plans and reviews are short. Execution, with all its reading of files and rewriting and retrying, is long. The expensive model handles the short part where judgment matters, and the free model handles the long part where stamina matters.</p>
+
+<aside class="note" data-kind="plain"><p class="note-label">In plain words</p>
+<p>A senior partner writes a one-page brief and reviews the finished work. A capable junior spends the week doing it. The partner's hour is expensive and well spent; the junior's week costs electricity.</p>
+</aside>
+
+<h2 id="a-task-the-builder-can-actually-do">A task the builder can actually do</h2>
+
+<p>Everything depends on the quality of the handover. A good task for a local model has five parts.</p>
+
+<ol>
+<li><strong>One outcome.</strong> A single thing that will be true when it's finished.</li>
+<li><strong>Where to work.</strong> The exact files or records involved, so it doesn't have to guess.</li>
+<li><strong>How to check.</strong> A command to run or a condition to verify. This is the definition of done.</li>
+<li><strong>Limits.</strong> What must not be touched.</li>
+<li><strong>When to stop and ask.</strong> "If the table doesn't exist, don't create it. Report back."</li>
+</ol>
+
+
+
+
+
+
+
+<aside class="note" data-kind="watch"><p class="note-label">Watch out</p>
+<p>Whatever the frontier model plans or reviews, it sees. If you self-host because client data must not leave your network, the hybrid setup has to respect that line. Let the cloud model work on the structure (code, templates, task descriptions) and let only the local model touch the data. If that separation isn't possible for a task, the task stays fully local.</p>
+</aside>
+
+<aside class="note" data-kind="rule"><p class="note-label">Rule of thumb</p>
+<p>Calibrate your expectations with one number. On a widely used intelligence index in December 2026, the newest Qwen that fits a 32 GB machine scored 25, Anthropic's smallest Claude scored 37 and the hosted flagship of the same Qwen family scored 43. A local builder is a real worker. It isn't a peer of the architect, and the setup works because it doesn't need to be.</p>
+</aside>
+
+<aside class="note" data-kind="case"><p class="note-label">Case · The 12-person accounting firm</p>
+<p>Claude designed the report template and the checks, working only with made-up sample data. The local model fills the template with real client data. The client data never reaches the cloud.</p>
+</aside>
+
+<aside class="note" data-kind="do"><p class="note-label">Do this</p>
+<ul>
+<li>Take one real job. Have a frontier model split it into three tasks using Template 4.</li>
+<li>Run the tasks on your own model, then have the frontier model review the results against the tasks. Note which kinds of task bounce.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember"><p class="note-label">If you remember one thing</p>
+<p>Let the best model think and check, and let your own model do the volume. The handover between them, a small task with a clear test, is where the quality is won or lost.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="16-agents.html"><span>Previous</span>Agents: letting it work for you</a><a rel="next" href="18-operations-law-and-loose-ends.html"><span>Next</span>Operations, law and loose ends</a>
+</nav>
+</main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#who-does-what">Who does what</a><a href="#a-task-the-builder-can-actually-do">A task the builder can actually do</a></nav>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Explorer Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../../files/releases/2026.12.10/self-hosted-ai-field-guide-explorer-2026.12.10.pdf">Explorer PDF</a>. All three editions can be read online or <a href="../../#editions">downloaded as PDFs</a>. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
+</body>
+</html>
