@@ -78,7 +78,7 @@
       }
       if (!reduce && seen) raf = setTimeout(function () { requestAnimationFrame(draw); }, 33);
     };
-    size(); draw();
+    size(); draw(); cv.classList.add('on');
     window.addEventListener('resize', function () { clearTimeout(raf); size(); draw(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
       var was = seen; seen = en[0].isIntersecting; if (seen && !was && !reduce) { clearTimeout(raf); draw(); }
@@ -101,12 +101,11 @@
   gsap.registerPlugin(ST);
   var ease = 'power3.out';
 
-  gsap.from('.cv-a', { rotation: 0, xPercent: 54, y: 40, duration: 1.3, ease: 'expo.out', delay: .15 });
-  gsap.from('.cv-c', { rotation: 0, xPercent: -54, y: 40, duration: 1.3, ease: 'expo.out', delay: .15 });
-  gsap.from('.cv-b', { y: 70, scale: .94, duration: 1.3, ease: 'expo.out', delay: .05 });
-  gsap.to('.cv-a', { y: -10, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
-  gsap.to('.cv-b', { y: -14, duration: 4.1, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
-  gsap.to('.cv-c', { y: -8, duration: 3.7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
+  /* Nothing that is already on screen may move when this late script starts: entrances only run for things still below the fold. */
+  function below(n) { return n && n.getBoundingClientRect().top > window.innerHeight; }
+  gsap.to('.cv-a', { y: -10, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.to('.cv-b', { y: -14, duration: 4.1, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.to('.cv-c', { y: -8, duration: 3.7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   var art = el('hero-art');
   if (art && window.matchMedia('(pointer: fine)').matches) {
     var mx = gsap.quickTo(art, 'x', { duration: .8, ease: ease }), my = gsap.quickTo(art, 'y', { duration: .8, ease: ease });
@@ -120,21 +119,27 @@
   if (track) { track.innerHTML += track.innerHTML; gsap.to(track, { xPercent: -50, duration: 34, ease: 'none', repeat: -1 }); }
 
   all('.stat b').forEach(function (b) {
+    if (!below(b)) return;
     var end = +b.dataset.count, pre = b.dataset.prefix || '', suf = b.dataset.suffix || '', o = { v: 0 };
     gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 90%', once: true },
       onUpdate: function () { b.textContent = pre + Math.round(o.v).toLocaleString('en-US') + suf; } });
   });
 
-  all('[data-rise]').forEach(function (n) { gsap.from(n, { y: 40, duration: 1, ease: ease, scrollTrigger: { trigger: n, start: 'top 90%', once: true } }); });
+  all('[data-rise]').forEach(function (n) { if (below(n)) gsap.from(n, { y: 40, duration: 1, ease: ease, scrollTrigger: { trigger: n, start: 'top 90%', once: true } }); });
   [['.reasons', 'article'], ['.facts', 'li'], ['.plans', '.plan'], ['.faq', 'details']].forEach(function (p) {
-    var box = document.querySelector(p[0]); if (!box) return;
+    var box = document.querySelector(p[0]); if (!below(box)) return;
     gsap.from(box.querySelectorAll(p[1]), { y: 46, duration: 1, ease: ease, stagger: .09, scrollTrigger: { trigger: box, start: 'top 86%', once: true } });
   });
-  gsap.from('.reasons article', { '--rule': .08, duration: 1.2, ease: 'power2.inOut', stagger: .12, scrollTrigger: { trigger: '.reasons', start: 'top 86%', once: true } });
+  if (below(document.querySelector('.reasons'))) gsap.from('.reasons article', { '--rule': .08, duration: 1.2, ease: 'power2.inOut', stagger: .12, scrollTrigger: { trigger: '.reasons', start: 'top 86%', once: true } });
   gsap.fromTo('#timeline', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 82%', end: 'top 38%', scrub: .6 } });
 
   /* spread is a CSS variable on purpose: tweening the slabs' own transform left them stuck lifted and killed the .on lift */
-  gsap.from('#iso', { '--s': 1.5, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.stack-art', start: 'top 80%', once: true } });
+  if (below(el('iso'))) gsap.from('#iso', { '--s': 1.5, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.stack-art', start: 'top 80%', once: true } });
+  /* sample pages drift sideways as the page scrolls. Relative steps, so dragging or the arrow buttons still work in between. */
+  if (g) {
+    var gp = 0; g.classList.add('drift');
+    ST.create({ trigger: g, start: 'top bottom', end: 'bottom top', onUpdate: function (s) { g.scrollLeft += (s.progress - gp) * (g.scrollWidth - g.clientWidth); gp = s.progress; } });
+  }
   rows.forEach(function (r, i) {
     ST.create({ trigger: r, start: 'top 58%', end: 'bottom 58%', onToggle: function (s) { if (s.isActive) setLayer(i); } });
   });
