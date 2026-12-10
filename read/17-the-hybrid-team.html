@@ -9,19 +9,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body>
+<body class="chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
-  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
 </header>
 <div class="shell has-toc">
 <nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html" aria-current="page"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
 <main>
 <article>
-<p class="eyebrow">Part III · Using it <span>Chapter 17 · 4 min read</span></p>
+<header class="open">
+<p class="eyebrow">Part III · Using it</p>
+<p class="num" aria-hidden="true">17</p>
 <h1>The hybrid team: Claude plans, your model builds</h1>
 <p class="lead">You don't have to choose between local and commercial AI. Many teams give each the job it does best, and this chapter shows how that split works.</p>
-
+<p class="meta"><span>Chapter 17 of 19</span><span>4 min read</span><span>Practitioner Edition</span></p>
+</header>
 <p>You now have two very different workers available. A <strong>frontier model</strong> such as Claude has the strongest judgment you can rent; it's expensive per token and runs in someone else's data centre. Your <strong>local model</strong> is a solid mid-level worker: it costs only electricity per token, stays private, never tires, and makes more mistakes.</p>
 
 <p>Human organisations solved this long ago. You don't have your most senior architect lay bricks, and you don't let the bricklayers design the building.</p>
@@ -37,7 +40,7 @@
 <figcaption>The architect–builder loop</figcaption>
 </figure>
 
-<h2>Who does what</h2>
+<h2 id="who-does-what">Who does what</h2>
 
 <div class="table-wrap"><table>
 <thead><tr><th>Architect and reviewer · frontier model</th><th>Builder · local model</th></tr></thead>
@@ -56,7 +59,7 @@
 <p>A senior partner writes a one-page brief and reviews the finished work. A capable junior spends the week doing it. The partner's hour is expensive and well spent; the junior's week costs electricity.</p>
 </aside>
 
-<h2>A task the builder can actually do</h2>
+<h2 id="a-task-the-builder-can-actually-do">A task the builder can actually do</h2>
 
 <p>Everything depends on the quality of the handover. A good task for a local model has five parts.</p>
 
@@ -68,7 +71,7 @@
 <li><strong>When to stop and ask.</strong> "If the table doesn't exist, don't create it. Report back."</li>
 </ol>
 
-<h2>Four ways to wire it</h2>
+<h2 id="four-ways-to-wire-it">Four ways to wire it</h2>
 
 <div class="table-wrap"><table>
 <thead><tr><th>Pattern</th><th>How it works</th><th>Good for</th></tr></thead>
@@ -107,7 +110,9 @@
 <a rel="prev" href="16-agents.html"><span>Previous</span>Agents: letting it work for you</a><a rel="next" href="18-operations-law-and-loose-ends.html"><span>Next</span>Operations, law and loose ends</a>
 </nav>
 </main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#who-does-what">Who does what</a><a href="#a-task-the-builder-can-actually-do">A task the builder can actually do</a><a href="#four-ways-to-wire-it">Four ways to wire it</a></nav>
 </div>
 <footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

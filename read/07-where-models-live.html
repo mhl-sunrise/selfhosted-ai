@@ -9,19 +9,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body>
+<body class="chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
-  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
 </header>
 <div class="shell has-toc">
 <nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html" aria-current="page"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
 <main>
 <article>
-<p class="eyebrow">Part II · Building it <span>Chapter 07 · 3 min read</span></p>
+<header class="open">
+<p class="eyebrow">Part II · Building it</p>
+<p class="num" aria-hidden="true">07</p>
 <h1>Where models live</h1>
 <p class="lead">This whole field runs on a handful of websites. Here's what each one is for, so you know where to look.</p>
-
+<p class="meta"><span>Chapter 7 of 19</span><span>3 min read</span><span>Practitioner Edition</span></p>
+</header>
 <p>Nobody ships you a model. You download it, and the tools around it live on a small number of websites. Once you know which site does what, you stop losing hours to confused searching.</p>
 
 <div class="table-wrap"><table>
@@ -43,11 +46,11 @@
 <p>Hugging Face is the library where the books are. GitHub is the workshop where the tools are made. Civitai is the art club. OpenRouter is the tasting counter where you try before you buy.</p>
 </aside>
 
-<h2>The people who shrink the models</h2>
+<h2 id="the-people-who-shrink-the-models">The people who shrink the models</h2>
 
 <p>Labs publish models in full size. The compressed (quantized) files you actually run are usually made by someone else and published on Hugging Face within hours. A few names are worth recognising because their files are reliable: <strong>Unsloth</strong>, <strong>bartowski</strong> and <strong>ggml-org</strong> (the llama.cpp team itself). When a model page offers many versions, pick one from these or from the lab's own account.</p>
 
-<h2>File formats</h2>
+<h2 id="file-formats">File formats</h2>
 
 <div class="table-wrap"><table>
 <thead><tr><th>Format</th><th>Used by</th><th>Notes</th></tr></thead>
@@ -86,7 +89,9 @@
 <a rel="prev" href="06-choosing-the-model.html"><span>Previous</span>Choosing the model</a><a rel="next" href="08-the-engine.html"><span>Next</span>The engine</a>
 </nav>
 </main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#the-people-who-shrink-the-models">The people who shrink the models</a><a href="#file-formats">File formats</a></nav>
 </div>
 <footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

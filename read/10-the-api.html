@@ -9,19 +9,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body>
+<body class="chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
-  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
 </header>
 <div class="shell has-toc">
 <nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html" aria-current="page"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
 <main>
 <article>
-<p class="eyebrow">Part III · Using it <span>Chapter 10 · 3 min read</span></p>
+<header class="open">
+<p class="eyebrow">Part III · Using it</p>
+<p class="num" aria-hidden="true">10</p>
 <h1>The API: how you talk to it</h1>
 <p class="lead">The model is running. Now something has to send it questions, and that something always goes through the API. It sounds technical. It comes down to three settings.</p>
-
+<p class="meta"><span>Chapter 10 of 19</span><span>3 min read</span><span>Practitioner Edition</span></p>
+</header>
 <p>An <strong>API</strong> is an agreed way for one program to ask another program for something. Your engine offers one. It's an address on your network, and any program that sends a correctly formed request to that address gets an answer from your model.</p>
 
 <aside class="note" data-kind="plain">
@@ -29,7 +32,7 @@
 <p>The API is a wall socket. The engine provides the electricity; every app is an appliance with the right plug. You can unplug one chat app and plug in another, or run five at once, and the model behind the wall neither knows nor cares.</p>
 </aside>
 
-<h2>Three settings connect any app</h2>
+<h2 id="three-settings-connect-any-app">Three settings connect any app</h2>
 
 <p>Every app in the next chapter asks for the same three things. Learn to recognise them once and connecting a new tool takes you a minute.</p>
 
@@ -42,7 +45,7 @@
 </tbody>
 </table></div>
 
-<h2>Two dialects</h2>
+<h2 id="two-dialects">Two dialects</h2>
 
 <p>There are two common "plug shapes", named after the companies that defined them.</p>
 
@@ -53,7 +56,7 @@
 
 <p>The current versions of llama.cpp, Ollama, LM Studio and vLLM offer both from the same address.</p>
 
-<h2>What travels over the wire</h2>
+<h2 id="what-travels-over-the-wire">What travels over the wire</h2>
 
 <p>A request is a list of <strong>messages</strong>, each with a role. The <strong>system</strong> message sets the rules ("you're an assistant for an accounting firm, answer briefly and in plain language"). <strong>User</strong> messages are what the person typed. <strong>Assistant</strong> messages are the model's earlier replies.</p>
 
@@ -61,7 +64,7 @@
 
 <p>Three things follow. Long chats get slower and eventually hit the context limit. Any app can pick up a conversation, because the conversation lives in the app. And "memory" across days is a feature some apps add by saving notes and pasting them back in (<a href="15-working-with-it-every-day.html">chapter 15</a>).</p>
 
-<h2>The dials</h2>
+<h2 id="the-dials">The dials</h2>
 
 <ul>
 <li><strong>Temperature.</strong> How adventurous the word choice is. Low is predictable, high is varied. Use the value the model's maker recommends; for Qwen 4 with thinking on that is 1.0, with top-p 0.95 and top-k 20; with thinking off, 0.7 and top-p 0.8.</li>
@@ -95,7 +98,9 @@
 <a rel="prev" href="09-installing-it.html"><span>Previous</span>Installing it: let an AI do the work</a><a rel="next" href="11-the-apps.html"><span>Next</span>The apps</a>
 </nav>
 </main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#three-settings-connect-any-app">Three settings connect any app</a><a href="#two-dialects">Two dialects</a><a href="#what-travels-over-the-wire">What travels over the wire</a><a href="#the-dials">The dials</a></nav>
 </div>
 <footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

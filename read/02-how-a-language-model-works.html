@@ -9,20 +9,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body>
+<body class="chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
-  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
 </header>
 <div class="shell has-toc">
 <nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html" aria-current="page"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
 <main>
 <article>
-<p class="eyebrow">Part I · Foundations <span>Chapter 02 · 4 min read</span></p>
+<header class="open">
+<p class="eyebrow">Part I · Foundations</p>
+<p class="num" aria-hidden="true">02</p>
 <h1>How a language model works</h1>
 <p class="lead">Give me ten minutes and I'll show you what is actually inside the file. Everything after this chapter leans on it, so it's worth going slowly.</p>
-
-<h2>It predicts the next piece of text</h2>
+<p class="meta"><span>Chapter 2 of 19</span><span>4 min read</span><span>Practitioner Edition</span></p>
+</header>
+<h2 id="it-predicts-the-next-piece-of-text">It predicts the next piece of text</h2>
 
 <p>A language model does one thing: given some text, it estimates which piece of text should come next. Then it adds that piece and does it again. That's it. An essay, a working program, a contract review: all of it's produced this way, one small piece at a time, each chosen by looking at everything that came before.</p>
 
@@ -33,7 +36,7 @@
 <p>It's autocomplete, scaled up until something that behaves like understanding appears. Your phone keyboard guesses the next word from the last three. A language model guesses from the last several hundred pages, using everything it absorbed in training. Hold on to that picture. It explains most of the odd behaviour you'll meet later.</p>
 </aside>
 
-<h2>Parameters: the size of the brain</h2>
+<h2 id="parameters-the-size-of-the-brain">Parameters: the size of the brain</h2>
 
 <p>What the model "knows" is stored as billions of numbers called <strong>parameters</strong> or <strong>weights</strong>. They were set during <strong>training</strong>, when the model read a large slice of the internet and was corrected, trillions of times, each time it guessed the next token wrong. Training costs millions and needs a data centre, so it isn't something you or I will do. We use what the labs publish.</p>
 
@@ -53,13 +56,13 @@
 </tbody>
 </table></div>
 
-<h2>"Open weights": what you can download</h2>
+<h2 id="open-weights-what-you-can-download">"Open weights": what you can download</h2>
 
 <p>Some labs publish their model files. Anyone may download and run them. These are called <strong>open-weight</strong> models. Others keep the file private and only sell access; Claude, GPT and Gemini work that way, and so do the top models of some "open" labs (Alibaba's Qwen4-Max, for example, can't be downloaded).</p>
 
 <p>Open-weight doesn't automatically mean "free for any use". Each model ships with a <strong>licence</strong>. Apache 2.0 and MIT allow commercial use with no strings. Others forbid commercial use or require permission. <a href="06-choosing-the-model.html">Chapter 6</a> marks which is which.</p>
 
-<h2>Three abilities to look for</h2>
+<h2 id="three-abilities-to-look-for">Three abilities to look for</h2>
 
 <ul>
 <li><strong>Thinking</strong> (also called reasoning). The model writes out private working notes before it answers. Slower, noticeably more accurate on hard problems. Most current models can switch it on and off.</li>
@@ -67,7 +70,7 @@
 <li><strong>Tool calling.</strong> The model can ask for an action to be performed ("search the web for X", "open this file") instead of only producing prose. Without it there are no agents. <a href="13-tools-and-mcp.html">Chapter 13</a> explains it.</li>
 </ul>
 
-<h2>Dense and mixture-of-experts</h2>
+<h2 id="dense-and-mixture-of-experts">Dense and mixture-of-experts</h2>
 
 <p>There are two ways to build a model. The difference matters to you because it decides what hardware suits it.</p>
 
@@ -99,7 +102,9 @@
 <a rel="prev" href="01-the-big-picture.html"><span>Previous</span>The big picture</a><a rel="next" href="03-four-numbers.html"><span>Next</span>Four numbers that decide everything</a>
 </nav>
 </main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#it-predicts-the-next-piece-of-text">It predicts the next piece of text</a><a href="#parameters-the-size-of-the-brain">Parameters: the size of the brain</a><a href="#open-weights-what-you-can-download">&quot;Open weights&quot;: what you can download</a><a href="#three-abilities-to-look-for">Three abilities to look for</a><a href="#dense-and-mixture-of-experts">Dense and mixture-of-experts</a></nav>
 </div>
 <footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

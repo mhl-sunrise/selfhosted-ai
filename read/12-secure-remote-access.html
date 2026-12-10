@@ -9,24 +9,27 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body>
+<body class="chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
-  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
 </header>
 <div class="shell has-toc">
 <nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html" aria-current="page"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
 <main>
 <article>
-<p class="eyebrow">Part III · Using it <span>Chapter 12 · 7 min read</span></p>
+<header class="open">
+<p class="eyebrow">Part III · Using it</p>
+<p class="num" aria-hidden="true">12</p>
 <h1>Secure remote access</h1>
 <p class="lead">How to reach your AI from home, a client's office or your phone without opening it to the internet. I'll walk you through it step by step, because this is the chapter where a shortcut costs the most.</p>
-
+<p class="meta"><span>Chapter 12 of 19</span><span>7 min read</span><span>Practitioner Edition</span></p>
+</header>
 <p>For 293 days, researchers at SentinelOne and Censys scanned the internet for Ollama servers that answer anyone who asks. Their report, published in January 2026, counted 175,108 of them in 130 countries. About half could run tools, which means a stranger could make them act, not just talk. Nearly all got there the same way: one setting changed, so that the server listened to every network instead of only to itself.</p>
 
 <p>You self-host so that your data stays yours. This chapter makes sure it does.</p>
 
-<h2>Three circles</h2>
+<h2 id="three-circles">Three circles</h2>
 
 <ol class="flow">
 <li><strong>The machine itself</strong> Safe by default. Engines listen only to themselves until told otherwise.</li>
@@ -36,7 +39,7 @@
 
 <p>The middle circle is created with a private-network tool. <strong>Tailscale</strong> is the common choice: you install it on the server and on each person's laptop and phone, and those devices can then reach each other as if they shared an office, wherever they are. Nothing is opened on your router.</p>
 
-<h2>How a private network works</h2>
+<h2 id="how-a-private-network-works">How a private network works</h2>
 
 <p>Each device runs a small app and signs in to the same account. The apps then build encrypted tunnels directly between the devices, using a well-tested technology called <strong>WireGuard</strong>. A coordination service introduces the devices to each other and hands out the keys; after that, your questions and the model's answers travel straight from laptop to server. When a direct path is impossible (some hotel and mobile networks), traffic goes through a relay, still encrypted end to end.</p>
 
@@ -47,7 +50,7 @@
 <p>Think of it as a private phone book that only your own devices are listed in. Your laptop can dial the AI server by name from anywhere in the world. A stranger can't dial it at all, because for them the number doesn't exist.</p>
 </aside>
 
-<h2>Choosing the tool</h2>
+<h2 id="choosing-the-tool">Choosing the tool</h2>
 
 <div class="table-wrap"><table>
 <thead><tr><th>Tool</th><th>What it is</th><th>Cost, late 2026</th><th>Pick it when</th></tr></thead>
@@ -66,7 +69,7 @@
 <p>Tailscale's free plan is for personal use only. A company putting its staff on it needs a paid plan. NetBird's free hosted tier and self-hosting have no such restriction. This is the most commonly missed line in the small print.</p>
 </aside>
 
-<h2>Guide 1: your laptop to the AI server</h2>
+<h2 id="guide-1-your-laptop-to-the-ai-server">Guide 1: your laptop to the AI server</h2>
 
 <ol>
 <li><strong>Create one account</strong> with the tool you chose. Use a company account if this is for work, so access doesn't depend on one person's private login.</li>
@@ -76,7 +79,7 @@
 <li><strong>Test from outside.</strong> Turn off the laptop's Wi-Fi, share your phone's internet, and ask the AI a question. If it answers, remote access works.</li>
 </ol>
 
-<h2>Guide 2: your phone</h2>
+<h2 id="guide-2-your-phone">Guide 2: your phone</h2>
 
 <ol>
 <li><strong>Install the same app on the phone</strong> and sign in. Leave it switched on; it uses very little battery.</li>
@@ -84,7 +87,7 @@
 <li><strong>Or use an agent that messages you.</strong> With a messaging agent (<a href="11-the-apps.html">chapter 11</a>) you need nothing on the phone except the chat app you already have.</li>
 </ol>
 
-<h2>Guide 3: giving a colleague access</h2>
+<h2 id="guide-3-giving-a-colleague-access">Guide 3: giving a colleague access</h2>
 
 <ol>
 <li><strong>Invite them</strong> to the private network by email from its admin page. They install the app and sign in as themselves.</li>
@@ -93,11 +96,11 @@
 <li><strong>When someone leaves,</strong> remove them from the network and delete their key. Two clicks, and nothing else changes.</li>
 </ol>
 
-<h2>Guide 4: another server or a script</h2>
+<h2 id="guide-4-another-server-or-a-script">Guide 4: another server or a script</h2>
 
 <p>A development server, a scheduled job or an agent on a rented machine also needs to reach the AI, and there's no person to sign in. Private-network tools solve this with a <strong>setup key</strong> (also called an auth key): a one-time code you generate in the admin page and give to the machine when installing. Mark such machines with a label such as "server" so that your access rules can treat them differently from people's laptops, and so that their login never expires.</p>
 
-<h2>Guide 5: when the box stops answering</h2>
+<h2 id="guide-5-when-the-box-stops-answering">Guide 5: when the box stops answering</h2>
 
 <p>Sooner or later the server hangs while you are 500 km away. That's a normal part of running one, so prepare three things on the day you set it up.</p>
 
@@ -107,7 +110,7 @@
 <li><strong>Remote hands.</strong> A network KVM, a palm-sized box plugged into the server, shows you its screen and lets you press its power button from anywhere. It costs far less than one emergency trip.</li>
 </ul>
 
-<h2>When it doesn't connect</h2>
+<h2 id="when-it-doesn-t-connect">When it doesn't connect</h2>
 
 <div class="table-wrap"><table>
 <thead><tr><th>Symptom</th><th>Usual cause</th></tr></thead>
@@ -120,7 +123,7 @@
 </tbody>
 </table></div>
 
-<h2>The short checklist</h2>
+<h2 id="the-short-checklist">The short checklist</h2>
 
 <ul>
 <li><strong>Private network only.</strong> The engine listens on the private-network address, not on every address.</li>
@@ -159,7 +162,9 @@
 <a rel="prev" href="11-the-apps.html"><span>Previous</span>The apps</a><a rel="next" href="13-tools-and-mcp.html"><span>Next</span>Tools and MCP</a>
 </nav>
 </main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#three-circles">Three circles</a><a href="#how-a-private-network-works">How a private network works</a><a href="#choosing-the-tool">Choosing the tool</a><a href="#guide-1-your-laptop-to-the-ai-server">Guide 1: your laptop to the AI server</a><a href="#guide-2-your-phone">Guide 2: your phone</a><a href="#guide-3-giving-a-colleague-access">Guide 3: giving a colleague access</a><a href="#guide-4-another-server-or-a-script">Guide 4: another server or a script</a><a href="#guide-5-when-the-box-stops-answering">Guide 5: when the box stops answering</a><a href="#when-it-doesn-t-connect">When it doesn't connect</a><a href="#the-short-checklist">The short checklist</a></nav>
 </div>
 <footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

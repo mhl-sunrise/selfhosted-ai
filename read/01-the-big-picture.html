@@ -9,19 +9,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body>
+<body class="chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
-  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
 </header>
 <div class="shell has-toc">
 <nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html" aria-current="page"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
 <main>
 <article>
-<p class="eyebrow">Part I · Foundations <span>Chapter 01 · 7 min read</span></p>
+<header class="open">
+<p class="eyebrow">Part I · Foundations</p>
+<p class="num" aria-hidden="true">01</p>
 <h1>The big picture</h1>
 <p class="lead">By the end of this chapter you'll know what self-hosted AI is, what it's built from, and what it costs next to the alternatives. Whether it's right for you is your call. My job is to hand you the numbers.</p>
-
+<p class="meta"><span>Chapter 1 of 19</span><span>7 min read</span><span>Practitioner Edition</span></p>
+</header>
 <p>Let's start with something concrete. On 3 December 2026 Alibaba published a model called Qwen4-35B-A3B. It reads text and images, keeps a million tokens in view, and any company may use it commercially at no charge. The usual 4-bit file is a 36 GB download and needs about 22 GB of memory, so it runs on a PC with one or two graphics cards.</p>
 
 <p>That's all <strong>self-hosting</strong> means: the model runs on a computer you control, and what you type stays on it. With ChatGPT or Claude in a browser, your words travel to someone else's data centre and back. Neither is better by default. They're different trades, and this chapter is about seeing the trade clearly.</p>
@@ -31,7 +34,7 @@
 <p>Here's the picture I'd like you to carry through the whole guide. Self-hosting is like having a capable new colleague who lives in a box in your office. They never go home, never talk about your files outside, run on electricity instead of a salary, and are as smart as the box is big. Everything that follows is about building the box, choosing the colleague and teaching them your job.</p>
 </aside>
 
-<h2>One picture to keep in your head</h2>
+<h2 id="one-picture-to-keep-in-your-head">One picture to keep in your head</h2>
 
 <p>If you keep one diagram from this guide, keep this one. Everything sits on one of eight layers. Each layer talks only to its neighbours, which is why you can replace one part later without rebuilding the rest. Don't worry about the words yet. Each layer gets its own chapter.</p>
 
@@ -49,7 +52,7 @@
 <figcaption>The self-hosted AI stack, from the ground up</figcaption>
 </figure>
 
-<h2>The colleague in the box</h2>
+<h2 id="the-colleague-in-the-box">The colleague in the box</h2>
 
 <p>You'll meet these nine terms again and again. Here they're once, next to their office equivalent. Nobody expects you to know them yet; come back to this table whenever a word slips.</p>
 
@@ -70,7 +73,7 @@
 </tbody>
 </table></div>
 
-<h2>Three ways to get the same work done</h2>
+<h2 id="three-ways-to-get-the-same-work-done">Three ways to get the same work done</h2>
 
 <p>Before any hardware, the first question is where the model should run. There are three options. Plenty of teams use more than one.</p>
 
@@ -87,7 +90,7 @@
 </tbody>
 </table></div>
 
-<h2>The numbers</h2>
+<h2 id="the-numbers">The numbers</h2>
 
 <p>Now the money. I'll show the working so you can redo it with your own figures. Vendors bill in US dollars; on 7 December 2026 one dollar was €0.92 or DKK 6.88.</p>
 
@@ -131,7 +134,7 @@
 <li><strong>Against a rented open model.</strong> The same agent on rented Qwen costs about $0.48 a day, roughly €10 (DKK 73) a month. The box costs about €105 (DKK 790) a month in write-off before electricity. At this level of use, renting is the cheaper of the two by a wide margin.</li>
 </ul>
 
-<h2>What changes when the box is yours</h2>
+<h2 id="what-changes-when-the-box-is-yours">What changes when the box is yours</h2>
 
 <div class="cards">
 <div class="card">
@@ -180,7 +183,9 @@
 <a rel="prev" href="on-one-page.html"><span>Previous</span>The guide on one page</a><a rel="next" href="02-how-a-language-model-works.html"><span>Next</span>How a language model works</a>
 </nav>
 </main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#one-picture-to-keep-in-your-head">One picture to keep in your head</a><a href="#the-colleague-in-the-box">The colleague in the box</a><a href="#three-ways-to-get-the-same-work-done">Three ways to get the same work done</a><a href="#the-numbers">The numbers</a><a href="#what-changes-when-the-box-is-yours">What changes when the box is yours</a></nav>
 </div>
 <footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>

@@ -9,22 +9,25 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="read.css">
 </head>
-<body>
+<body class="chapter">
 <header class="bar">
   <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
-  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+  <nav aria-label="Guide"><a href="./">Contents</a><span class="seg" role="group" aria-label="Format"><span aria-current="true">Web</span><a href="../#editions" aria-label="PDF editions">PDF</a></span></nav>
 </header>
 <div class="shell has-toc">
 <nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html" aria-current="page"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
 <main>
 <article>
-<p class="eyebrow">Part I · Foundations <span>Chapter 03 · 5 min read</span></p>
+<header class="open">
+<p class="eyebrow">Part I · Foundations</p>
+<p class="num" aria-hidden="true">03</p>
 <h1>Four numbers that decide everything</h1>
 <p class="lead">Parameters, quantization, memory and context window. Get comfortable with these four and every model page on the internet becomes readable. If you reread one chapter, make it this one.</p>
-
+<p class="meta"><span>Chapter 3 of 19</span><span>5 min read</span><span>Practitioner Edition</span></p>
+</header>
 <p>You met the first number, <strong>parameters</strong>, in the last chapter. Here are the other three and how they fit together. Take your time; chapters 4 to 9 are these four numbers applied.</p>
 
-<h2>Quantization: making it fit</h2>
+<h2 id="quantization-making-it-fit">Quantization: making it fit</h2>
 
 <p>As published, each parameter is stored with 16 bits of precision. A 35-billion-parameter model at that precision is about 70 GB, which is more memory than any consumer graphics card has.</p>
 
@@ -52,7 +55,7 @@
 <p>A bigger model at 4-bit beats a smaller model at 8-bit. Buy memory for the biggest model you can run at 4-bit, and go to 5- or 6-bit only if there's room left over. Below 4-bit, quality drops quickly, and it drops first on exactly the careful work (code, numbers, long instructions) you care about.</p>
 </aside>
 
-<h2>Memory: the number that sets your budget</h2>
+<h2 id="memory-the-number-that-sets-your-budget">Memory: the number that sets your budget</h2>
 
 <p>A model answers quickly only if it sits entirely in the graphics card's own memory, called <strong>VRAM</strong>. If you take one figure to the shop, take this one. The processor, the brand, even the speed of the card matter less than how many gigabytes of VRAM it has.</p>
 
@@ -66,7 +69,7 @@
 
 <p>A 27B model at "4-bit" really averages about 4.9 bits, so 27 × 4.9 ÷ 8 ≈ 16.5 GB for the weights. Add context and overhead and you see why a 27B model is comfortable on 24 GB and tight on 16 GB. The published file size is always a good first approximation of the memory you need.</p>
 
-<h2>Context window: the size of the desk</h2>
+<h2 id="context-window-the-size-of-the-desk">Context window: the size of the desk</h2>
 
 <p>The <strong>context window</strong> is how many tokens the model can see at once. It holds everything: the instructions, the documents you attached, the conversation so far, the tools available and the answer being written. Whatever doesn't fit isn't seen at all.</p>
 
@@ -88,7 +91,7 @@
 <p>The most common reason a local model "seems stupid" is a context window set too small, not a weak model. Some engines default to as little as 4,000 tokens on smaller cards. The model then silently forgets the start of the conversation and your instructions with it. Check this setting first whenever answers go strange.</p>
 </aside>
 
-<h2>Speed: tokens per second</h2>
+<h2 id="speed-tokens-per-second">Speed: tokens per second</h2>
 
 <p>Speed is measured in <strong>tokens per second</strong>. People read at around 5–8 tokens per second, so 20 feels fluent in a chat. Agents are different: they produce long plans and whole files that nobody reads live, so there you want 40, 60 or more.</p>
 
@@ -107,7 +110,7 @@
 
 <p>At 25 tokens a second, a 300-word answer takes about 16 seconds. The model's built-in speed-up (<a href="08-the-engine.html">chapter 8</a>) raised writing speed to 43–76 tokens a second in community measurements on the same cards. A second question about the same long document starts quickly, because the engine keeps what it has already read.</p>
 
-<h2>How to read a model name</h2>
+<h2 id="how-to-read-a-model-name">How to read a model name</h2>
 
 <p>Model names look like serial numbers because they are. They put people off, and they needn't: once you know the parts, you can read one in a few seconds.</p>
 
@@ -146,7 +149,9 @@
 <a rel="prev" href="02-how-a-language-model-works.html"><span>Previous</span>How a language model works</a><a rel="next" href="04-hardware.html"><span>Next</span>Hardware: the box</a>
 </nav>
 </main>
+<nav class="here" aria-label="On this page"><p>On this page</p><a href="#quantization-making-it-fit">Quantization: making it fit</a><a href="#memory-the-number-that-sets-your-budget">Memory: the number that sets your budget</a><a href="#context-window-the-size-of-the-desk">Context window: the size of the desk</a><a href="#speed-tokens-per-second">Speed: tokens per second</a><a href="#how-to-read-a-model-name">How to read a model name</a></nav>
 </div>
 <footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 </body>
 </html>
