@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Hosted AI Field Guide</title>
+<meta name="claude:search" content="Landing page for a free PDF field guide to self-hosted AI in three editions: Explorer, Practitioner and Developer. Visitors read why companies run AI on their own hardware, explore an interactive eight-layer stack, browse the 19 chapters and sample pages, compare editions and download the PDFs. A white, elegant product page with serif headlines, pastel cards, a maroon feature block and an FAQ.">
+<meta name="description" content="A free field guide to running AI on your own hardware. 19 chapters, three editions, no sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Self-Hosted AI Field Guide"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>/ field guide</span></a>
+  <nav aria-label="Sections">
+    <a href="#why">Why</a><a href="#stack">The stack</a><a href="#inside">Inside</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-r"><a class="link" href="#editions">Editions</a><a class="btn btn-sm" href="#editions">Download free</a></div>
+</header>
+
+<main>
+
+<section class="hero wrap">
+  <p class="badge"><span aria-hidden="true">⚡</span> December 2026 edition · now with 38 real uses</p>
+  <h1>Run AI on your own hardware</h1>
+  <p class="lead">One guide, from the first graphics card to agents that work while you are away. Free PDF, three reading levels.</p>
+  <div class="cta-row">
+    <a class="btn" href="#editions">Download free</a>
+    <a class="btn btn-ghost" href="#inside">See inside</a>
+  </div>
+
+  <div class="showcase">
+    <div class="show-main">
+      <img class="cv cv-a" src="img/cover-explorer.jpg" width="661" height="935" alt="Explorer Edition cover">
+      <img class="cv cv-b" src="img/cover-practitioner.jpg" width="661" height="935" alt="Practitioner Edition cover">
+      <img class="cv cv-c" src="img/cover-developer.jpg" width="661" height="935" alt="Developer Edition cover">
+      <div class="chip chip-y"><small>Price</small><b>€0</b></div>
+      <div class="chip chip-w"><span class="tick" aria-hidden="true"></span>No sign-up</div>
+      <div class="chip chip-p"><b>19</b><small>chapters</small></div>
+    </div>
+    <div class="show-side">
+      <div>
+        <p class="side-eyebrow">Editions</p>
+        <h2>Three editions.<br>Same 19 chapters.</h2>
+      </div>
+      <ul>
+        <li><a class="ed e-a" href="files/self-hosted-ai-field-guide-explorer.pdf" download="Self-Hosted AI Field Guide - Explorer Edition.pdf" data-dl="Self-Hosted AI Field Guide - Explorer Edition.pdf" aria-label="Download the Explorer Edition, 74 pages">
+          <span class="ed-thumb"><img src="img/cover-explorer.jpg" width="661" height="935" alt=""></span>
+          <span class="ed-txt"><b>Explorer</b><small>Never opened a terminal</small></span>
+          <span class="ed-pages">74 p.</span>
+          <span class="ed-go" aria-hidden="true">↓</span>
+        </a></li>
+        <li><a class="ed e-b" href="files/self-hosted-ai-field-guide-practitioner.pdf" download="Self-Hosted AI Field Guide - Practitioner Edition.pdf" data-dl="Self-Hosted AI Field Guide - Practitioner Edition.pdf" aria-label="Download the Practitioner Edition, 80 pages">
+          <span class="ed-thumb"><img src="img/cover-practitioner.jpg" width="661" height="935" alt=""></span>
+          <span class="ed-txt"><b>Practitioner</b><small>Installs software, follows guides</small></span>
+          <span class="ed-pages">80 p.</span>
+          <span class="ed-go" aria-hidden="true">↓</span>
+        </a></li>
+        <li><a class="ed e-c" href="files/self-hosted-ai-field-guide-developer.pdf" download="Self-Hosted AI Field Guide - Developer Edition.pdf" data-dl="Self-Hosted AI Field Guide - Developer Edition.pdf" aria-label="Download the Developer Edition, 86 pages">
+          <span class="ed-thumb"><img src="img/cover-developer.jpg" width="661" height="935" alt=""></span>
+          <span class="ed-txt"><b>Developer</b><small>Writes code, runs servers</small></span>
+          <span class="ed-pages">86 p.</span>
+          <span class="ed-go" aria-hidden="true">↓</span>
+        </a></li>
+      </ul>
+      <div class="side-foot">
+        <span>Free PDF · tap to download</span>
+        <a href="#editions">Compare editions →</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="covers-label">Covers, among others</p>
+  <ul class="names" aria-label="Topics covered">
+    <li>Qwen</li><li>DeepSeek</li><li>Gemma</li><li>llama.cpp</li><li>Ollama</li><li>vLLM</li><li>Tailscale</li><li>NetBird</li><li>MCP</li><li>OpenCode</li><li>Open WebUI</li>
+  </ul>
+
+  <div class="tiles">
+    <div class="tile"><b>≈ €3,800</b><span>the build most teams should buy in late 2026</span></div>
+    <div class="tile"><b>21 GB</b><span>memory Qwen 4 needs at the usual 4-bit setting</span></div>
+    <div class="tile"><b>6 gates</b><span>tests an installation must pass before you trust it</span></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="why">
+  <div class="head">
+    <p class="eyebrow">Why run AI yourself</p>
+    <h2>The work AI helps most with is the work you cannot paste into a chatbot</h2>
+  </div>
+  <div class="reasons">
+    <article><span class="n">01</span><h3>Private files stay private</h3>
+      <p>Job applications, contracts, payslips, customer lists. With your own server the model reads them in your building.</p>
+      <p class="ex">Sofie in HR has 40 applications to read by Friday. They are full of personal data, so she reads them one by one.</p></article>
+    <article><span class="n">02</span><h3>Heavy use costs the same</h3>
+      <p>Cloud AI bills per person and per word. Your server costs the same for ten questions or ten thousand.</p>
+      <p class="ex">“The developers’ AI bill just passed the office rent.”</p></article>
+    <article><span class="n">03</span><h3>No single vendor decides</h3>
+      <p>Prices, limits and terms change by email. A local setup that already runs your tasks is a tested fallback.</p>
+      <p class="ex">If prices rise, you move more work to your own box. You do not start from zero.</p></article>
+  </div>
+
+  <div class="story">
+    <p class="eyebrow">A week you may recognise <span class="tag">illustrative</span></p>
+    <ol class="days">
+      <li class="d-mint"><span class="day">Monday</span><p>A client asks whether their contracts were pasted into ChatGPT. <b>They were.</b></p></li>
+      <li class="d-yellow"><span class="day">Tuesday</span><p>The partners ban cloud AI across the firm.</p></li>
+      <li class="d-pink"><span class="day">Friday</span><p>Half the office uses it on their phones <b>anyway.</b></p></li>
+    </ol>
+    <blockquote class="ask">
+      <p>“Find us an AI we are allowed to use.”</p>
+      <cite>The partners, the following Monday. This guide is the answer.</cite>
+    </blockquote>
+  </div>
+  <p class="limit"><b>The limit, stated up front:</b> a model that fits on one PC is weaker than the best cloud models. On one public index in December 2026 the newest single-PC Qwen scores 25, Anthropic’s smallest Claude 37. Chapter 17 shows how to use both.</p>
+</section>
+
+<section class="sec tint" id="stack">
+  <div class="wrap">
+    <div class="head center">
+      <p class="eyebrow">How the guide is built</p>
+      <h2>Eight layers, in the order you build them</h2>
+      <p class="sub">Each layer only talks to the one below it, so you can swap any part later.</p>
+    </div>
+    <div class="lgrid">
+      <article class="lcard "><span class="ln">1</span><h3>Hardware</h3><p>Which graphics card, how much memory, and three priced builds.</p><span class="lch">Ch. 4</span></article>
+      <article class="lcard "><span class="ln">2</span><h3>Operating system</h3><p>Ubuntu, a server without a screen, and the first hour on it.</p><span class="lch">Ch. 5</span></article>
+      <article class="lcard l-mint"><span class="ln">3</span><h3>Model + engine</h3><p>Qwen, DeepSeek, Gemma. What 35B-A3B and Q4_K_M mean. Which engine to run.</p><span class="lch">Ch. 2–3, 6–9</span></article>
+      <article class="lcard "><span class="ln">4</span><h3>API</h3><p>One address, three settings. Reach it safely from anywhere.</p><span class="lch">Ch. 10, 12</span></article>
+      <article class="lcard "><span class="ln">5</span><h3>Apps</h3><p>Chat apps and coding agents compared, matched to the person and the job.</p><span class="lch">Ch. 11</span></article>
+      <article class="lcard l-yellow"><span class="ln">6</span><h3>Tools & connectors</h3><p>MCP in plain words. Email, CRM and files connected without regret.</p><span class="lch">Ch. 13–15</span></article>
+      <article class="lcard "><span class="ln">7</span><h3>Agents</h3><p>Hand over tasks, not questions. 38 real uses to copy.</p><span class="lch">Ch. 16, 19</span></article>
+      <article class="lcard l-pink"><span class="ln">8</span><h3>Teamwork</h3><p>Claude plans and reviews. Your own model does the volume.</p><span class="lch">Ch. 17</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="inside">
+  <div class="head">
+    <p class="eyebrow">Inside</p>
+    <h2>Six things you will know after reading</h2>
+  </div>
+  <div class="facts">
+    <article class="f-mint"><h3>A bigger model at 4-bit beats a smaller one at 8-bit.</h3><p>Chapter 3 · quantization</p></article>
+    <article><h3>Two graphics cards add memory. They do not add speed.</h3><p>Chapter 4 · hardware</p></article>
+    <article class="f-yellow"><h3>A local model that “seems stupid” usually has its context window left at the default.</h3><p>Chapter 3 · context</p></article>
+    <article><h3>The model remembers nothing. The app resends the whole conversation every time.</h3><p>Chapter 10 · the API</p></article>
+    <article class="f-pink"><h3>Tailscale’s free plan is personal-use only. A company needs a paid plan, or NetBird.</h3><p>Chapter 12 · remote access</p></article>
+    <article><h3>Do not follow last year’s tutorial. Brief an AI agent to install and test it.</h3><p>Chapter 9 · installing</p></article>
+  </div>
+
+  <div class="toc">
+    <div class="part"><h3><span>Part I</span>Foundations</h3><ol style="counter-reset:c 0">
+      <li>The big picture</li><li>How a language model works</li><li>Four numbers that decide everything</li></ol></div>
+    <div class="part"><h3><span>Part II</span>Building it</h3><ol style="counter-reset:c 3">
+      <li>Hardware: the box</li><li>The operating system</li><li>Choosing the model</li><li>Where models live</li><li>The engine</li><li>Installing it: let an AI do the work</li></ol></div>
+    <div class="part"><h3><span>Part III</span>Using it</h3><ol style="counter-reset:c 9">
+      <li>The API: how you talk to it</li><li>The apps</li><li>Secure remote access</li><li>Tools and MCP</li><li>Connectors</li><li>Working with it every day</li><li>Agents</li><li>The hybrid team: Claude plans, your model builds</li><li>Ideas you will run into next</li><li>What people actually do with it</li></ol></div>
+    <div class="part"><h3><span>Reference</span>Keep open</h3><ul>
+      <li>Your first 30 days</li><li>Ten mistakes to skip</li><li>Exact names of every model and tool</li><li>Glossary, 38 terms</li><li>Sources</li></ul></div>
+  </div>
+
+  <div class="gallery-head">
+    <h3>Real pages</h3>
+    <div class="g-ctrl"><button type="button" id="g-prev" aria-label="Previous sample page">←</button><button type="button" id="g-next" aria-label="Next sample page">→</button></div>
+  </div>
+  <div class="gallery" id="gallery" tabindex="0" aria-label="Sample pages from the Developer Edition">
+    <figure><img src="img/page-05.jpg" width="827" height="1169" alt="Sample page: the eight-layer stack"><figcaption>The eight-layer stack</figcaption></figure>
+    <figure><img src="img/page-15.jpg" width="827" height="1169" alt="Sample page: three hardware builds with prices"><figcaption>Three builds, priced</figcaption></figure>
+    <figure><img src="img/page-10.jpg" width="827" height="1169" alt="Sample page: quantization with memory figures"><figcaption>Quantization in numbers</figcaption></figure>
+    <figure><img src="img/page-remote.jpg" width="827" height="1169" alt="Sample page: remote access guides"><figcaption>Remote access, step by step</figcaption></figure>
+    <figure><img src="img/page-ideas.jpg" width="827" height="1169" alt="Sample page: real uses of a local AI server"><figcaption>38 real uses</figcaption></figure>
+    <figure><img src="img/page-20.jpg" width="827" height="1169" alt="Sample page: model families"><figcaption>Model families</figcaption></figure>
+    <figure><img src="img/page-39.jpg" width="827" height="1169" alt="Sample page: tools and MCP"><figcaption>Tools and MCP</figcaption></figure>
+    <figure><img src="img/page-50.jpg" width="827" height="1169" alt="Sample page: the architect and builder loop"><figcaption>Claude plans, your model builds</figcaption></figure>
+    <figure><img src="img/page-56.jpg" width="827" height="1169" alt="Sample page: exact model identifiers"><figcaption>Exact names</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec tint" id="editions">
+  <div class="wrap">
+    <div class="head center">
+      <p class="eyebrow">Editions</p>
+      <h2>Pick your depth</h2>
+      <p class="sub">Same chapters, same numbers. Take more than one.</p>
+    </div>
+    <div class="plans">
+      <article class="plan p-a">
+        <div class="p-img"><img src="img/cover-explorer.jpg" width="661" height="935" alt=""></div>
+        <p class="p-for">Never opened a terminal</p>
+        <h3>Explorer</h3>
+        <p class="p-meta">74 pages · PDF · free</p>
+        <ul><li>Every term explained</li><li>No commands, no code</li><li>Questions to ask your IT person</li></ul>
+        <a class="btn dl" href="files/self-hosted-ai-field-guide-explorer.pdf" download="Self-Hosted AI Field Guide - Explorer Edition.pdf" data-dl="Self-Hosted AI Field Guide - Explorer Edition.pdf">Download Explorer</a>
+      </article>
+      <article class="plan p-b">
+        <span class="flag">Most readers</span>
+        <div class="p-img"><img src="img/cover-practitioner.jpg" width="661" height="935" alt=""></div>
+        <p class="p-for">Installs software, follows guides</p>
+        <h3>Practitioner</h3>
+        <p class="p-meta">80 pages · PDF · free</p>
+        <ul><li>Memory estimates, model names decoded</li><li>A ready brief for an installing agent</li><li>Troubleshooting tables</li></ul>
+        <a class="btn dl" href="files/self-hosted-ai-field-guide-practitioner.pdf" download="Self-Hosted AI Field Guide - Practitioner Edition.pdf" data-dl="Self-Hosted AI Field Guide - Practitioner Edition.pdf">Download Practitioner</a>
+      </article>
+      <article class="plan p-c">
+        <div class="p-img"><img src="img/cover-developer.jpg" width="661" height="935" alt=""></div>
+        <p class="p-for">Writes code, runs servers</p>
+        <h3>Developer</h3>
+        <p class="p-meta">86 pages · PDF · free</p>
+        <ul><li>Commands, configs, API calls</li><li>Internals: KV cache, MTP, MCP spec</li><li>Access rules and a minimal MCP server</li></ul>
+        <a class="btn dl" href="files/self-hosted-ai-field-guide-developer.pdf" download="Self-Hosted AI Field Guide - Developer Edition.pdf" data-dl="Self-Hosted AI Field Guide - Developer Edition.pdf">Download Developer</a>
+      </article>
+    </div>
+    <p class="dl-status" id="dl-status" role="status" aria-live="polite"></p>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col">Included</th><th scope="col">Explorer</th><th scope="col">Practitioner</th><th scope="col">Developer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">19 chapters, 30-day plan, glossary</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><th scope="row">Three priced builds, 38 real uses</th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><th scope="row">Remote access guides</th><td class="y">3 guides</td><td class="y">5 guides</td><td class="y">5 guides + commands</td></tr>
+          <tr><th scope="row">Memory math, file formats, wiring patterns</th><td class="n">–</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+          <tr><th scope="row">Commands, configs, code</th><td class="n">–</td><td class="n">–</td><td class="y">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec faq-sec" id="faq">
+  <div class="head"><p class="eyebrow">FAQ</p><h2>Short answers</h2></div>
+  <div class="faq">
+    <details open><summary>Is it really free?</summary><p>Yes. No email, no account. Click and you have the PDF.</p></details>
+    <details><summary>Do I need hardware first?</summary><p>No. Chapter 4 tells you to rent the model for an afternoon before you buy anything.</p></details>
+    <details><summary>How current is it?</summary><p>Models, versions and prices were checked 6–9 December 2026. Hardware prices move weekly; the guide lists its sources.</p></details>
+    <details><summary>Does it sell anything?</summary><p>No affiliate links, no sponsor. Each recommendation names its catch.</p></details>
+    <details><summary>Will a local model match Claude or GPT?</summary><p>No. The guide shows what it does well, what it does not, and how to pair the two.</p></details>
+  </div>
+</section>
+
+<section class="wrap final">
+  <div class="final-in">
+    <h2>Start with chapter one tonight</h2>
+    <p>Ten minutes in, you know what a model is. At the end, you know how to build a private one and put it to work.</p>
+    <a class="btn btn-light" href="#editions">Download free</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>/ field guide</span></a>
+  <p>Self-Hosted AI: A Field Guide, December 2026. Prices and versions are a snapshot. The week-long story and the people named are illustrative.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
