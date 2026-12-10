@@ -55,6 +55,9 @@
 
   /* 5. hero background: a drifting mesh of nodes, drawn on canvas */
   var cv = el('mesh');
+  function startMesh() {
+  // ponytail: decorative only, so phones and slow CPUs skip it
+  if (window.innerWidth < 900 || (navigator.hardwareConcurrency || 8) < 4) { if (cv) cv.remove(); return; }
   if (cv && cv.getContext) {
     var ctx = cv.getContext('2d'), pts = [], W = 0, H = 0, raf = 0, seen = true, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var size = function () {
@@ -73,22 +76,31 @@
         }
         ctx.fillStyle = 'rgba(58,21,18,.34)'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, 6.283); ctx.fill();
       }
-      if (!reduce && seen) raf = requestAnimationFrame(draw);
+      if (!reduce && seen) raf = setTimeout(function () { requestAnimationFrame(draw); }, 33);
     };
     size(); draw();
-    window.addEventListener('resize', function () { cancelAnimationFrame(raf); size(); draw(); });
+    window.addEventListener('resize', function () { clearTimeout(raf); size(); draw(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
-      var was = seen; seen = en[0].isIntersecting; if (seen && !was && !reduce) { cancelAnimationFrame(raf); draw(); }
+      var was = seen; seen = en[0].isIntersecting; if (seen && !was && !reduce) { clearTimeout(raf); draw(); }
     }).observe(cv);
+  }
   }
 
   /* 6. motion. Everything is readable without it: GSAP only moves things that are already on the page. */
+  function later(fn) { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(fn, { timeout: 1500 }); }
+  function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function afterLoad(fn) { if (document.readyState === 'complete') later(fn); else window.addEventListener('load', function () { later(fn); }); }
+  afterLoad(function () {
+    startMesh();
+    if (reduce) return;
+    load('js/gsap.min.js').then(function () { return load('js/ScrollTrigger.min.js'); }).then(motion).catch(function () {});
+  });
+  function motion() {
   var gsap = window.gsap, ST = window.ScrollTrigger;
-  if (!gsap || !ST || reduce) return;
+  if (!gsap || !ST) return;
   gsap.registerPlugin(ST);
   var ease = 'power3.out';
 
-  gsap.from('.hero-copy > *', { y: 34, duration: 1, ease: ease, stagger: .08 });
   gsap.from('.cv-a', { rotation: 0, xPercent: 54, y: 40, duration: 1.3, ease: 'expo.out', delay: .15 });
   gsap.from('.cv-c', { rotation: 0, xPercent: -54, y: 40, duration: 1.3, ease: 'expo.out', delay: .15 });
   gsap.from('.cv-b', { y: 70, scale: .94, duration: 1.3, ease: 'expo.out', delay: .05 });
@@ -120,15 +132,11 @@
   });
   gsap.from('.reasons article', { '--rule': .08, duration: 1.2, ease: 'power2.inOut', stagger: .12, scrollTrigger: { trigger: '.reasons', start: 'top 86%', once: true } });
   gsap.fromTo('#timeline', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 82%', end: 'top 38%', scrub: .6 } });
-  gsap.from('.bar i', { scaleX: .12, duration: 1.3, ease: 'power3.out', stagger: .14, scrollTrigger: { trigger: '#chart', start: 'top 86%', once: true } });
-  all('.val').forEach(function (v) {
-    var end = +v.textContent, o = { v: 0 };
-    gsap.to(o, { v: end, duration: 1.3, ease: 'power2.out', scrollTrigger: { trigger: '#chart', start: 'top 86%', once: true }, onUpdate: function () { v.textContent = Math.round(o.v); } });
-  });
 
   gsap.from(slabs, { z: '+=90', scale: .9, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.stack-art', start: 'top 80%', once: true } });
   rows.forEach(function (r, i) {
     ST.create({ trigger: r, start: 'top 58%', end: 'bottom 58%', onToggle: function (s) { if (s.isActive) setLayer(i); } });
   });
-  window.addEventListener('load', function () { ST.refresh(); });
+  ST.refresh();
+  }
 })();

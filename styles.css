@@ -1,9 +1,17 @@
+@font-face{font-family:"Newsreader";font-weight:300;font-display:swap;src:url(fonts/newsreader-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:300 400;font-style:italic;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 /* Self-Hosted AI Field Guide · landing page v3
    Layout idea: an editorial page on white. Hairlines and type carry the structure; fills are kept for
    the three things that deserve them (story band, featured edition, closing block). Motion via GSAP. */
 :root{
   color-scheme: light;
-  --bg:#ffffff; --ink:#111110; --ink2:#44443f; --mute:#7c7b74; --line:#e6e5df;
+  --bg:#ffffff; --ink:#111110; --ink2:#44443f; --mute:#66655f; --line:#e6e5df;
   --soft:#f6f5f1; --sand:#efe9dc; --maroon:#3a1512; --maroon-2:#63291f;
   --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
   --sans:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
@@ -139,7 +147,7 @@ h1{ font-size:clamp(46px, 7.4vw, 104px); line-height:.96; letter-spacing:-.035em
 .stack-cap{ font:500 12px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--maroon); }
 .layers li{ display:grid; grid-template-columns:64px 1fr auto; gap:16px; align-items:start; padding:26px 0; border-top:1px solid var(--line); transition:border-color .3s; }
 .layers li:last-child{ border-bottom:1px solid var(--line); }
-.ln{ font:300 44px/1 var(--serif); color:#c9c7be; transition:color .3s; font-variant-numeric:tabular-nums; }
+.ln{ font:300 44px/1 var(--serif); color:#8a8880; transition:color .3s; font-variant-numeric:tabular-nums; }
 .layers h3{ font-size:28px; line-height:1.1; }
 .layers p{ color:var(--ink2); margin-top:6px; max-width:30em; }
 .lch{ font:500 12px var(--mono); color:var(--mute); padding-top:10px; white-space:nowrap; }
@@ -193,7 +201,7 @@ h1{ font-size:clamp(46px, 7.4vw, 104px); line-height:.96; letter-spacing:-.035em
 .cmp{ width:100%; min-width:620px; border-collapse:collapse; font-size:15px; }
 .cmp th, .cmp td{ text-align:left; padding:16px 14px; border-bottom:1px solid var(--line); font-weight:400; }
 .cmp thead th{ font:500 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--mute); border-bottom-color:var(--ink); }
-.cmp td.y{ color:var(--ink); } .cmp td.n{ color:#b9b7ae; }
+.cmp td.y{ color:var(--ink); } .cmp td.n{ color:#6f6e68; }
 
 /* faq */
 .faq{ max-width:820px; margin-left:auto; }
@@ -273,3 +281,31 @@ h1{ font-size:clamp(46px, 7.4vw, 104px); line-height:.96; letter-spacing:-.035em
 .plan .btn.dl{ background:var(--ed); border-color:var(--ed); color:#fff; }
 .plan .btn.dl:hover{ background:var(--ink); border-color:var(--ink); }
 .flag{ position:static; display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; background:var(--ed); color:#fff; font:500 10.5px var(--sans); letter-spacing:.04em; text-transform:none; vertical-align:1px; }
+
+/* edition matrix */
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.matrix{ margin-top:40px; background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:8px 28px 12px; overflow-x:auto; }
+.matrix table{ width:100%; min-width:600px; border-collapse:collapse; font-size:15.5px; }
+.matrix th, .matrix td{ padding:17px 12px; border-bottom:1px solid var(--line); text-align:center; font-weight:400; }
+.matrix tbody tr:last-child th, .matrix tbody tr:last-child td{ border-bottom:0; }
+.matrix tbody th{ text-align:left; padding-left:0; color:var(--ink); width:44%; }
+.matrix thead th{ font:400 22px var(--serif); padding-top:22px; padding-bottom:18px; border-bottom-color:var(--ink); }
+.matrix .ce{ color:#1f4a3d; } .matrix .cp{ color:#3a1512; } .matrix .cd{ color:#1e3358; }
+.matrix svg{ width:20px; height:20px; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; }
+.matrix td:nth-child(2) svg{ stroke:#1f4a3d; } .matrix td:nth-child(3) svg{ stroke:#3a1512; } .matrix td:nth-child(4) svg{ stroke:#1e3358; }
+.matrix td.n{ color:#9a988f; } .matrix td.t{ color:var(--ink2); font-size:14.5px; }
+
+/* releases */
+.rel-list{ display:grid; gap:14px; }
+.rel{ display:grid; grid-template-columns:150px 1fr auto; gap:28px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:24px 28px; }
+.rel.is-now{ border-color:var(--ink); }
+.rel-date b{ display:block; font:300 40px/1 var(--serif); letter-spacing:-.02em; }
+.rel-date span{ display:block; margin-top:6px; font:500 12px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--mute); }
+.rel-id{ font:500 13px var(--mono); color:var(--ink2); display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.rel-id .now{ padding:2px 9px; border-radius:999px; background:var(--ink); color:#fff; font:500 11px var(--sans); }
+.rel-notes{ color:var(--ink2); max-width:46em; }
+.rel-dl{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.rel-dl a{ display:inline-flex; align-items:center; gap:7px; padding:9px 14px; border-radius:999px; border:1px solid var(--line); text-decoration:none; font:500 14px var(--sans); transition:border-color .2s, background .2s; }
+.rel-dl a::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--c); }
+.rel-dl a:hover{ border-color:var(--c); background:#fafaf8; }
+@media (max-width:960px){ .rel{ grid-template-columns:1fr; gap:14px; } .rel-dl{ justify-content:flex-start; } .matrix{ padding:4px 16px 8px; } }
