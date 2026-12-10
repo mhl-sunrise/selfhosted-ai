@@ -1,16 +1,14 @@
-/* Self-Hosted AI Field Guide — page behaviour (no dependencies) */
 (function () {
   'use strict';
-
   var el = function (id) { return document.getElementById(id); };
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── 1. Sample-page gallery ── */
+  /* 1. gallery buttons and arrow keys */
   var g = el('gallery');
   function step(dir) {
-    if (!g) return;
-    var fig = g.querySelector('figure');
-    var w = fig ? fig.getBoundingClientRect().width + 20 : 340;
-    g.scrollBy({ left: dir * w, behavior: 'smooth' });
+    var fig = g.querySelector('figure'); if (!fig) return;
+    g.scrollBy({ left: dir * (fig.getBoundingClientRect().width + 22), behavior: reduce ? 'auto' : 'smooth' });
   }
   if (g) {
     el('g-prev').addEventListener('click', function () { step(-1); });
@@ -21,37 +19,116 @@
     });
   }
 
-  /* ── 2. Downloads ──
-     On an ordinary web server the links are plain <a download> and need no script.
-     Inside a Claude artifact, page-started downloads are blocked, so when the
-     platform's "downloads" capability is present we hand the file to it instead. */
-  var saver = null;
-  var status = el('dl-status');
-  function say(msg) { if (status) status.textContent = msg; }
-
+  /* 2. downloads: plain links on a web server, the downloads capability inside the Claude viewer */
+  var saver = null, status = el('dl-status');
   if (window.claude && typeof window.claude.use === 'function') {
     window.claude.use('downloads').then(function (ns) { saver = ns; }).catch(function () {});
   }
-
-  Array.prototype.forEach.call(document.querySelectorAll('a[data-dl]'), function (a) {
+  var MSG = { declined: 'Download cancelled.', rate_limited: 'Too many downloads at once. Wait a moment and try again.', host_unavailable: 'Downloads are not available in this viewer. Open the page in a browser.' };
+  all('a[data-dl]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      if (!saver) return;               /* plain link behaviour */
+      if (!saver) return;
       e.preventDefault();
-      a.setAttribute('aria-busy', 'true');
-      say('Preparing ' + a.dataset.dl + ' …');
-      fetch(a.getAttribute('href'))
-        .then(function (r) { if (!r.ok) throw { code: 'fetch' }; return r.blob(); })
+      a.setAttribute('aria-busy', 'true'); status.textContent = 'Preparing ' + a.dataset.dl + ' …';
+      fetch(a.getAttribute('href')).then(function (r) { if (!r.ok) throw { code: 'fetch' }; return r.blob(); })
         .then(function (blob) { return saver.save({ filename: a.dataset.dl, data: blob }); })
-        .then(function () { say('Saved. Enjoy the read.'); })
-        .catch(function (err) {
-          var c = err && err.code;
-          if (c === 'declined') say('Download cancelled.');
-          else if (c === 'rate_limited') say('A download prompt is already open. Finish that one first.');
-          else if (c === 'host_unavailable') say('This app cannot save files. Open the page in a browser to download.');
-          else if (c === 'fetch') say('The file could not be loaded. Reload the page and try again.');
-          else say('Downloads are not available in this view. Open the page in a browser to download.');
-        })
+        .then(function () { status.textContent = 'Saved ' + a.dataset.dl + '.'; })
+        .catch(function (err) { status.textContent = MSG[err && err.code] || 'The download did not start. Try again, or open the page in a browser.'; })
         .then(function () { a.removeAttribute('aria-busy'); });
     });
   });
+
+  /* 3. nav hairline */
+  var nav = document.querySelector('.nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* 4. the eight layers: the row nearest the middle of the screen lights its slab */
+  var rows = all('#layers li'), slabs = all('#iso .slab'), cap = el('stack-cap');
+  function setLayer(i) {
+    rows.forEach(function (r, k) { r.classList.toggle('on', k === i); });
+    slabs.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    if (cap && rows[i]) cap.textContent = 'Layer ' + (i + 1) + ' · ' + rows[i].querySelector('h3').textContent;
+  }
+  setLayer(0);
+  rows.forEach(function (r, i) { r.addEventListener('mouseenter', function () { setLayer(i); }); });
+
+  /* 5. hero background: a drifting mesh of nodes, drawn on canvas */
+  var cv = el('mesh');
+  if (cv && cv.getContext) {
+    var ctx = cv.getContext('2d'), pts = [], W = 0, H = 0, raf = 0, seen = true, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var size = function () {
+      var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(64, Math.max(22, W * H / 22000))); pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22 });
+    };
+    var draw = function () {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i]; p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 150) { ctx.strokeStyle = 'rgba(58,21,18,' + (0.16 * (1 - d / 150)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+        ctx.fillStyle = 'rgba(58,21,18,.34)'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, 6.283); ctx.fill();
+      }
+      if (!reduce && seen) raf = requestAnimationFrame(draw);
+    };
+    size(); draw();
+    window.addEventListener('resize', function () { cancelAnimationFrame(raf); size(); draw(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      var was = seen; seen = en[0].isIntersecting; if (seen && !was && !reduce) { cancelAnimationFrame(raf); draw(); }
+    }).observe(cv);
+  }
+
+  /* 6. motion. Everything is readable without it: GSAP only moves things that are already on the page. */
+  var gsap = window.gsap, ST = window.ScrollTrigger;
+  if (!gsap || !ST || reduce) return;
+  gsap.registerPlugin(ST);
+  var ease = 'power3.out';
+
+  gsap.from('.hero-copy > *', { y: 34, duration: 1, ease: ease, stagger: .08 });
+  gsap.from('.cv-a', { rotation: 0, xPercent: 54, y: 40, duration: 1.3, ease: 'expo.out', delay: .15 });
+  gsap.from('.cv-c', { rotation: 0, xPercent: -54, y: 40, duration: 1.3, ease: 'expo.out', delay: .15 });
+  gsap.from('.cv-b', { y: 70, scale: .94, duration: 1.3, ease: 'expo.out', delay: .05 });
+  gsap.to('.cv-a', { y: -10, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
+  gsap.to('.cv-b', { y: -14, duration: 4.1, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
+  gsap.to('.cv-c', { y: -8, duration: 3.7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
+  var art = el('hero-art');
+  if (art && window.matchMedia('(pointer: fine)').matches) {
+    var mx = gsap.quickTo(art, 'x', { duration: .8, ease: ease }), my = gsap.quickTo(art, 'y', { duration: .8, ease: ease });
+    document.querySelector('.hero').addEventListener('pointermove', function (e) {
+      mx((e.clientX / window.innerWidth - .5) * 26); my((e.clientY / window.innerHeight - .5) * 18);
+    });
+  }
+  gsap.to('.hero-art', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  var track = el('ticker');
+  if (track) { track.innerHTML += track.innerHTML; gsap.to(track, { xPercent: -50, duration: 34, ease: 'none', repeat: -1 }); }
+
+  all('.stat b').forEach(function (b) {
+    var end = +b.dataset.count, pre = b.dataset.prefix || '', suf = b.dataset.suffix || '', o = { v: 0 };
+    gsap.to(o, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 90%', once: true },
+      onUpdate: function () { b.textContent = pre + Math.round(o.v).toLocaleString('en-US') + suf; } });
+  });
+
+  all('[data-rise]').forEach(function (n) { gsap.from(n, { y: 40, duration: 1, ease: ease, scrollTrigger: { trigger: n, start: 'top 90%', once: true } }); });
+  [['.reasons', 'article'], ['.facts', 'li'], ['.plans', '.plan'], ['.faq', 'details']].forEach(function (p) {
+    var box = document.querySelector(p[0]); if (!box) return;
+    gsap.from(box.querySelectorAll(p[1]), { y: 46, duration: 1, ease: ease, stagger: .09, scrollTrigger: { trigger: box, start: 'top 86%', once: true } });
+  });
+  gsap.from('.reasons article', { '--rule': .08, duration: 1.2, ease: 'power2.inOut', stagger: .12, scrollTrigger: { trigger: '.reasons', start: 'top 86%', once: true } });
+  gsap.fromTo('#timeline', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '#timeline', start: 'top 82%', end: 'top 38%', scrub: .6 } });
+  gsap.from('.bar i', { scaleX: .12, duration: 1.3, ease: 'power3.out', stagger: .14, scrollTrigger: { trigger: '#chart', start: 'top 86%', once: true } });
+  all('.val').forEach(function (v) {
+    var end = +v.textContent, o = { v: 0 };
+    gsap.to(o, { v: end, duration: 1.3, ease: 'power2.out', scrollTrigger: { trigger: '#chart', start: 'top 86%', once: true }, onUpdate: function () { v.textContent = Math.round(o.v); } });
+  });
+
+  gsap.from(slabs, { z: '+=90', scale: .9, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.stack-art', start: 'top 80%', once: true } });
+  rows.forEach(function (r, i) {
+    ST.create({ trigger: r, start: 'top 58%', end: 'bottom 58%', onToggle: function (s) { if (s.isActive) setLayer(i); } });
+  });
+  window.addEventListener('load', function () { ST.refresh(); });
 })();
