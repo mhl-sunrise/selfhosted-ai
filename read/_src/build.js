@@ -10,9 +10,9 @@ const SRC = __dirname, OUT = path.join(SRC, '..'), FONTS = path.join(OUT, '..', 
 const REL = '2026.12.10', REL_DATE = '10 December 2026';
 // dir '' = read/ itself: Practitioner is the edition "Read online" opens
 const EDS = [
-  { key: 'e', name: 'Explorer', dir: 'explorer', who: 'never opened a terminal' },
-  { key: 'p', name: 'Practitioner', dir: '', who: 'installs software, follows guides' },
-  { key: 'd', name: 'Developer', dir: 'developer', who: 'writes code, runs servers' },
+  { key: 'e', name: 'Explorer', dir: 'explorer', who: 'Never opened a terminal' },
+  { key: 'p', name: 'Practitioner', dir: '', who: 'Installs software, follows guides' },
+  { key: 'd', name: 'Developer', dir: 'developer', who: 'Writes code, runs servers' },
 ];
 
 // [slug, number shown, title] in reading order
@@ -69,6 +69,10 @@ function check(p, ed) {
 // marks the section being read in the "on this page" list; without it the list is still plain links
 const SPY = `<script>(function(){var l=document.querySelectorAll('.here a'),m={};if(!l.length||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){l.forEach(function(a){a.removeAttribute('aria-current')});m[e.target.id].setAttribute('aria-current','true')}})},{rootMargin:'-80px 0px -65% 0px'});l.forEach(function(a){var h=document.getElementById(a.hash.slice(1));m[h.id]=a;o.observe(h)})})()</script>
 `;
+
+// reading time of every edition, for the edition cards on the contents pages
+const words = ed => PARTS.reduce((n, [, list]) => n + list.reduce((m, [slug]) => m + Math.max(1, Math.round(text(pick(fs.readFileSync(path.join(SRC, slug + '.html'), 'utf8'), ed.key)).split(' ').length / 220)), 0), 0);
+EDS.forEach(ed => { ed.min = words(ed); });
 
 let total = 0;
 for (const ed of EDS) {
@@ -172,8 +176,15 @@ ${here}
 <div>
 <p class="eyebrow">Web edition <span>Release ${REL}</span></p>
 <h1>Read the guide online</h1>
-<p class="lead">All 19 chapters in your browser, one page each. No download and no account. Pick your depth; the text is the same as in that edition's PDF.</p>
-<div class="pick">${eds('')}<p>${ed.name}: for someone who ${ed.who}.</p></div>
+<p class="lead">All 19 chapters in your browser, one page each. No download and no account.</p>
+<div class="pick" role="group" aria-label="Edition">
+<p class="pick-label">Pick your depth</p>
+<div class="pick-grid">
+${EDS.map(o => { const body = '<b>' + o.name + '</b><i>' + o.min + ' min</i><span>' + o.who + '</span>'; return o === ed
+  ? '<div class="ed-card c' + o.key + '" aria-current="true">' + body + '</div>'
+  : '<a class="ed-card c' + o.key + '" href="' + ((up + (o.dir ? o.dir + '/' : '')) || './') + '">' + body + '</a>'; }).join('\n')}
+</div>
+</div>
 <p class="cta"><a class="go" href="${pages[0].slug}.html">Start reading <span aria-hidden="true">→</span></a><a class="alt" href="${PDF}">or download this edition as a PDF</a></p>
 <dl class="stats"><div><dt>Chapters</dt><dd>19</dd></div><div><dt>Reading time</dt><dd>${minutes} min</dd></div><div><dt>Released</dt><dd>${REL_DATE.replace(/ \d{4}$/, '').replace(/(\w{3})\w+/, '$1')}</dd></div></dl>
 </div>
