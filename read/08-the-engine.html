@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The engine · Self-Hosted AI Field Guide</title>
+<meta name="description" content="The program that loads the model and makes it answer. About ten of them matter, and you'll most likely run one.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="read.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html" aria-current="page"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<p class="eyebrow">Part II · Building it <span>Chapter 08 · 4 min read</span></p>
+<h1>The engine</h1>
+<p class="lead">The program that loads the model and makes it answer. About ten of them matter, and you'll most likely run one.</p>
+
+<p>A model file does nothing by itself. An <strong>engine</strong> (also called a runtime or inference server) loads it into memory, runs the arithmetic, and offers the result to other programs. Two engines running the same model give the same quality of answers. They differ in speed, in how many people they can serve at once, in which hardware they support, and in how much they ask of you.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>The model is a film. The engine is the player. Any decent player shows the same film; some are simpler to use, some handle a cinema full of viewers, some only work on one brand of screen.</p>
+</aside>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Engine</th><th>What it is</th><th>Choose it when</th><th>The catch</th></tr></thead>
+<tbody>
+<tr><th scope="row">llama.cpp</th><td>The foundation most others build on. Runs on anything: NVIDIA, AMD, Apple, even no graphics card. Can split a model between card and RAM.</td><td>One machine, a handful of users, and you want control and the newest models first.</td><td>Many settings. Not built for dozens of simultaneous users.</td></tr>
+<tr><th scope="row">Ollama</th><td>A friendly wrapper around llama.cpp. One command downloads and starts a model.</td><td>Your first day. Personal machines.</td><td>Trails llama.cpp by weeks and defaults to a small context. In a December 2026 test it matched llama.cpp's speed for one user and fitted a smaller context (131,000 tokens against 229,000).</td></tr>
+<tr><th scope="row">LM Studio</th><td>A desktop app with a built-in model browser and chat window.</td><td>Exploring on a Windows PC or Mac with no command line.</td><td>Not open source. A personal tool more than a server.</td></tr>
+<tr><th scope="row">vLLM</th><td>A server-grade engine built to answer many requests at the same moment.</td><td>Ten or more simultaneous users, or a fleet of agents.</td><td>The whole model must fit in VRAM. NVIDIA-first. More setup.</td></tr>
+<tr><th scope="row">SGLang</th><td>Same class as vLLM, especially quick when many requests share the same opening text, as agents do.</td><td>Heavy agent or document-search workloads.</td><td>As vLLM.</td></tr>
+<tr><th scope="row">MLX</th><td>Apple's own framework, used by several Mac apps.</td><td>You're on a Mac.</td><td>Mac only.</td></tr>
+<tr><th scope="row">Basalt</th><td>A new engine written only for NVIDIA's RTX 50 series. Keeps the idle parts of mixture-of-experts models in RAM and serves several users at once.</td><td>You have an RTX 50 card and want maximum speed on a supported model.</td><td>Weeks old. Short model list, own file format, one hardware generation.</td></tr>
+<tr><th scope="row">ExLlamaV3 / TabbyAPI</th><td>An enthusiast engine with its own very compact file format.</td><td>Squeezing the most quality into limited NVIDIA VRAM.</td><td>Small community, NVIDIA only.</td></tr>
+<tr><th scope="row">ComfyUI</th><td>The engine for image, video and audio models. You connect boxes on a canvas into a workflow.</td><td>Any picture or video generation.</td><td>A learning curve of its own.</td></tr>
+</tbody>
+</table></div>
+<p class="small">Hugging Face's older engine, TGI, went into maintenance mode in March 2026. Don't start new projects on it.</p>
+
+<h2>Which one, then</h2>
+
+<ol class="flow">
+<li><strong>Just trying it out</strong> Ollama or LM Studio</li>
+<li><strong>One box, small team</strong> llama.cpp</li>
+<li><strong>Many users at once</strong> vLLM or SGLang</li>
+</ol>
+
+<p>Most self-hosted setups live in the middle box for years. llama.cpp reached version 1.0 in November 2026, supports new models within days of release, and handles a team of five without complaint. Move right only when people start waiting in a queue.</p>
+
+<h2>One machine, three engines, measured</h2>
+
+<p>A test published in December 2026 ran the same model (Qwen3.8-27B at 4-bit) on the same machine (two RTX 5060 Ti cards) through three engines.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>llama.cpp</th><th>Ollama</th><th>vLLM</th></tr></thead>
+<tbody>
+<tr><th scope="row">Writing speed, one user</th><td>25 tokens/s</td><td>25 tokens/s</td><td>39 tokens/s</td></tr>
+<tr><th scope="row">Wait before the first word, 32,000-token prompt</th><td>19.7 s</td><td>19.8 s</td><td>26.1 s</td></tr>
+<tr><th scope="row">Largest context that fitted</th><td>229,000 tokens</td><td>131,000</td><td>66,000</td></tr>
+<tr><th scope="row">Time to start</th><td>2.4 s</td><td>8 s</td><td>70 s</td></tr>
+<tr><th scope="row">Electricity per million tokens</th><td>3.3 kWh</td><td>3.4 kWh</td><td>2.6 kWh</td></tr>
+</tbody>
+</table></div>
+
+<p>For one person, llama.cpp and Ollama are the same speed. vLLM writes faster but holds less than a third of the context. With up to 16 requests at once the machine produced as much as 277 tokens a second in total, eleven times the single-user figure (the test doesn't say with which engine). That gap is what batching buys.</p>
+
+<h2>Three engine features worth knowing by name</h2>
+
+<ul>
+<li><strong>Splitting (offloading).</strong> When a model is larger than your VRAM, the engine puts as much as fits on the card and the rest in RAM. llama.cpp does this well; server engines such as vLLM don't do it at all.</li>
+<li><strong>Batching.</strong> Answering several requests in the same pass through the model. This is why vLLM serves ten users almost as fast as one, where a simple engine makes them wait in line.</li>
+<li><strong>Router mode.</strong> One address, several models. The engine loads whichever model a request names and unloads another to make room. Useful when you want a fast small model and a slow smart one on the same machine.</li>
+</ul>
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>New model architectures need new engine versions. Qwen 4 required an update to every engine on release day. If a freshly downloaded model fails to load or produces gibberish, update the engine before suspecting the file.</p>
+</aside>
+
+<aside class="note" data-kind="field">
+<p class="note-label">Field note · The author's own servers</p>
+<p>On an RTX 5090 running Qwen3.8-27B, switching on the model's built-in speed-up (MTP) measured 1.97 times the writing speed. One flag. Measure before and after on your own box; published figures for other cards range from 1.3 to 2 times.</p>
+</aside>
+
+<aside class="note" data-kind="case">
+<p class="note-label">Case · The 12-person accounting firm</p>
+<p>llama.cpp. Twelve people work there, but only two or three ask at the same moment.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Start with llama.cpp. Put the context size, the API key and the model name in a settings file, and keep that file under version control.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>The engine doesn't change how smart the model is, only how fast, for how many people, on which hardware. Start with llama.cpp.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="07-where-models-live.html"><span>Previous</span>Where models live</a><a rel="next" href="09-installing-it.html"><span>Next</span>Installing it: let an AI do the work</a>
+</nav>
+</main>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+</body>
+</html>

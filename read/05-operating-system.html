@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The operating system · Self-Hosted AI Field Guide</title>
+<meta name="description" content="Linux, specifically Ubuntu. This is the shortest chapter, because nearly every tool and tutorial in this field assumes the same answer.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233a1512'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="read.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Selfhosted AI, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Selfhosted AI</span></a>
+  <nav aria-label="Guide"><a href="./">Contents</a><a class="btn" href="../#editions">PDF<span class="fmt">&nbsp;editions</span></a></nav>
+</header>
+<div class="shell has-toc">
+<nav class="toc" aria-label="Chapters"><p>Start here</p><a href="read-this-first.html"><span></span>Read this first</a><a href="on-one-page.html"><span></span>The guide on one page</a><p>Part I · Foundations</p><a href="01-the-big-picture.html"><span>01</span>The big picture</a><a href="02-how-a-language-model-works.html"><span>02</span>How a language model works</a><a href="03-four-numbers.html"><span>03</span>Four numbers that decide everything</a><p>Part II · Building it</p><a href="04-hardware.html"><span>04</span>Hardware: the box</a><a href="05-operating-system.html" aria-current="page"><span>05</span>The operating system</a><a href="06-choosing-the-model.html"><span>06</span>Choosing the model</a><a href="07-where-models-live.html"><span>07</span>Where models live</a><a href="08-the-engine.html"><span>08</span>The engine</a><a href="09-installing-it.html"><span>09</span>Installing it: let an AI do the work</a><p>Part III · Using it</p><a href="10-the-api.html"><span>10</span>The API: how you talk to it</a><a href="11-the-apps.html"><span>11</span>The apps</a><a href="12-secure-remote-access.html"><span>12</span>Secure remote access</a><a href="13-tools-and-mcp.html"><span>13</span>Tools and MCP</a><a href="14-connectors.html"><span>14</span>Connectors: plugging in your business</a><a href="15-working-with-it-every-day.html"><span>15</span>Working with it every day</a><a href="16-agents.html"><span>16</span>Agents: letting it work for you</a><a href="17-the-hybrid-team.html"><span>17</span>The hybrid team: Claude plans, your model builds</a><a href="18-operations-law-and-loose-ends.html"><span>18</span>Operations, law and loose ends</a><a href="19-what-people-actually-do.html"><span>19</span>What people actually do with it</a><p>Reference</p><a href="ref-first-30-days.html"><span>+</span>Your first 30 days</a><a href="ref-templates.html"><span>+</span>Templates: copy and use</a><a href="ref-exact-names.html"><span>+</span>Exact names: look it up</a><a href="ref-glossary.html"><span>+</span>Glossary</a><a href="ref-sources.html"><span>+</span>Sources and where to go next</a></nav>
+<main>
+<article>
+<p class="eyebrow">Part II · Building it <span>Chapter 05 · 2 min read</span></p>
+<h1>The operating system</h1>
+<p class="lead">Linux, specifically Ubuntu. This is the shortest chapter, because nearly every tool and tutorial in this field assumes the same answer.</p>
+
+<p>An AI server runs <strong>Linux</strong>. Every engine and every guide in this field assumes it. Linux is free, runs for months without attention, and doesn't need a screen. Of the many flavours of Linux, use <strong>Ubuntu</strong>, in its long-term support version (LTS), currently <strong>Ubuntu 26.04 LTS</strong>. When something breaks, the first search result will be about Ubuntu.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>Windows is built for a person sitting in front of it. A server version of Linux is built to be left alone in a cupboard and controlled from another computer. Nobody will ever look at this machine's screen, so it doesn't need Windows.</p>
+</aside>
+
+<p>Ubuntu 26.04 made AI setup much simpler than it used to be. The graphics drivers and the libraries the engines need (NVIDIA's CUDA and AMD's ROCm) are now in Ubuntu's own software catalogue, so they install with a single command and update with everything else.</p>
+
+<h2>Three ideas that come with a server</h2>
+
+<ul>
+<li><strong>Headless.</strong> No monitor, no keyboard. You install Ubuntu once with a screen attached, then put the machine away.</li>
+<li><strong>SSH.</strong> The way you control a headless machine: a text window on your own computer that types commands on the server. Coding agents such as Claude Code use the same channel, which is what makes <a href="09-installing-it.html">chapter 9</a> possible.</li>
+<li><strong>A private network.</strong> You want to reach the server from your laptop at home without opening it to the internet. Tools such as <strong>Tailscale</strong> create a private, encrypted network between your own devices. <a href="12-secure-remote-access.html">Chapter 12</a> returns to this.</li>
+</ul>
+
+<aside class="note" data-kind="try">
+<p class="note-label">Try it</p>
+<p>Choose "Ubuntu Server" (not Desktop) when you download the installer, tick "Install OpenSSH server" during setup, and give the machine a fixed name such as <code>ai-box</code>. Everything after that can be done from your own computer.</p>
+</aside>
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>Windows works too, and most engines publish Windows builds. It's fine on the PC you sit at. For a shared, always-on machine it brings forced restarts, licence cost and worse guides. Don't build a server on it.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Install Ubuntu Server 26.04 LTS with OpenSSH ticked. Name the machine. Confirm you can log in from your own computer, then put it in the cupboard.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Ubuntu LTS, server edition, controlled from your own computer over SSH. Decide it and move on.</p>
+</aside>
+</article>
+<nav class="pager" aria-label="Previous and next">
+<a rel="prev" href="04-hardware.html"><span>Previous</span>Hardware: the box</a><a rel="next" href="06-choosing-the-model.html"><span>Next</span>Choosing the model</a>
+</nav>
+</main>
+</div>
+<footer class="foot">Self-Hosted AI: A Field Guide · Practitioner Edition · Release 2026.12.10. This is the web version; the same text is in the <a href="../files/releases/2026.12.10/self-hosted-ai-field-guide-practitioner-2026.12.10.pdf">Practitioner PDF</a>, and the <a href="../#editions">Explorer and Developer editions</a> are available as PDFs. Versions and figures are a snapshot.</footer>
+</body>
+</html>

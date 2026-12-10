@@ -1,0 +1,61 @@
+<p class="lead">This whole field runs on a handful of websites. Here's what each one is for, so you know where to look.</p>
+
+<p>Nobody ships you a model. You download it, and the tools around it live on a small number of websites. Once you know which site does what, you stop losing hours to confused searching.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Site</th><th>What it is</th><th>When you go there</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hugging Face <p class="small"><a href="https://huggingface.co">huggingface.co</a></p></th><td>The central library of AI. Over two million models, each with its own page (a "model card").</td><td>To download any model, read its licence and hardware notes, and find compressed versions. If a model exists, it's here.</td></tr>
+<tr><th scope="row">ModelScope <p class="small"><a href="https://modelscope.cn">modelscope.cn</a></p></th><td>Alibaba's equivalent of Hugging Face.</td><td>Chinese labs publish here as well, sometimes first. A second source when a download is slow.</td></tr>
+<tr><th scope="row">Ollama library <p class="small"><a href="https://ollama.com">ollama.com</a></p></th><td>A short, curated catalogue. Each model has a one-line install command.</td><td>When you want a known-good model running in two minutes.</td></tr>
+<tr><th scope="row">Civitai <p class="small"><a href="https://civitai.com">civitai.com</a></p></th><td>The community hub for image models: styles, characters and add-ons, shown with example pictures and the exact settings used.</td><td>For image and video generation only. Largest collection of add-ons anywhere. Community content with uneven moderation, so not a place to send colleagues unprepared.</td></tr>
+<tr><th scope="row">GitHub <p class="small"><a href="https://github.com">github.com</a></p></th><td>Where the software lives: engines, apps, agents.</td><td>To install or update a tool, read its documentation, or see whether a bug is known.</td></tr>
+<tr><th scope="row">OpenRouter <p class="small"><a href="https://openrouter.ai">openrouter.ai</a></p></th><td>One account that gives access to hundreds of hosted models.</td><td>To try a model before buying hardware, and to compare open models with commercial ones on the same question.</td></tr>
+<tr><th scope="row">Artificial Analysis · LMArena</th><td>Independent leaderboards. One measures, the other collects blind votes from users.</td><td>For a first impression of where a new model stands. A starting point, not a verdict.</td></tr>
+<tr><th scope="row">r/LocalLLaMA <p class="small"><a href="https://reddit.com">reddit.com</a></p></th><td>The community's noticeboard.</td><td>News within hours of a release and honest reports from people running models on ordinary hardware.</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>Hugging Face is the library where the books are. GitHub is the workshop where the tools are made. Civitai is the art club. OpenRouter is the tasting counter where you try before you buy.</p>
+</aside>
+
+<h2>The people who shrink the models</h2>
+
+<p>Labs publish models in full size. The compressed (quantized) files you actually run are usually made by someone else and published on Hugging Face within hours. A few names are worth recognising because their files are reliable: <strong>Unsloth</strong>, <strong>bartowski</strong> and <strong>ggml-org</strong> (the llama.cpp team itself). When a model page offers many versions, pick one from these or from the lab's own account.</p>
+
+<h2>File formats</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Format</th><th>Used by</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">GGUF</th><td>llama.cpp, Ollama, LM Studio</td><td>One file with everything inside. The standard for single machines.</td></tr>
+<tr><th scope="row">safetensors</th><td>vLLM, SGLang, ComfyUI</td><td>The original format from the lab. Server engines and image tools use it directly.</td></tr>
+<tr><th scope="row">MLX</th><td>Apple Silicon tools</td><td>Converted for Macs.</td></tr>
+<tr><th scope="row">EXL3, .basalt</th><td>ExLlama, Basalt</td><td>Formats belonging to one specialised engine each.</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>A model file is a download from the internet like any other. Stick to <strong>GGUF</strong> and <strong>safetensors</strong> files, which contain only data. Older formats (<code>.ckpt</code>, <code>.pt</code>, <code>.bin</code>) can carry hidden program code. Download from the lab's official account or a well-known name, and be suspicious of a "leaked" or "uncensored" version from an account created last week.</p>
+</aside>
+
+<aside class="note" data-kind="try">
+<p class="note-label">Try it</p>
+<p>Open the Hugging Face page of <code>Qwen/Qwen4-35B-A3B</code>. Find the licence in the header, the hardware notes in the text, and under "Quantizations" in the side panel the list of ready-made compressed versions. That page layout is the same for every model you'll ever evaluate.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Open your model's page on Hugging Face. Find the licence and write down the exact identifier (the reference section lists them).</li>
+<li>Download only GGUF or safetensors files, from the lab or a known quantizer.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Models come from Hugging Face, tools from GitHub, image add-ons from Civitai. Try on OpenRouter before you buy.</p>
+</aside>

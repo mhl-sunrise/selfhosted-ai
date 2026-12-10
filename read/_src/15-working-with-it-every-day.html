@@ -1,0 +1,112 @@
+<p class="lead">Instructions, skills, memory and documents. A handful of plain text files turns a generic model into a colleague who knows how you work, and writing them is most of the job.</p>
+
+<p>A fresh model is a brilliant new hire on day one: capable, and ignorant of everything about your company. Making it useful is onboarding, the same as with a person. Almost all of it's done with ordinary text files that the app places in the context window at the right moment.</p>
+
+<p>The craft has a name, <strong>context engineering</strong>: making sure the model has the right information on its desk for this task, and nothing else.</p>
+
+<h2>The files that shape behaviour</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>What it is</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><th scope="row">System prompt</th><td>The standing instructions an app gives the model in every conversation. Usually a settings field.</td><td>Role, tone, language, hard rules.</td></tr>
+<tr><th scope="row"><code>AGENTS.md</code></th><td>A file in a project folder that agents read at the start of every session. An open convention followed by most agents.</td><td>What this project is, how to build and test it, conventions, things never to touch.</td></tr>
+<tr><th scope="row"><code>CLAUDE.md</code></th><td>The same idea under the name Claude Code uses.</td><td>As above.</td></tr>
+<tr><th scope="row"><code>SKILL.md</code></th><td>A <strong>skill</strong>: a folder holding the procedure for one kind of task, loaded only when that task comes up.</td><td>"How we write a monthly report." Steps, template, examples, sometimes a script.</td></tr>
+<tr><th scope="row">Memory files</th><td>Notes the agent keeps for itself between sessions (<code>MEMORY.md</code> and similar).</td><td>Your preferences, facts it learned, decisions made.</td></tr>
+<tr><th scope="row">Tool settings</th><td>The list of MCP servers and what the agent may do without asking.</td><td>Connections and permissions.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Skills, a little closer</h2>
+
+<p>Skills deserve attention because they solve the central problem of small context windows. You can't paste the whole company handbook into every conversation. With skills you don't have to.</p>
+
+<p>The agent sees only the name and a one-line description of each skill. When a task matches, it opens that skill's folder and reads the full instructions. Fifty skills cost almost nothing until one is needed. The format began at Anthropic, became an open standard in December 2025, and is now read by more than forty tools, so a skill written once works in Claude Code, OpenCode, Goose and the rest.</p>
+
+<pre><code>---
+name: monthly-client-report
+description: Build the monthly hours report for one client as an Excel file.
+  Use when asked for a client report, hours summary or monthly statement.
+---
+1. Ask which client and month if not given.
+2. Fetch hours with the `hours` tool. Never estimate missing days; list them.
+3. Fill templates/report.xlsx: one row per person per day, totals at the bottom.
+4. Check: the total must equal the sum returned by the tool. If not, stop and say so.
+5. Save as reports/{client}-{YYYY-MM}.xlsx and summarise in three lines.</code></pre>
+
+<aside class="note" data-kind="plain"><p class="note-label">In plain words</p>
+<p>Instructions files are the employee handbook: always on the desk. Skills are the procedure binders on the shelf: taken down when needed. Memory is the colleague's own notebook. Documents are the filing cabinet.</p>
+</aside>
+
+<h2>Skills other people have already written</h2>
+
+<p>You don't have to write every skill yourself. Thousands are published, and a few have become standard kit. These are the ones I'd look at first, with what each does and what evidence exists that it works. One caution before the table: an install count tells you a skill is popular, not that it's good.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Skill</th><th>Published by</th><th>What it does</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><th scope="row">frontend-design</th><td><code>anthropics/skills</code></td><td>Pushes the agent toward deliberate typography, colour and layout instead of the look every model falls back on.</td><td>1.2 million installs on <a href="https://skills.sh">skills.sh</a> (8 Dec 2026).</td></tr>
+<tr><th scope="row">docx, pdf, pptx, xlsx</th><td><code>anthropics/skills</code></td><td>Procedures for producing real Word, PDF, PowerPoint and Excel files. The office uses in chapter 19 lean on these.</td><td>Anthropic's own repository, 19 skills on 10 Dec 2026.</td></tr>
+<tr><th scope="row">skill-creator</th><td><code>anthropics/skills</code></td><td>A skill for writing and testing skills, including whether a skill triggers when it should.</td><td>Same repository.</td></tr>
+<tr><th scope="row">Superpowers <p class="small">brainstorming, writing-plans, systematic-debugging, test-driven-development, verification-before-completion</p></th><td><code>obra/superpowers</code> MIT</td><td>A working method for coding agents: clarify first, plan, test before code, find the cause before fixing, prove it works before saying done.</td><td>brainstorming alone: about 400,000 installs (October 2026).</td></tr>
+<tr><th scope="row">ponytail</th><td><code>DietrichGebert/ponytail</code> MIT</td><td>Makes the agent write the simplest thing that works: standard library first, no abstractions nobody asked for, validation and security kept.</td><td>Its own benchmark on real Claude Code sessions: 54% less code, 22% fewer tokens, 27% less time, safety checks unchanged (Haiku 4.5, 12 tasks).</td></tr>
+<tr><th scope="row">caveman</th><td><code>JuliusBrussee/caveman</code></td><td>Terse replies, plus trimming of logs and files before the model reads them.</td><td>Its own numbers: the terse voice saved 3% against "answer concisely"; trimming what the model reads cut whole sessions by 43% (Sonnet 5.5, 32 tasks).</td></tr>
+<tr><th scope="row">find-skills</th><td><code>vercel-labs/skills</code></td><td>Searches the <a href="https://skills.sh">skills.sh</a> directory for a skill that fits the task in front of the agent.</td><td>Most installed skill on <a href="https://skills.sh">skills.sh</a>: 4.7 million (9 Dec 2026).</td></tr>
+</tbody>
+</table></div>
+
+<p>Most of these install with one line, <code>npx skills add owner/repo</code>, from the <a href="https://skills.sh">skills.sh</a> directory, which supports 79 agents including OpenCode. ponytail documents its own install paths for OpenCode, Cline and Hermes Agent.</p>
+
+<h3>What I take from those numbers</h3>
+
+<ul>
+<li><strong>Fewer tokens is fewer seconds.</strong> On your own box, writing is the slow part: 25 tokens a second on the two-card build. A skill that cuts tokens by a fifth cuts the wait by a fifth. On a cloud API the same saving is money. On your box it's time.</li>
+<li><strong>What the model reads matters more than how it talks.</strong> Look at caveman's own figures: 3% from the terse voice, 43% from trimming input. Before you tune the tone, look at what you feed the model: logs, whole files, long tool results.</li>
+<li><strong>A plain sentence gets you part of the way.</strong> In ponytail's benchmark, a one-line "YAGNI and one-liners" instruction got a third less code, and passed 95% of the safety checks where the full skill passed 100%. A skill earns its place when it keeps the guard rails a short prompt drops.</li>
+<li><strong>Nobody has measured these on your model.</strong> Every figure above comes from Claude models. I haven't found published numbers for a local Qwen. ponytail ships a small script, <code>benchmarks/benchmark-local.py</code>, that runs five tasks with and without the skill against any Ollama model. Ten minutes gives you your own numbers, which beat anyone else's.</li>
+<li><strong>Always-on rules cost context on every turn.</strong> A skill loads when it's needed. A rule set injected into every turn takes its tokens every time. With a small context window, keep the always-on text short.</li>
+</ul>
+
+<aside class="note" data-kind="watch"><p class="note-label">Watch out</p>
+<p>A skill is instructions, and often scripts, that your agent follows with your permissions. Treat installing one like installing software: read its SKILL.md, prefer publishers you recognise, and look at the audit results <a href="https://skills.sh">skills.sh</a> shows next to each skill (it runs automated checks by Gen, Socket and Snyk).</p>
+</aside>
+
+<h2>Giving it your documents</h2>
+
+<p>The model wasn't trained on your contracts or your wiki. There are two ways to let it use them.</p>
+
+<ul>
+<li><strong>Retrieval</strong> (known as <strong>RAG</strong>, retrieval-augmented generation). Your documents are cut into passages and indexed by meaning using an embedding model. When you ask a question, the app finds the handful of most relevant passages and puts them on the model's desk along with your question. This is what happens when you upload files to AnythingLLM or Open WebUI.</li>
+<li><strong>Agentic search.</strong> An agent with file access simply looks: it lists folders, searches for words, opens files and reads. Slower, but it follows leads the way a person would, and needs no index.</li>
+</ul>
+
+<p>Retrieval suits large, stable collections and quick questions. Agentic search suits code and smaller folders where precision matters.</p>
+
+<h3>When document search disappoints</h3>
+
+<p>It's rarely the model. Check these first:</p>
+
+<ul>
+<li><strong>Scanned PDFs.</strong> A scan is a picture. Without text recognition, or a model that reads images, there's nothing to search.</li>
+<li><strong>Tables.</strong> Cutting a table into passages destroys it. Export important tables as spreadsheets or CSV.</li>
+<li><strong>Too few passages.</strong> If the app hands the model three passages, the answer can only come from those three. Raise the number, and add a reranker.</li>
+<li><strong>A small context window.</strong> The passages were found but didn't fit.</li>
+<li><strong>Questions about everything.</strong> "Summarise all our contracts" isn't a search. Give that job to an agent that reads the files one by one.</li>
+</ul>
+
+<aside class="note" data-kind="rule"><p class="note-label">Rule of thumb</p>
+<p>Write instructions for a small model the way you would brief a temp on their first morning: short, concrete, the important rule first, one example of what good looks like. Every sentence you add is read on every request and pushes something else off the desk. When behaviour is wrong, the fix is more often deleting instructions than adding them.</p>
+</aside>
+
+<aside class="note" data-kind="do"><p class="note-label">Do this</p>
+<ul>
+<li>Write an instructions file of at most 15 lines: who you are, how you write, what never to do.</li>
+<li>Turn the task you repeat most into a skill, with one example of a good result.</li>
+<li>Install one published skill from a publisher you recognise. Run the same task with and without it, and time both.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember"><p class="note-label">If you remember one thing</p>
+<p>You don't retrain a model to teach it your business. You write things down: a short instructions file, a skill per recurring task, and access to the documents.</p>
+</aside>

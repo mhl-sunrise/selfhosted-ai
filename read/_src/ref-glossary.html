@@ -1,0 +1,44 @@
+<p class="lead">Every term used in this guide, in one or two lines.</p>
+
+<dl class="terms">
+<dt>Agent</dt><dd>A model that works through a task in repeated steps, using tools and deciding itself what to do next.</dd>
+<dt>AGENTS.md</dt><dd>A text file in a project folder with standing instructions that agents read at the start of each session.</dd>
+<dt>API</dt><dd>The agreed way for programs to send requests to your model. Defined by a base URL, a key and a model name.</dd>
+<dt>Batching</dt><dd>An engine answering several requests in one pass, so many users are served at nearly full speed.</dd>
+<dt>Connector</dt><dd>A ready-made link between an AI app and a specific product. Usually an MCP server.</dd>
+<dt>Context window</dt><dd>The amount of text, in tokens, that the model can see at one time. Instructions, documents, conversation and reply all share it.</dd>
+<dt>CUDA</dt><dd>NVIDIA's software layer for running calculations on its graphics cards. Most AI software expects it.</dd>
+<dt>Dense model</dt><dd>A model that uses all its parameters for every token.</dd>
+<dt>Diffusion model</dt><dd>The kind of model that generates images and video by refining noise into a picture.</dd>
+<dt>Embedding</dt><dd>A list of numbers representing the meaning of a text, used to find related passages.</dd>
+<dt>Engine</dt><dd>The program that loads a model and runs it: llama.cpp, Ollama, vLLM and others.</dd>
+<dt>Eval set</dt><dd>Your own collection of test tasks for comparing models and settings.</dd>
+<dt>Fine-tuning</dt><dd>Further training of a model on your own examples to shift its behaviour.</dd>
+<dt>Frontier model</dt><dd>One of the most capable models available at a given time, typically commercial and hosted.</dd>
+<dt>GGUF</dt><dd>The single-file model format used by llama.cpp, Ollama and LM Studio.</dd>
+<dt>GPU</dt><dd>Graphics card. The component that does the model's arithmetic.</dd>
+<dt>Hallucination</dt><dd>A fluent, confident statement by a model that's false.</dd>
+<dt>Headless</dt><dd>Running without a screen or window: a server in a cupboard, or an agent started from a script.</dd>
+<dt>Inference</dt><dd>Running a finished model to get answers, as opposed to training it.</dd>
+<dt>Licence</dt><dd>The terms under which a model may be used. Check it before commercial use.</dd>
+<dt>LoRA</dt><dd>A small add-on file that adjusts a model's behaviour or an image model's style.</dd>
+<dt>MCP</dt><dd>Model Context Protocol. The open standard for connecting AI apps to tools and data.</dd>
+<dt>Mesh VPN</dt><dd>A private, encrypted network between your own devices, with no central box. Tailscale and NetBird are examples.</dd>
+<dt>Mixture of experts</dt><dd>A model that activates only a small part of itself for each token. Large in memory, fast in use.</dd>
+<dt>Multimodal</dt><dd>A model that accepts more than text, such as images or video.</dd>
+<dt>Open weights</dt><dd>A model whose file is published for anyone to download and run.</dd>
+<dt>Parameters</dt><dd>The numbers that make up a model, counted in billions (B). Also called weights.</dd>
+<dt>Prompt injection</dt><dd>Text hidden in content the model reads that tricks it into following an outsider's instructions.</dd>
+<dt>Quantization</dt><dd>Storing a model's numbers at lower precision so the file is smaller. "4-bit" is the common setting.</dd>
+<dt>RAG</dt><dd>Retrieval-augmented generation. Finding relevant passages in your documents and giving them to the model with the question.</dd>
+<dt>Reasoning / thinking</dt><dd>A mode where the model works through a problem privately before answering.</dd>
+<dt>Sandbox</dt><dd>An isolated environment where an agent can act freely without reaching anything important.</dd>
+<dt>Skill</dt><dd>A folder with a SKILL.md file describing how to do one kind of task, loaded by an agent when needed.</dd>
+<dt>SSH</dt><dd>The standard way to control a server from another computer through a text window.</dd>
+<dt>System prompt</dt><dd>Standing instructions given to the model at the start of every conversation.</dd>
+<dt>Time to first word</dt><dd>How long the model takes to read your prompt before it starts answering. Grows with the length of what you send.</dd>
+<dt>Token</dt><dd>The unit models read and write: a word or piece of a word. About 750 English words per 1,000 tokens.</dd>
+<dt>Tool calling</dt><dd>A model requesting an action in a structured form that the app then carries out.</dd>
+<dt>Unified memory</dt><dd>One pool of memory shared by system and graphics, as in Macs and some mini PCs. Fits large models, runs them more slowly.</dd>
+<dt>VRAM</dt><dd>The graphics card's own memory. The model must fit in it to run fast.</dd>
+</dl>

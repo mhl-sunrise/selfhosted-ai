@@ -1,0 +1,121 @@
+<p class="lead">Parameters, quantization, memory and context window. Get comfortable with these four and every model page on the internet becomes readable. If you reread one chapter, make it this one.</p>
+
+<p>You met the first number, <strong>parameters</strong>, in the last chapter. Here are the other three and how they fit together. Take your time; chapters 4 to 9 are these four numbers applied.</p>
+
+<h2>Quantization: making it fit</h2>
+
+<p>As published, each parameter is stored with 16 bits of precision. A 35-billion-parameter model at that precision is about 70 GB, which is more memory than any consumer graphics card has.</p>
+
+<p><strong>Quantization</strong> stores each number more coarsely: 8 bits, 6, 4, even 3. The file shrinks in proportion. The model gets slightly less precise, in the way a photo saved as a smaller JPEG gets slightly less sharp.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>Music from the studio is huge. An MP3 is a tenth of the size and almost nobody hears the difference. Squeeze it too hard and it sounds like a bad phone line. Quantization is the MP3 setting for an AI model, and "4-bit" is the setting where most people stop hearing a difference.</p>
+</aside>
+
+<figure>
+<div class="bars">
+<div class="bar-row"><span class="bar-label">8-bit · Q8_0</span><span class="bar" style="--v:100"></span><span class="bar-val">37.6 GB · as good as the original</span></div>
+<div class="bar-row"><span class="bar-label">6-bit · Q6_K</span><span class="bar" style="--v:78"></span><span class="bar-val">29.2 GB · very close</span></div>
+<div class="bar-row"><span class="bar-label">4-bit · Q4_K_M</span><span class="bar" style="--v:58"></span><span class="bar-val">21.9 GB · the usual choice</span></div>
+<div class="bar-row"><span class="bar-label">4-bit · IQ4_XS</span><span class="bar" style="--v:55"></span><span class="bar-val">20.5 GB · slightly smaller 4-bit</span></div>
+<div class="bar-row"><span class="bar-label">3-bit · IQ3_XXS</span><span class="bar" style="--v:46"></span><span class="bar-val">17.2 GB · visible quality loss</span></div>
+</div>
+<figcaption>The same model, Qwen4-35B-A3B, at five quality settings · memory needed while running</figcaption>
+</figure>
+<p class="small">Figures as published by the file makers, with the model's lookup table left on disk. Downloads are larger: 28.7 GB to 59.4 GB.</p>
+
+<aside class="note" data-kind="rule">
+<p class="note-label">Rule of thumb</p>
+<p>A bigger model at 4-bit beats a smaller model at 8-bit. Buy memory for the biggest model you can run at 4-bit, and go to 5- or 6-bit only if there's room left over. Below 4-bit, quality drops quickly, and it drops first on exactly the careful work (code, numbers, long instructions) you care about.</p>
+</aside>
+
+<h2>Memory: the number that sets your budget</h2>
+
+<p>A model answers quickly only if it sits entirely in the graphics card's own memory, called <strong>VRAM</strong>. If you take one figure to the shop, take this one. The processor, the brand, even the speed of the card matter less than how many gigabytes of VRAM it has.</p>
+
+<p>If the model doesn't fit, the overflow goes to ordinary system memory (RAM), which is five to ten times slower to work from. The model still runs. It just types like someone thinking hard.</p>
+
+<h3>Estimating what fits</h3>
+
+<p>You can estimate memory need on a napkin:</p>
+
+<p><em>memory ≈ parameters × bits per parameter ÷ 8, plus the context, plus 1–2 GB of overhead</em></p>
+
+<p>A 27B model at "4-bit" really averages about 4.9 bits, so 27 × 4.9 ÷ 8 ≈ 16.5 GB for the weights. Add context and overhead and you see why a 27B model is comfortable on 24 GB and tight on 16 GB. The published file size is always a good first approximation of the memory you need.</p>
+
+<h2>Context window: the size of the desk</h2>
+
+<p>The <strong>context window</strong> is how many tokens the model can see at once. It holds everything: the instructions, the documents you attached, the conversation so far, the tools available and the answer being written. Whatever doesn't fit isn't seen at all.</p>
+
+<figure>
+<div class="bars">
+<div class="bar-row"><span class="bar-label">Instructions</span><span class="bar" style="--v:34"></span></div>
+<div class="bar-row"><span class="bar-label">Tool list</span><span class="bar" style="--v:37"></span></div>
+<div class="bar-row"><span class="bar-label">Files and documents</span><span class="bar" style="--v:100"></span></div>
+<div class="bar-row"><span class="bar-label">Conversation so far</span><span class="bar" style="--v:61"></span></div>
+<div class="bar-row"><span class="bar-label">Reply</span><span class="bar" style="--v:32"></span></div>
+</div>
+<figcaption>What fills a 64,000-token context during a typical agent session</figcaption>
+</figure>
+
+<p>Model makers advertise huge windows. Qwen4-35B-A3B supports just over a million tokens, several thick books. In practice you'll set a much smaller number, because context costs memory and slows every answer. A chat works well with 16,000–32,000 tokens. A coding agent wants 64,000 or more, since it keeps many files on the desk.</p>
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>The most common reason a local model "seems stupid" is a context window set too small, not a weak model. Some engines default to as little as 4,000 tokens on smaller cards. The model then silently forgets the start of the conversation and your instructions with it. Check this setting first whenever answers go strange.</p>
+</aside>
+
+<h2>Speed: tokens per second</h2>
+
+<p>Speed is measured in <strong>tokens per second</strong>. People read at around 5–8 tokens per second, so 20 feels fluent in a chat. Agents are different: they produce long plans and whole files that nobody reads live, so there you want 40, 60 or more.</p>
+
+<p>There are two waits. First the model reads everything you sent, then it writes. On the build this guide recommends (two RTX 5060 Ti cards, Qwen3.8-27B at 4-bit) one published test measured both:</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr><th>What you send</th><th>Wait before the first word</th><th>Writing speed</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">A short question</th><td>0.5 seconds</td><td>25 tokens/s</td></tr>
+<tr><th scope="row">32,000 tokens, about a 50-page document</th><td>20 seconds</td><td>22 tokens/s</td></tr>
+<tr><th scope="row">229,000 tokens, the most that fitted</th><td>4 minutes 23 seconds</td><td>13 tokens/s</td></tr>
+</tbody>
+</table></div>
+
+<p>At 25 tokens a second, a 300-word answer takes about 16 seconds. The model's built-in speed-up (chapter 8) raised writing speed to 43–76 tokens a second in community measurements on the same cards. A second question about the same long document starts quickly, because the engine keeps what it has already read.</p>
+
+<h2>How to read a model name</h2>
+
+<p>Model names look like serial numbers because they are. They put people off, and they needn't: once you know the parts, you can read one in a few seconds.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Piece</th><th>Example</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><code>Qwen4</code></th><td>family + generation</td><td>Who made it and which generation. Higher is newer.</td></tr>
+<tr><th scope="row"><code>35B</code></th><td>total parameters</td><td>35 billion. Sets the memory need.</td></tr>
+<tr><th scope="row"><code>A3B</code></th><td>active parameters</td><td>Present only on mixture-of-experts models. Sets the speed.</td></tr>
+<tr><th scope="row"><code>Max / Plus / Flash</code></th><td>tier</td><td>Largest to fastest within a family. Often only the smaller tiers are downloadable.</td></tr>
+<tr><th scope="row"><code>Coder / Instruct / VL</code></th><td>speciality</td><td>Tuned for code, for following instructions, or for vision + language.</td></tr>
+<tr><th scope="row"><code>GGUF</code></th><td>file format</td><td>The format used by llama.cpp, Ollama and LM Studio. Chapter 7 lists the others.</td></tr>
+<tr><th scope="row"><code>Q4_K_M</code></th><td>quantization</td><td>4-bit, a balanced variant. <code>Q5</code>, <code>Q6</code>, <code>Q8</code> are larger and better; <code>IQ3</code> is smaller and worse.</td></tr>
+<tr><th scope="row"><code>UD-</code>, <code>FP8</code></th><td>quantization style</td><td><code>UD</code> marks Unsloth's "dynamic" files, which protect the most sensitive layers. <code>FP8</code> is an 8-bit format for server engines.</td></tr>
+</tbody>
+</table></div>
+
+<p>So <code>Qwen4-35B-A3B-GGUF:Q4_K_M</code> reads: Qwen, fourth generation, 35 billion parameters, 3 billion active, packaged for llama.cpp, 4-bit.</p>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>For the model you're considering, write down four numbers: parameters, size at 4-bit, the context you need, and the speed you can live with.</li>
+<li>Set the context window yourself on day one. Never trust the default.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Parameters set how smart, quantization sets how small, VRAM sets what fits, context sets how much it can see. When you read about any model, find those four numbers first.</p>
+</aside>

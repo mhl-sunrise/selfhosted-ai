@@ -1,0 +1,65 @@
+<p class="lead">What keeps the system running, what the law asks of you, and a few concepts you'll run into in the first month. It isn't the exciting chapter. It may be the one that saves you the most trouble.</p>
+
+<h2>Testing a model on your own work</h2>
+
+<p>Public benchmarks tell you which models to shortlist. Only your own tasks tell you which to use. Collect ten to thirty real examples from your work, each with a known good answer or a clear way to judge. Run every candidate model through all of them and keep the results. This small collection is called an <strong>eval set</strong>, and it's the most valuable file you'll create. Rerun it whenever you change the model, the quantization, the instructions or the engine, and you'll know at once whether things got better or worse.</p>
+
+<h2>Fine-tuning and LoRA</h2>
+
+<p><strong>Fine-tuning</strong> means continuing a model's training on your own examples so its behaviour shifts. A <strong>LoRA</strong> is a small add-on file that achieves this without changing the original model; it's how image models learn a particular style or face, which is what most of Civitai consists of.</p>
+
+<p>For language models, fine-tuning teaches <em>manner</em> (a tone, a format, a narrow skill) far better than it teaches <em>facts</em>. Nearly every business need is met faster and more safely by good instructions, skills and document access. Treat fine-tuning as a last resort.</p>
+
+<h2>Many users at once</h2>
+
+<p>A model serving three people at the same moment needs memory for three contexts and divides its speed between them. Plan for the number of people asking <em>simultaneously</em>, which in an office of fifteen is usually two or three. When it becomes ten, that's the moment for a batching engine such as vLLM.</p>
+
+<h2>Prompt caching</h2>
+
+<p>Engines remember the start of a prompt they have already processed. If every request begins with the same long instructions, only the new part is computed. This is why keeping the stable material at the top of the context and the changing material at the bottom makes an agent noticeably faster.</p>
+
+<h2>Keeping it running</h2>
+
+<p>A self-hosted AI fails in boring ways. These are the usual five: a system update breaks the graphics driver; the disk fills with models and logs; the service doesn't come back after a restart; a login on the private network expires; a model update quietly changes behaviour. A small routine catches all of them.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>How often</th><th>What</th></tr></thead>
+<tbody>
+<tr><th scope="row">Always</th><td>An automatic check that asks the AI a question every few minutes and messages your phone when no answer comes.</td></tr>
+<tr><th scope="row">Monthly, 1 hour</th><td>Update the system and the engine, then rerun your ten test tasks. Keep the previous engine version so you can go back. Check disk space. Review who holds a key.</td></tr>
+<tr><th scope="row">Quarterly</th><td>Restore one backup to prove it works. Review what each connector may access. Look for a new generation of your model and test it before switching.</td></tr>
+</tbody>
+</table></div>
+
+<p>Template 6 at the back is this routine as a checklist.</p>
+
+<h2>The law in brief</h2>
+
+<p>This is orientation for a European company, not legal advice.</p>
+
+<ul>
+<li><strong>Data protection (GDPR).</strong> Self-hosting removes the outside processor and the transfer abroad. Everything else stays your job: a lawful reason to process personal data, deleting it when it's no longer needed, and controlling who can see it. Chat histories are personal data. Tell staff that conversations are stored and who can read them.</li>
+<li><strong>EU AI Act, in force now.</strong> Transparency duties have applied since 2 August 2026. If customers talk to your AI, they must be told it's one, and realistic AI-made images, audio or video must be labelled. Staff who use AI should be trained to do so.</li>
+<li><strong>EU AI Act, from 2 December 2027.</strong> The obligations for high-risk uses, which include hiring, credit decisions and education, start then. The 2026 Digital Omnibus moved this date from August 2026.</li>
+<li><strong>Your own contracts.</strong> Some client contracts and professional secrecy rules restrict AI use even on your own machine. Check the ones that matter.</li>
+</ul>
+
+<h2>Modified and "uncensored" models</h2>
+
+<p>You'll find community versions of popular models with the refusal behaviour removed, under labels such as "abliterated". They're popular with hobbyists. For business use they bring nothing you need and remove a safety margin, and you have no way of knowing what else was changed. Use the original from the lab.</p>
+
+<h2>Model licences</h2>
+
+<p>Three situations. <strong>Apache 2.0 and MIT</strong>: use it for anything. <strong>Revenue-capped</strong> (free below a stated yearly revenue): read the cap and the definition of revenue. <strong>Research-only or community licences</strong>: not for client work without written permission. The licence is on the model's Hugging Face page, and it can differ between two sizes of the same family.</p>
+
+<aside class="note" data-kind="do"><p class="note-label">Do this</p>
+<ul>
+<li>Build your test set (Template 1) if you haven't yet. Every later decision uses it.</li>
+<li>Put the monthly hour in someone's calendar, with a name on it.</li>
+<li>Tell staff in writing that conversations are stored and who can read them.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember"><p class="note-label">If you remember one thing</p>
+<p>Keep a small set of your own test tasks. It turns every future decision, new model, new setting, new tool, from an opinion into a measurement.</p>
+</aside>

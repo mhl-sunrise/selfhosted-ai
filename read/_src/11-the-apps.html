@@ -1,0 +1,82 @@
+<p class="lead">What people actually open. There are two kinds: chat apps you talk to, and agents that do things. Here's who is who, and how to match an app to a person.</p>
+
+<p>Nobody types API requests by hand. You use an app that does it for you. Nearly all the good ones are free and open source, and since they all use the same three settings from the last chapter, you can try several against the same model in an afternoon.</p>
+
+<h2>Chat apps: a private ChatGPT</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>App</th><th>What it is</th><th>Pick it when</th></tr></thead>
+<tbody>
+<tr><th scope="row">Open WebUI</th><td>A web app installed on the server. Everyone opens it in a browser and logs in. Looks and feels like ChatGPT, with accounts, shared prompts and document upload.</td><td>A team wants one shared, familiar chat. The most widely used option by far.</td></tr>
+<tr><th scope="row">AnythingLLM</th><td>A desktop app (also available as a server). Built around "workspaces": drop documents in, ask questions about them.</td><td>The job is mostly working with files, and users should install nothing but one app.</td></tr>
+<tr><th scope="row">LibreChat</th><td>A web app that handles many AI providers side by side and plugs into company login systems.</td><td>You mix local and commercial models and need proper user management.</td></tr>
+<tr><th scope="row">Jan · LM Studio</th><td>Simple desktop apps that can also run a small model on the same computer.</td><td>One person, one laptop, no server.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Agents: apps that act</h2>
+
+<p>An agent app gives the model tools (read files, run commands, search the web, call your systems) and lets it work through a task in several steps. Chapter 16 explains how that works; here's who is who.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Agent</th><th>What it is</th><th>Pick it when</th></tr></thead>
+<tbody>
+<tr><th scope="row">OpenCode</th><td>A coding agent for the terminal, with a desktop app. Works with any model. The most popular open-source coding agent.</td><td>Developers who want a Claude Code-style tool running on their own model.</td></tr>
+<tr><th scope="row">Cline · Kilo Code</th><td>Coding agents that live inside the VS Code editor. They show each change and ask before making it.</td><td>Developers who prefer to stay in the editor and approve step by step.</td></tr>
+<tr><th scope="row">Goose</th><td>A general-purpose agent with a desktop app. Built around MCP from the start, with dozens of ready-made extensions.</td><td>Non-developers who want an assistant that can work with files and connected systems.</td></tr>
+<tr><th scope="row">Hermes Agent</th><td>An always-on personal agent from Nous Research. Runs in the background, keeps a memory, writes down procedures it has learned, runs scheduled jobs, and talks to you through Telegram, Slack, email and some twenty other channels.</td><td>You want an assistant you message from your phone, and that works while you're away.</td></tr>
+<tr><th scope="row">Claude Code · Codex</th><td>The commercial coding agents from Anthropic and OpenAI. Both can be pointed at a local model.</td><td>You already know the tool and want to use it with private data.</td></tr>
+<tr><th scope="row">pi · OpenHands · OpenClaw</th><td>A minimal terminal agent, a platform for fully autonomous software tasks, and a chat-app-based personal agent.</td><td>Worth knowing by name; each has a loyal following.</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>A chat app is a colleague you ask questions. An agent is a colleague you give a job. Same brain behind both; the difference is whether you gave them hands.</p>
+</aside>
+
+<h2>Matching app to person</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Who and what</th><th>A good fit</th></tr></thead>
+<tbody>
+<tr><th scope="row">Office staff asking questions about documents</th><td>AnythingLLM, or Open WebUI if you want it in the browser</td></tr>
+<tr><th scope="row">A team that wants a private ChatGPT</th><td>Open WebUI</td></tr>
+<tr><th scope="row">Developers writing and changing code</th><td>OpenCode in the terminal, Cline in the editor</td></tr>
+<tr><th scope="row">Consultants who need data pulled from business systems into spreadsheets</th><td>Goose with the right connectors (chapter 14)</td></tr>
+<tr><th scope="row">One person who wants an assistant on their phone</th><td>Hermes Agent</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="rule">
+<p class="note-label">Rule of thumb</p>
+<p>Split apps by job, not by model. One model on one box can serve a file-chat app for the office, a coding agent for the developers and a messaging agent for the boss, all at once.</p>
+</aside>
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>The app matters more than people expect. Each agent wraps the model in its own long set of hidden instructions, and a small local model is sensitive to them. Studies in 2026 found that which agent comes out best depends on which model sits behind it. If a model disappoints in one agent, try another before blaming the model. And watch the size of those hidden instructions: an app that spends 20,000 tokens on its own prompt leaves little of a 32,000-token context for your work.</p>
+</aside>
+
+<aside class="note" data-kind="field">
+<p class="note-label">Field note · The author's own servers</p>
+<p>Two things from daily use. Claude Code pointed at a local Qwen needed a chat-template override and the model's thinking switched off before it behaved, so when an agent acts strangely with a local model, suspect the template before the model. And splitting apps by job has worked better for me than one app for everything: AnythingLLM for people working with files, OpenCode for coding, both on the same server.</p>
+</aside>
+
+<aside class="note" data-kind="case">
+<p class="note-label">Case · The 12-person accounting firm</p>
+<p>AnythingLLM on every desk for questions about documents. OpenCode for the one person who writes scripts.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Install one chat app for everyone and one agent for the person who will push it hardest.</li>
+<li>Give the same task to two different agents before judging the model.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Chat apps answer, agents act. They all plug into the same socket, so choose one per job and change your mind freely.</p>
+</aside>

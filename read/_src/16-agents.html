@@ -1,0 +1,77 @@
+<p class="lead">From asking questions to handing over tasks. How agents work, how much to trust them, and how to run them while you're somewhere else.</p>
+
+<h2>The loop</h2>
+
+<p>In a chat you ask, it answers, you do something with the answer. An <strong>agent</strong> closes that gap. You state a goal. The model decides on a step, takes it with a tool, looks at the result, and decides on the next step. It repeats this until the goal is met or it gets stuck.</p>
+
+<figure>
+<ol class="flow">
+<li><strong>Goal</strong> from you</li>
+<li><strong>Think</strong> choose the next step</li>
+<li><strong>Act</strong> use a tool</li>
+<li><strong>Observe</strong> read the result ↺</li>
+<li><strong>Done</strong> report back</li>
+</ol>
+<figcaption>The agent loop</figcaption>
+</figure>
+
+<p>A typical task is twenty to a hundred turns of this loop. Nothing about it's magic; it's tool calling from chapter 13, repeated, with the model's own judgment deciding when to stop.</p>
+
+<h2>What makes an agent succeed</h2>
+
+<ul>
+<li><strong>A goal with a finish line.</strong> "Improve the report" never ends. "Add a totals row and make the test file pass" does.</li>
+<li><strong>A way to check its own work.</strong> Tests for code, a sum that must match for a spreadsheet, a checklist for a document. An agent that can verify corrects itself; one that can't will confidently hand you something broken.</li>
+<li><strong>Small tasks.</strong> Local models lose the thread on long jobs. Five tasks of twenty minutes beat one of two hours.</li>
+<li><strong>A fresh start per task.</strong> A new session with a clean context, not one endless conversation.</li>
+</ul>
+
+<h2>How much freedom</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Level</th><th>What the agent may do</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ask every time</th><td>Proposes each action; you approve.</td><td>Learning what it does. Anything touching live systems.</td></tr>
+<tr><th scope="row">Ask for risky actions</th><td>Reads and edits freely; asks before deleting, sending or installing.</td><td>Daily work. The sensible default.</td></tr>
+<tr><th scope="row">Full autonomy</th><td>Does whatever it decides, without asking.</td><td>Only inside a <strong>sandbox</strong>: a separate machine or sealed-off environment that holds nothing you would miss.</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="plain"><p class="note-label">In plain words</p>
+<p>Treat an agent like a keen junior on a trial week. Give it its own desk, not the keys to the building. Let it draft, not send. Look at what it produced before it goes anywhere. Widen its freedom as it earns it.</p>
+</aside>
+
+<h2>Working without you: remote control</h2>
+
+<p>The point of an agent is that you don't have to watch. There are several ways to hand over work and check in from elsewhere.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><th scope="row">A web or desktop app</th><td>The agent runs on the server; you open its interface from any device on your private network.</td></tr>
+<tr><th scope="row">Messaging</th><td>The agent is a contact in Telegram, Slack or email. You message it a task; it replies when finished or when it needs a decision. Hermes Agent is built around this.</td></tr>
+<tr><th scope="row">Phone remote for coding agents</th><td>Several coding agents let you watch and steer a session running on your own computer from a phone app.</td></tr>
+<tr><th scope="row">Scheduled runs</th><td>The agent starts on a timetable: every morning at seven, read yesterday's tickets and write a summary.</td></tr>
+<tr><th scope="row">A task board</th><td>You write tickets. Agents pick them up, work, update the status and ask questions in the ticket. You manage a board, not a chat.</td></tr>
+<tr><th scope="row">Notifications</th><td>The other half of all of these: a message to your phone when a job is done, blocked or has failed.</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="watch"><p class="note-label">Watch out</p>
+<p>Agents fail in recognisable ways. They loop on the same failing step. They declare success without checking. They "fix" a failing test by deleting it. They drift from the task into tidying things nobody asked about. None of this is malice; it's a weak grasp of the goal. Clear finish lines, automatic checks and a reviewer (the next chapter) catch nearly all of it.</p>
+</aside>
+
+<aside class="note" data-kind="case"><p class="note-label">Case · The 12-person accounting firm</p>
+<p>First unattended job: on the first of each month an agent builds the hours report for each client and leaves it in a folder. A person opens every file before it's sent.</p>
+</aside>
+
+<aside class="note" data-kind="do"><p class="note-label">Do this</p>
+<ul>
+<li>Give an agent one small task that has a test. Read its full log once, start to finish.</li>
+<li>Set a step limit and a time limit before any unattended run, and work in a folder under version control.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember"><p class="note-label">If you remember one thing</p>
+<p>An agent is a loop: think, act, observe. Give it a clear finish line, a way to check itself, a safe place to work and a way to reach you.</p>
+</aside>

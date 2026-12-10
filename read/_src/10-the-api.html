@@ -1,0 +1,70 @@
+<p class="lead">The model is running. Now something has to send it questions, and that something always goes through the API. It sounds technical. It comes down to three settings.</p>
+
+<p>An <strong>API</strong> is an agreed way for one program to ask another program for something. Your engine offers one. It's an address on your network, and any program that sends a correctly formed request to that address gets an answer from your model.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>The API is a wall socket. The engine provides the electricity; every app is an appliance with the right plug. You can unplug one chat app and plug in another, or run five at once, and the model behind the wall neither knows nor cares.</p>
+</aside>
+
+<h2>Three settings connect any app</h2>
+
+<p>Every app in the next chapter asks for the same three things. Learn to recognise them once and connecting a new tool takes you a minute.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Example</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row">Base URL</th><td><code>http://ai-box:9931/v1</code></td><td>The address of your engine. Machine name, port number, and usually <code>/v1</code>.</td></tr>
+<tr><th scope="row">API key</th><td><code>sk-team-7f3a…</code></td><td>A password for programs. You make it up when you start the engine.</td></tr>
+<tr><th scope="row">Model name</th><td><code>qwen4</code></td><td>Which model to use, if the engine has several.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Two dialects</h2>
+
+<p>There are two common "plug shapes", named after the companies that defined them.</p>
+
+<ul>
+<li>The <strong>OpenAI-compatible</strong> API is the universal one. Almost every app and library speaks it.</li>
+<li>The <strong>Anthropic-compatible</strong> API is what Claude's own tools speak. If your engine offers it, tools built for Claude, including Claude Code, can be pointed at your local model instead.</li>
+</ul>
+
+<p>The current versions of llama.cpp, Ollama, LM Studio and vLLM offer both from the same address.</p>
+
+<h2>What travels over the wire</h2>
+
+<p>A request is a list of <strong>messages</strong>, each with a role. The <strong>system</strong> message sets the rules ("you're an assistant for an accounting firm, answer briefly and in plain language"). <strong>User</strong> messages are what the person typed. <strong>Assistant</strong> messages are the model's earlier replies.</p>
+
+<p>Here's the part that surprises people: <strong>the model remembers nothing between requests.</strong> Every time you send a message, the app sends the entire conversation again from the top. The feeling of a continuous chat is created by the app, not the model.</p>
+
+<p>Three things follow. Long chats get slower and eventually hit the context limit. Any app can pick up a conversation, because the conversation lives in the app. And "memory" across days is a feature some apps add by saving notes and pasting them back in (chapter 15).</p>
+
+<h2>The dials</h2>
+
+<ul>
+<li><strong>Temperature.</strong> How adventurous the word choice is. Low is predictable, high is varied. Use the value the model's maker recommends; for Qwen 4 with thinking on that is 1.0, with top-p 0.95 and top-k 20; with thinking off, 0.7 and top-p 0.8.</li>
+<li><strong>Maximum tokens.</strong> A cap on the length of the answer.</li>
+<li><strong>Reasoning effort.</strong> How much private thinking before answering: off, low, high. More is slower and better on hard problems.</li>
+<li><strong>Streaming.</strong> Whether the answer arrives word by word or all at once. Chat apps stream; scripts usually don't.</li>
+</ul>
+
+<aside class="note" data-kind="try">
+<p class="note-label">Try it</p>
+<p>From any computer on your private network, this one command proves the whole stack works, from graphics card to network:</p>
+<pre><code>curl http://ai-box:9931/v1/chat/completions \
+  -H "Authorization: Bearer $AI_BOX_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"qwen4","messages":[{"role":"user","content":"Say hello in three languages."}]}'</code></pre>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Run the one-line test from a second computer. Write the base URL, the model name and where the keys are kept into the runbook.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Base URL, API key, model name. Those three settings plug any app into your AI, and the model itself remembers nothing between requests.</p>
+</aside>

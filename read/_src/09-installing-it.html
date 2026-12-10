@@ -1,0 +1,67 @@
+<p class="lead">Tutorials in this field go stale within weeks. So instead of forty commands, this chapter shows you how to have a stronger AI plan the installation, carry it out and test it, while you approve each stage.</p>
+
+<p>This is the point where most guides give you forty commands to paste. I'm not going to, and here's why: the commands change every month. Drivers, engines and models release new versions constantly, and instructions written in spring fail by autumn in ways that are hard to diagnose.</p>
+
+<p>The modern method is to hand the job to a <strong>coding agent</strong> such as Claude Code. It connects to the new machine over SSH, looks at the actual hardware, reads the current documentation, writes a plan that fits this specific machine, carries it out step by step, and tests each step before moving on. When something fails it reads the error message and adapts. A blog post can't do that.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>You're not following a recipe. You're briefing a very capable contractor: here's the machine, here's what it should be able to do when you're finished, show me your plan first, and prove each stage works before you start the next.</p>
+</aside>
+
+<h2>The six stages</h2>
+
+<ol>
+<li><strong>Inventory.</strong> The agent inspects the machine: which graphics cards, how much memory, how much disk, which Ubuntu version. Nothing is changed yet.</li>
+<li><strong>A tailored plan.</strong> Based on what it found and what you want, it writes a plan in phases: system updates, drivers, engine, model download, service setup, network access, tests. Each phase ends in a <strong>gate</strong>, a check that must pass.</li>
+<li><strong>You review the plan.</strong> This is your moment. Ask why each choice was made. Ask what it will do if a gate fails. Change what you don't like.</li>
+<li><strong>Execution, one phase at a time.</strong> The agent runs a phase, runs its gate, shows you the result, and continues only when it passes.</li>
+<li><strong>Measurement.</strong> Real numbers on the real machine: how much VRAM the model uses, how many tokens per second, how large a context still fits.</li>
+<li><strong>Handover.</strong> A short written runbook: what was installed and where, how to start and stop it, how to update it, and what was deliberately left out.</li>
+</ol>
+
+<h2>The gates</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Gate</th><th>Question</th><th>How you know it passed</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>Does the system see the hardware?</td><td>Every graphics card is listed with its full memory.</td></tr>
+<tr><th scope="row">B</th><td>Does the model load where it should?</td><td>It sits entirely in VRAM (or split exactly as planned), with room left for the context.</td></tr>
+<tr><th scope="row">C</th><td>Does it answer from another computer?</td><td>A question sent from your laptop gets a sensible reply. Without the password it's refused.</td></tr>
+<tr><th scope="row">D</th><td>Is it fast enough?</td><td>Tokens per second at your target context size meets the figure you agreed in the plan.</td></tr>
+<tr><th scope="row">E</th><td>Does it survive a restart?</td><td>Pull the plug, power on, and the AI is answering again within minutes without anyone logging in.</td></tr>
+<tr><th scope="row">F</th><td>Is it good enough?</td><td>Ten real tasks from your work, judged by you. The only gate that's about quality.</td></tr>
+</tbody>
+</table></div>
+
+<h2>A brief that works</h2>
+
+<p>The quality of the result depends on the brief. A good one states the outcome and the rules, and leaves the method to the agent. A complete brief to copy is Template 2 at the back.</p>
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>You're giving an AI administrator rights on a computer. Do it on the new, empty machine, not on one that holds your company data. Have it show the plan before acting. Keep its permission prompts switched on for anything that deletes or overwrites. And remember that the commercial model doing the installing sees what is on that machine, which is one more reason to do this before any private data arrives.</p>
+</aside>
+
+<aside class="note" data-kind="field">
+<p class="note-label">Field note · The author's own servers</p>
+<p>In August 2026 an install on a new RTX 5090 stalled because CUDA 12.4 was too old for that card generation. It needed CUDA toolkit 13.1. This is what gate A is for: the agent has to prove the card works before anything is built on top of it.</p>
+</aside>
+
+<aside class="note" data-kind="case">
+<p class="note-label">Case · The 12-person accounting firm</p>
+<p>Half a day with a coding agent. Five gates passed first time. Gate E failed: after a restart, the AI service started before the private network was up. The agent fixed the start order and wrote the cause into the runbook.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Fill in Template 2 with your goal and priorities. Don't write the method; that's the agent's job.</li>
+<li>Accept the installation only with six passed gates and a written runbook (Template 5).</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>Don't follow an old tutorial. Brief a coding agent with the outcome you want, approve its plan, and make it prove each stage with a test.</p>
+</aside>

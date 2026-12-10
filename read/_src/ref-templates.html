@@ -1,0 +1,104 @@
+<p class="lead">Six documents the chapters refer to. Copy them, change the names, start working.</p>
+
+<h2>1 · The ten-task test</h2>
+
+<p>Use real tasks from last month, with the real documents. Include two you expect the model to fail. Decide what a good answer contains before you look at any output. Rerun the sheet whenever you change the model, its settings or the engine.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Task, with the real input</th><th>A good answer contains</th><th>Model A</th><th>Model B</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">2</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">3</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">4</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">5</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">6</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">7</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">8</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">9</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">10</th><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2>2 · Brief for the installing agent</h2>
+
+<pre><code>You are setting up a self-hosted AI server. Connect with: ssh admin@ai-box
+
+GOAL
+An OpenAI- and Anthropic-compatible endpoint serving Qwen4-35B-A3B to
+4 colleagues, reachable only over our Tailscale network.
+
+PRIORITIES, IN ORDER
+1. Answer quality (largest quantization that fits fully in VRAM)
+2. Context of at least 64k tokens   3. Speed
+
+RULES
+- Inspect first. Change nothing until I approve your written plan.
+- Work in phases. Each phase ends with a test; show me the output.
+- Use current official documentation, not memory. Versions change monthly.
+- Latest stable drivers and engine. No experimental builds.
+- Ask before anything destructive. Keep a log of every command you ran.
+- Never bind the server to a public address. API key required.
+
+DELIVER
+A runbook (start, stop, update, troubleshoot) and a benchmark table:
+VRAM used, tokens/s, max context, for each configuration you tested.</code></pre>
+
+<h2>3 · AI at our company: the one-page policy</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Data</th><th>Examples</th><th>Where it may go</th></tr></thead>
+<tbody>
+<tr><th scope="row">Public</th><td>Website text, published prices, general questions</td><td>Any AI tool</td></tr>
+<tr><th scope="row">Internal</th><td>Plans, drafts, business figures without personal data</td><td>Our own AI, or the company cloud plan</td></tr>
+<tr><th scope="row">Confidential</th><td>Client files, personal data, contracts, source code</td><td>Our own AI only</td></tr>
+<tr><th scope="row">Secret</th><td>Passwords, access keys, payment card data</td><td>No AI at all</td></tr>
+</tbody>
+</table></div>
+
+<ol>
+<li>You're responsible for what you send out. Check every AI answer before it leaves the company.</li>
+<li>The AI drafts. It doesn't decide about people: no hiring, dismissal, grading or credit decisions.</li>
+<li>Conversations with our AI are stored on our server. [Name] can read them.</li>
+<li>Tell people when they're dealing with an AI.</li>
+<li>Something wrong, odd or leaked? Tell [name] the same day. Nobody is blamed for reporting.</li>
+</ol>
+
+<h2>4 · A task for the builder model</h2>
+
+<pre><code>TASK 142   Add a totals row to the monthly report
+
+OUTCOME    reports/monthly.py writes a "Total" row under the last data row.
+WORK IN    reports/monthly.py and tests/test_monthly.py. Nothing else.
+CHECK      pytest tests/test_monthly.py passes. The total equals the sum of the rows.
+DO NOT     change the template file, the database or any other report.
+STOP IF    the template has no free row. Report back. Do not redesign it.
+REPORT     what you changed, the test output, anything you were unsure about.</code></pre>
+
+<h2>5 · The runbook</h2>
+
+<p>Ten headings. If the person who built the system is away, this page is what gets it running again.</p>
+
+<ol>
+<li>What this machine is for, and who owns it</li>
+<li>Hardware, and where it stands</li>
+<li>How to reach it: network name, who has access</li>
+<li>What runs: engine, model, versions, where the settings file is</li>
+<li>Start, stop, restart</li>
+<li>How to update, and how to go back</li>
+<li>Backups: what, where, how to restore</li>
+<li>Known problems and their fixes</li>
+<li>Measurements at handover: memory used, tokens per second, context</li>
+<li>Who to call</li>
+</ol>
+
+<h2>6 · The monthly hour</h2>
+
+<ul>
+<li>Update the operating system and the engine. Keep the old engine version.</li>
+<li>Rerun the ten-task test. Compare with last month.</li>
+<li>Check free disk space and the temperature of the graphics cards under load.</li>
+<li>Confirm the alert still reaches your phone: stop the service for a minute.</li>
+<li>Review the list of keys. Remove people who have left.</li>
+<li>Every third month: restore one backup, review connector permissions, test any new model generation.</li>
+</ul>

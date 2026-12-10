@@ -1,0 +1,82 @@
+<p class="lead">You don't have to choose between local and commercial AI. Many teams give each the job it does best, and this chapter shows how that split works.</p>
+
+<p>You now have two very different workers available. A <strong>frontier model</strong> such as Claude has the strongest judgment you can rent; it's expensive per token and runs in someone else's data centre. Your <strong>local model</strong> is a solid mid-level worker: it costs only electricity per token, stays private, never tires, and makes more mistakes.</p>
+
+<p>Human organisations solved this long ago. You don't have your most senior architect lay bricks, and you don't let the bricklayers design the building.</p>
+
+<figure>
+<ol class="flow">
+<li><strong>You</strong> say what you want</li>
+<li><strong>Architect</strong> Claude: design, split into tasks, define "done"</li>
+<li><strong>Builder</strong> local model: do the work, run the checks</li>
+<li><strong>Reviewer</strong> Claude: accept, or send back with notes</li>
+<li><strong>You</strong> approve</li>
+</ol>
+<figcaption>The architect–builder loop</figcaption>
+</figure>
+
+<h2>Who does what</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Architect and reviewer · frontier model</th><th>Builder · local model</th></tr></thead>
+<tbody>
+<tr><td>Understands a vague request and asks the right questions</td><td>Writes the code, the document, the spreadsheet</td></tr>
+<tr><td>Designs the approach and foresees what will go wrong</td><td>Reads through large amounts of files and data</td></tr>
+<tr><td>Splits the work into small tasks, each with a test</td><td>Runs tests and fixes what fails, again and again</td></tr>
+<tr><td>Reviews results against the task and decides</td><td>Does repetitive bulk work across many files</td></tr>
+<tr><td>Steps in for the few tasks that are simply too hard</td><td>Handles anything involving data that must stay private</td></tr>
+</tbody>
+</table></div>
+
+<p>It works because of where the tokens go, and tokens are what you pay for (the price table is in chapter 1). Plans and reviews are short. Execution, with all its reading of files and rewriting and retrying, is long. The expensive model handles the short part where judgment matters, and the free model handles the long part where stamina matters.</p>
+
+<aside class="note" data-kind="plain"><p class="note-label">In plain words</p>
+<p>A senior partner writes a one-page brief and reviews the finished work. A capable junior spends the week doing it. The partner's hour is expensive and well spent; the junior's week costs electricity.</p>
+</aside>
+
+<h2>A task the builder can actually do</h2>
+
+<p>Everything depends on the quality of the handover. A good task for a local model has five parts.</p>
+
+<ol>
+<li><strong>One outcome.</strong> A single thing that will be true when it's finished.</li>
+<li><strong>Where to work.</strong> The exact files or records involved, so it doesn't have to guess.</li>
+<li><strong>How to check.</strong> A command to run or a condition to verify. This is the definition of done.</li>
+<li><strong>Limits.</strong> What must not be touched.</li>
+<li><strong>When to stop and ask.</strong> "If the table doesn't exist, don't create it. Report back."</li>
+</ol>
+
+<h2>Four ways to wire it</h2>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Pattern</th><th>How it works</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hand-carried</th><td>Claude writes the plan as a file. You start the local agent on each task and paste results back for review.</td><td>Starting today, with no setup. Learning what good tasks look like.</td></tr>
+<tr><th scope="row">Shared workspace</th><td>Both agents work in the same project folder. Tasks and results are files; each agent reads what the other wrote.</td><td>One developer, one project.</td></tr>
+<tr><th scope="row">Builder as a tool</th><td>The local agent is exposed to Claude as an MCP tool (chapter 13). Claude calls "run this task on the local agent" and gets the result back by itself.</td><td>Hands-off sessions where Claude drives.</td></tr>
+<tr><th scope="row">Orchestrator</th><td>A small service owns a queue of tickets, starts the builder on each, relays its questions, calls the reviewer, and shows you a board.</td><td>Several projects, running unattended, managed from a phone.</td></tr>
+</tbody>
+</table></div>
+
+<aside class="note" data-kind="watch"><p class="note-label">Watch out</p>
+<p>Whatever the frontier model plans or reviews, it sees. If you self-host because client data must not leave your network, the hybrid setup has to respect that line. Let the cloud model work on the structure (code, templates, task descriptions) and let only the local model touch the data. If that separation isn't possible for a task, the task stays fully local.</p>
+</aside>
+
+<aside class="note" data-kind="rule"><p class="note-label">Rule of thumb</p>
+<p>Calibrate your expectations with one number. On a widely used intelligence index in December 2026, the newest Qwen that fits a 32 GB machine scored 25, Anthropic's smallest Claude scored 37 and the hosted flagship of the same Qwen family scored 43. A local builder is a real worker. It isn't a peer of the architect, and the setup works because it doesn't need to be.</p>
+</aside>
+
+<aside class="note" data-kind="case"><p class="note-label">Case · The 12-person accounting firm</p>
+<p>Claude designed the report template and the checks, working only with made-up sample data. The local model fills the template with real client data. The client data never reaches the cloud.</p>
+</aside>
+
+<aside class="note" data-kind="do"><p class="note-label">Do this</p>
+<ul>
+<li>Take one real job. Have a frontier model split it into three tasks using Template 4.</li>
+<li>Run the tasks on your own model, then have the frontier model review the results against the tasks. Note which kinds of task bounce.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember"><p class="note-label">If you remember one thing</p>
+<p>Let the best model think and check, and let your own model do the volume. The handover between them, a small task with a clear test, is where the quality is won or lost.</p>
+</aside>

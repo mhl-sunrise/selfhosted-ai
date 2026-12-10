@@ -1,0 +1,74 @@
+<p class="lead">Give me ten minutes and I'll show you what is actually inside the file. Everything after this chapter leans on it, so it's worth going slowly.</p>
+
+<h2>It predicts the next piece of text</h2>
+
+<p>A language model does one thing: given some text, it estimates which piece of text should come next. Then it adds that piece and does it again. That's it. An essay, a working program, a contract review: all of it's produced this way, one small piece at a time, each chosen by looking at everything that came before.</p>
+
+<p>The pieces are called <strong>tokens</strong>. A token is a word or part of a word. In English, 1,000 tokens is roughly 750 words; other languages and program code use more tokens per word. Everything about a model is measured in tokens: how much it can read at once, how fast it writes, and what commercial providers charge.</p>
+
+<aside class="note" data-kind="plain">
+<p class="note-label">In plain words</p>
+<p>It's autocomplete, scaled up until something that behaves like understanding appears. Your phone keyboard guesses the next word from the last three. A language model guesses from the last several hundred pages, using everything it absorbed in training. Hold on to that picture. It explains most of the odd behaviour you'll meet later.</p>
+</aside>
+
+<h2>Parameters: the size of the brain</h2>
+
+<p>What the model "knows" is stored as billions of numbers called <strong>parameters</strong> or <strong>weights</strong>. They were set during <strong>training</strong>, when the model read a large slice of the internet and was corrected, trillions of times, each time it guessed the next token wrong. Training costs millions and needs a data centre, so it isn't something you or I will do. We use what the labs publish.</p>
+
+<p>What you do is <strong>inference</strong>: running the finished model to get answers. Inference is cheap enough for a desk.</p>
+
+<p>The parameter count is in the model's name. <strong>27B</strong> means 27 billion. More parameters generally means a more capable model and always means a bigger file.</p>
+
+<div class="table-wrap"><table>
+<thead>
+<tr><th>Size class</th><th>Where it runs</th><th>What to expect</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">1–9B</th><td>Phone, laptop</td><td>Summaries, simple questions, sorting and tagging. Makes mistakes on anything subtle.</td></tr>
+<tr><th scope="row">12–35B</th><td>One desktop graphics card</td><td>The practical zone for self-hosting. Solid writing, document work, everyday coding, tool use.</td></tr>
+<tr><th scope="row">80–130B</th><td>Workstation or 128 GB machine</td><td>Noticeably better reasoning and coding. Slower and far more expensive to house.</td></tr>
+<tr><th scope="row">300B and up</th><td>Server room or cloud</td><td>Close to commercial quality. These are the "open" models you mostly rent rather than run.</td></tr>
+</tbody>
+</table></div>
+
+<h2>"Open weights": what you can download</h2>
+
+<p>Some labs publish their model files. Anyone may download and run them. These are called <strong>open-weight</strong> models. Others keep the file private and only sell access; Claude, GPT and Gemini work that way, and so do the top models of some "open" labs (Alibaba's Qwen4-Max, for example, can't be downloaded).</p>
+
+<p>Open-weight doesn't automatically mean "free for any use". Each model ships with a <strong>licence</strong>. Apache 2.0 and MIT allow commercial use with no strings. Others forbid commercial use or require permission. Chapter 6 marks which is which.</p>
+
+<h2>Three abilities to look for</h2>
+
+<ul>
+<li><strong>Thinking</strong> (also called reasoning). The model writes out private working notes before it answers. Slower, noticeably more accurate on hard problems. Most current models can switch it on and off.</li>
+<li><strong>Vision.</strong> The model accepts images, so it can read a scanned invoice, a screenshot or a chart. A model that accepts more than text is called <strong>multimodal</strong>.</li>
+<li><strong>Tool calling.</strong> The model can ask for an action to be performed ("search the web for X", "open this file") instead of only producing prose. Without it there are no agents. Chapter 13 explains it.</li>
+</ul>
+
+<h2>Dense and mixture-of-experts</h2>
+
+<p>There are two ways to build a model. The difference matters to you because it decides what hardware suits it.</p>
+
+<p>A <strong>dense</strong> model uses all of its parameters for every token. Qwen3.8-27B is dense: 27 billion numbers take part in every step.</p>
+
+<p>A <strong>mixture-of-experts</strong> model (MoE) is split into many specialist blocks and uses only a few of them per token. The name tells you both figures: <strong>Qwen4-35B-A3B</strong> has 35 billion parameters in total, of which about 3 billion are <strong>a</strong>ctive at any moment.</p>
+
+<p>The consequence is practical. An MoE model needs the memory of a big model but runs at the speed of a small one. And because most of it sits idle at any moment, the idle parts can live in ordinary system memory with only a modest slowdown. That's how people run models far larger than their graphics card.</p>
+
+<aside class="note" data-kind="watch">
+<p class="note-label">Watch out</p>
+<p>A model doesn't know what it doesn't know. When it lacks a fact it will often produce a fluent, confident, wrong answer. This is called <strong>hallucination</strong>. It gets rarer with bigger models and with access to real documents (chapter 15), but it never reaches zero. Anything that matters gets checked.</p>
+</aside>
+
+<aside class="note" data-kind="do">
+<p class="note-label">Do this</p>
+<ul>
+<li>Ask any chatbot a detailed question about your own company. Notice how confident the wrong parts sound. That's the behaviour to design around.</li>
+<li>Decide which of thinking, vision and tool calling your tasks need. It narrows the model choice in chapter 6.</li>
+</ul>
+</aside>
+
+<aside class="note" data-kind="remember">
+<p class="note-label">If you remember one thing</p>
+<p>A model is a file of billions of numbers that writes one token at a time. The number of billions tells you how capable it's and how big a machine it needs.</p>
+</aside>

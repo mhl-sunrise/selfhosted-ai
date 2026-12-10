@@ -86,6 +86,27 @@
   }
   }
 
+  /* 7. smooth wheel scrolling: the wheel moves a target and every frame closes part of the gap.
+     Touch, keyboard, the scrollbar and in-page links stay native, and any of them stops the glide. */
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    var sTo = 0, sAt = 0, sRaf = 0, sT = 0;
+    var sTick = function (now) {
+      sAt += (sTo - sAt) * (1 - Math.exp(-(now - sT) / 130)); sT = now;
+      if (Math.abs(sTo - sAt) < .5) { sAt = sTo; sRaf = 0; } else sRaf = requestAnimationFrame(sTick);
+      window.scrollTo({ top: sAt, behavior: 'instant' });
+    };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // zoom and sideways scrolling
+      e.preventDefault();
+      if (!sRaf) { sAt = sTo = window.scrollY; sT = performance.now(); sRaf = requestAnimationFrame(sTick); }
+      var step = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      sTo = Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, sTo + step));
+    }, { passive: false });
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, function () { cancelAnimationFrame(sRaf); sRaf = 0; }, { passive: true });
+    });
+  }
+
   /* 6. motion. Everything is readable without it: GSAP only moves things that are already on the page. */
   function later(fn) { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(fn, { timeout: 1500 }); }
   function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
